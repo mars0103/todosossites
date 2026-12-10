@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritmo+ | Treino personalizado com o Coach Alex Moura</title>
+<meta name="description" content="Treino sob medida, acompanhamento de perto e resultados que você mede. Junte-se a mais de 25 mil alunos com o Coach Alex Moura.">
+<meta name="theme-color" content="#0a2bd8">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <div class="loader-logo">RITMO<b>+</b></div>
+    <div class="loader-num"><span id="loadNum">0</span><i>%</i></div>
+    <div class="loader-bar"><i id="loadBar"></i></div>
+  </div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><b></b></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" data-cursor>RITMO<b>+</b></a>
+  <nav class="links" aria-label="Principal">
+    <a href="#transformacao" data-cursor>Transformação</a>
+    <a href="#programas" data-cursor>Programas</a>
+    <a href="#app" data-cursor>App</a>
+    <a href="#coach" data-cursor>Coach</a>
+    <a href="#planos" data-cursor>Planos</a>
+  </nav>
+  <a href="#planos" class="pill pill-sm mag" data-cursor><span>Começar agora</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu">
+  <a href="#transformacao">Transformação</a>
+  <a href="#programas">Programas</a>
+  <a href="#app">App</a>
+  <a href="#coach">Coach</a>
+  <a href="#planos">Planos</a>
+  <a href="#planos" class="pill">Começar agora</a>
+</div>
+
+<main>
+
+<!-- 1. HERO -->
+<section class="hero" id="top" data-tone="0">
+  <h1 class="ht" id="heroTitle" aria-label="Mais fortes juntos">
+    <span class="hl" aria-hidden="true"><span class="hli"><span>MAIS</span><i class="gap"></i><span>FORTES</span></span></span>
+    <span class="hl" aria-hidden="true"><span class="hli"><span>JUN</span><i class="gap g2"></i><span>TOS</span></span></span>
+  </h1>
+  <div class="athlete" id="athlete">
+    <img src="img/cut-hero.webp" alt="Atleta em corrida de velocidade vindo de frente" width="486" height="1207" fetchpriority="high">
+  </div>
+  <div class="hero-l" id="heroL">
+    <p>Treino sob medida, coaching de perto e resultados que você consegue medir semana a semana.</p>
+    <div class="avatars" aria-label="Alunos ativos">
+      <i style="background-image:url(img/ph-girl.webp)"></i><i style="background-image:url(img/ph-weights.webp)"></i><i style="background-image:url(img/ph-studio.webp)"></i><i style="background-image:url(img/ph-run.webp)"></i>
+      <span>+25 mil alunos</span>
+    </div>
+  </div>
+  <div class="hero-r" id="heroR">
+    <a href="#planos" class="pill pill-lg mag" data-cursor><span>Começar a jornada</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    <a href="#programas" class="pill pill-ghost mag" data-cursor><span>Ver programas</span></a>
+  </div>
+
+  <div class="dock" id="dock">
+    <div class="glass members">
+      <b><em data-count="25">0</em><sup>mil+</sup></b>
+      <small>Alunos ativos</small>
+      <div class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="glass week">
+      <div class="wk-top"><span>Progresso da semana</span><b><em id="heroPct">0</em>%</b></div>
+      <div class="wk-bar"><i id="heroBar"></i></div>
+      <ul>
+        <li><b>5/6</b><small>Treinos</small></li>
+        <li><b>2.450</b><small>Calorias</small></li>
+        <li><b>6</b><small>Dias ativos</small></li>
+        <li><b>4,8h</b><small>Treinadas</small></li>
+      </ul>
+    </div>
+    <div class="glass coach-card">
+      <div class="av" style="background-image:url(img/ph-coach.webp)" role="img" aria-label="Coach Alex Moura"></div>
+      <div><small>Seu treinador</small><strong>Alex Moura</strong><em>Força e condicionamento</em></div>
+      <a href="#coach" class="round" aria-label="Conhecer o coach" data-cursor><svg viewBox="0 0 16 16"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><i></i><span>Role</span></div>
+</section>
+
+<!-- 2. MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Treino personalizado</span><i></i><span>Nutrição simples</span><i></i><span>Comunidade ativa</span><i></i><span>Resultado medido</span><i></i>
+    <span>Treino personalizado</span><i></i><span>Nutrição simples</span><i></i><span>Comunidade ativa</span><i></i><span>Resultado medido</span><i></i>
+  </div>
+</div>
+
+<!-- 3. MANIFESTO -->
+<section class="manifesto" id="manifesto" data-tone="0.55">
+  <div class="wrap">
+    <p class="eyebrow rv">Manifesto</p>
+    <p class="mf-text" id="mfText">Ninguém chega longe treinando sozinho. A gente monta o plano, acompanha cada série e ajusta toda semana, para você sentir a evolução no espelho, na balança e no fôlego.</p>
+    <div class="mf-stats">
+      <div class="rv"><b><em data-count="25">0</em><sup>mil+</sup></b><span>alunos treinando todo dia</span></div>
+      <div class="rv"><b><em data-count="92">0</em><sup>%</sup></b><span>batem a meta do primeiro mês</span></div>
+      <div class="rv"><b><em data-count="4.9" data-dec="1">0</em><sup>/5</sup></b><span>nota média dos alunos</span></div>
+      <div class="rv"><b><em data-count="12">0</em><sup>sem</sup></b><span>para a primeira transformação</span></div>
+    </div>
+  </div>
+  <div class="mf-imgs">
+    <figure class="mf-img" data-speed="0.9"><img src="img/ph-weights.webp" alt="Aluno treinando bíceps com halter" loading="lazy"><figcaption>Hipertrofia</figcaption></figure>
+    <figure class="mf-img tall" data-speed="1.35"><img src="img/ph-run.webp" alt="Aluna correndo em estúdio escuro" loading="lazy"><figcaption>Corrida</figcaption></figure>
+    <figure class="mf-img" data-speed="0.7"><img src="img/ph-barbell.webp" alt="Atleta fazendo levantamento terra" loading="lazy"><figcaption>Força</figcaption></figure>
+  </div>
+</section>
+
+<!-- 4. TRANSFORMACAO (PINNED) -->
+<section class="trans" id="transformacao" data-tone="0.9">
+  <div class="trans-pin" id="transPin">
+    <div class="trans-bg-word" aria-hidden="true">12 SEMANAS</div>
+    <div class="trans-head">
+      <p class="eyebrow">Transformação</p>
+      <h2 class="trans-title">Doze semanas<br>que mudam o jogo</h2>
+    </div>
+
+    <div class="trans-stage">
+      <div class="trans-col l">
+        <div class="metric"><small>Peso</small><b><em id="mPeso">92,4</em><i>kg</i></b><span class="m-delta" id="dPeso">antes 92,4</span></div>
+        <div class="metric"><small>Gordura corporal</small><b><em id="mGord">28</em><i>%</i></b><span class="m-delta" id="dGord">antes 28</span></div>
+      </div>
+
+      <div class="trans-center">
+        <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37e6ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+          <circle cx="200" cy="200" r="186" class="r-bg"/>
+          <circle cx="200" cy="200" r="186" class="r-fg" id="ringFg" stroke="url(#rg)"/>
+          <g class="r-ticks" id="ticks"></g>
+        </svg>
+        <div class="trans-athlete" id="transAth"><img class="dark" src="img/cut-curl-dark.webp" alt="" width="850" height="1100"><img class="lit" src="img/cut-curl-lit.webp" alt="Atleta musculoso em agachamento com halter" loading="lazy" width="850" height="1100"></div>
+        <div class="ring-pct"><b><em id="ringPct">0</em>%</b><small>da meta</small></div>
+        <div class="week-badge"><small>Semana</small><b id="weekNum">01</b></div>
+      </div>
+
+      <div class="trans-col r">
+        <div class="metric"><small>Carga no supino</small><b><em id="mSup">60</em><i>kg</i></b><span class="m-delta" id="dSup">antes 60</span></div>
+        <div class="metric"><small>Treinos por semana</small><b><em id="mTre">2</em><i>x</i></b><span class="m-delta" id="dTre">antes 2</span></div>
+      </div>
+    </div>
+
+    <div class="trans-steps" id="steps">
+      <div class="step on"><span>Semanas 1 a 4</span><h3>Base</h3><p>Avaliação em vídeo, técnica limpa e rotina que cabe na sua agenda.</p></div>
+      <div class="step"><span>Semanas 5 a 8</span><h3>Carga</h3><p>A progressão entra forte. Mais peso, mais ritmo, menos desculpa.</p></div>
+      <div class="step"><span>Semanas 9 a 12</span><h3>Pico</h3><p>Ajuste fino de treino e prato para fechar o ciclo no melhor momento.</p></div>
+    </div>
+    <div class="trans-prog" aria-hidden="true"><i id="transProg"></i></div>
+  </div>
+</section>
+
+<!-- 5. PROGRAMAS (HORIZONTAL PINNED) -->
+<section class="progs" id="programas" data-tone="0.95">
+  <div class="progs-pin" id="progsPin">
+    <div class="progs-track" id="progsTrack">
+      <div class="p-intro">
+        <p class="eyebrow">Programas</p>
+        <h2>Escolha o seu ritmo</h2>
+        <p class="p-lead">Cinco caminhos, todos com plano individual, revisão semanal e vídeo de cada exercício. Arraste a rolagem e veja qual combina com você.</p>
+        <div class="p-hint"><i></i><span>Role para o lado</span></div>
+      </div>
+
+      <article class="p-card" data-cursor>
+        <img src="img/ph-barbell.webp" alt="Atleta no levantamento terra" loading="lazy">
+        <div class="p-shade"></div>
+        <span class="p-num">01</span>
+        <div class="p-body"><h3>Força</h3><p>Levantamentos básicos com progressão de carga planejada.</p>
+          <ul><li>4x por semana</li><li>60 min</li><li>Academia</li></ul>
+          <a href="#planos" class="p-link">Ver plano <svg viewBox="0 0 16 16"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+      </article>
+
+      <article class="p-card" data-cursor>
+        <img src="img/ph-jump.webp" alt="Corredor em movimento sob luz azul" loading="lazy">
+        <div class="p-shade"></div>
+        <span class="p-num">02</span>
+        <div class="p-body"><h3>Corrida</h3><p>Planilhas de 5K à meia maratona com ritmos individuais.</p>
+          <ul><li>3 a 5x por semana</li><li>Ritmo por zona</li><li>Rua ou esteira</li></ul>
+          <a href="#planos" class="p-link">Ver plano <svg viewBox="0 0 16 16"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+      </article>
+
+      <article class="p-card" data-cursor>
+        <img src="img/ph-studio.webp" alt="Atleta com halteres acima da cabeça" loading="lazy">
+        <div class="p-shade"></div>
+        <span class="p-num">03</span>
+        <div class="p-body"><h3>Hipertrofia</h3><p>Volume inteligente para ganhar massa sem estagnar.</p>
+          <ul><li>5x por semana</li><li>50 min</li><li>Divisão ABCDE</li></ul>
+          <a href="#planos" class="p-link">Ver plano <svg viewBox="0 0 16 16"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+      </article>
+
+      <article class="p-card" data-cursor>
+        <img src="img/ph-girl.webp" alt="Aluna de braços cruzados em luz dramática" loading="lazy">
+        <div class="p-shade"></div>
+        <span class="p-num">04</span>
+        <div class="p-body"><h3>Em casa</h3><p>Treinos de 30 minutos com pouco ou nenhum equipamento.</p>
+          <ul><li>3 a 6x por semana</li><li>30 min</li><li>Sem academia</li></ul>
+          <a href="#planos" class="p-link">Ver plano <svg viewBox="0 0 16 16"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+      </article>
+
+      <article class="p-card" data-cursor>
+        <img src="img/ph-cap.webp" alt="Atleta com barra em estúdio de tijolos" loading="lazy">
+        <div class="p-shade"></div>
+        <span class="p-num">05</span>
+        <div class="p-body"><h3>Pesado</h3><p>Barra, anilha e intensidade para quem já treina e quer mais.</p>
+          <ul><li>4x por semana</li><li>75 min</li><li>Avançado</li></ul>
+          <a href="#planos" class="p-link">Ver plano <svg viewBox="0 0 16 16"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+      </article>
+
+      <div class="p-end"><p>Ainda em dúvida?</p><a href="#planos" class="pill mag" data-cursor><span>Fazer avaliação grátis</span></a></div>
+    </div>
+    <div class="progs-bar" aria-hidden="true"><i id="progsBar"></i><span id="progsCount">01 / 05</span></div>
+  </div>
+</section>
+
+<!-- 6. APP / DASHBOARD -->
+<section class="app" id="app" data-tone="0.8">
+  <div class="wrap app-grid">
+    <div class="app-copy">
+      <p class="eyebrow rv">App Ritmo+</p>
+      <h2 class="rv split">Seu treino e seus números na palma da mão</h2>
+      <p class="lead rv">Marque a série, veja a carga subir e receba o ajuste do coach no mesmo lugar. Tudo sincroniza com o seu relógio.</p>
+      <ul class="feat">
+        <li class="rv"><i></i><div><b>Treino do dia</b><span>Vídeo de cada exercício e timer de descanso.</span></div></li>
+        <li class="rv"><i></i><div><b>Evolução por gráfico</b><span>Carga, peso e medidas em uma linha do tempo.</span></div></li>
+        <li class="rv"><i></i><div><b>Chat com o coach</b><span>Dúvida na série? A resposta chega no mesmo dia.</span></div></li>
+      </ul>
+      <div class="stores rv"><a href="#planos" class="pill mag" data-cursor><span>Baixar o app</span></a><small>iOS e Android</small></div>
+    </div>
+
+    <div class="app-stage" id="appStage">
+      <div class="dash" id="dash">
+        <div class="dash-top"><div class="dots"><i></i><i></i><i></i></div><span>ritmo.app / hoje</span><b>Seg, 14 de out</b></div>
+        <div class="dash-body">
+          <div class="d-hello"><div><small>Bom dia, Rafa</small><h4>Treino de peito e tríceps</h4></div><span class="d-chip">Dia 24 de sequência</span></div>
+          <div class="d-grid">
+            <div class="d-card d-ring">
+              <small>Meta da semana</small>
+              <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="a"/><circle cx="60" cy="60" r="50" class="b" id="dRing"/></svg>
+              <div class="d-ring-n"><b id="dRingN">0</b>%</div>
+            </div>
+            <div class="d-card d-bars">
+              <div class="d-row"><small>Volume por dia</small><b>12,4 t</b></div>
+              <div class="bars" id="dBars"><i style="--h:42"></i><i style="--h:68"></i><i style="--h:55"></i><i style="--h:84"></i><i style="--h:72"></i><i style="--h:96"></i><i style="--h:30"></i></div>
+              <div class="d-days"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+            </div>
+            <div class="d-card d-line">
+              <div class="d-row"><small>Supino reto (kg)</small><b class="up">+66%</b></div>
+              <svg viewBox="0 0 300 110" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37e6ff" stop-opacity=".45"/><stop offset="1" stop-color="#37e6ff" stop-opacity="0"/></linearGradient></defs>
+                <path class="area" id="dArea" d="M0 95 C30 92 45 86 70 80 S110 70 140 58 S190 44 215 34 S265 18 300 8 L300 110 L0 110Z"/>
+                <path class="ln" id="dLine" d="M0 95 C30 92 45 86 70 80 S110 70 140 58 S190 44 215 34 S265 18 300 8"/>
+                <circle class="pt" cx="300" cy="8" r="4"/></svg>
+            </div>
+            <div class="d-card d-list">
+              <small>Hoje</small>
+              <ul>
+                <li class="done"><i></i>Supino reto <span>4x8</span></li>
+                <li class="done"><i></i>Supino inclinado <span>3x10</span></li>
+                <li><i></i>Crucifixo <span>3x12</span></li>
+                <li><i></i>Tríceps corda <span>4x12</span></li>
+              </ul>
+            </div>
+            <div class="d-card d-hr">
+              <div class="d-row"><small>Frequência cardíaca</small><b><em id="bpm">128</em> bpm</b></div>
+              <svg viewBox="0 0 300 50" preserveAspectRatio="none"><path class="ecg" d="M0 28 L40 28 L50 28 L58 8 L66 46 L74 20 L82 28 L130 28 L140 28 L148 8 L156 46 L164 20 L172 28 L220 28 L230 28 L238 8 L246 46 L254 20 L262 28 L300 28"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float f1 glass"><small>Novo recorde</small><b>Supino 100 kg</b></div>
+      <div class="float f2 glass"><small>Calorias hoje</small><b>2.450 kcal</b></div>
+      <div class="float f3 glass"><i></i><div><small>Coach Alex</small><b>Boa série! Sobe 2 kg.</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. COACH -->
+<section class="coach" id="coach" data-tone="0.5">
+  <div class="wrap coach-grid">
+    <div class="coach-photo" id="coachPhoto">
+      <div class="cp-word" aria-hidden="true">ALEX</div>
+      <img src="img/cut-coach.webp" alt="Coach Alex Moura segurando um halter" loading="lazy" width="1021" height="1100">
+      <div class="cp-tag glass"><small>Coach há</small><b>14 anos</b></div>
+    </div>
+    <div class="coach-copy">
+      <p class="eyebrow rv">O coach</p>
+      <h2 class="rv split">Alex Moura</h2>
+      <p class="lead rv">Educador físico, ex atleta de provas de força e responsável por montar cada plano que sai da Ritmo+. Treino bom é o que você consegue repetir.</p>
+      <ul class="creds">
+        <li class="rv"><b>CREF ativo</b><span>Educação física, pós em fisiologia do exercício</span></li>
+        <li class="rv"><b>25 mil alunos</b><span>De iniciantes a competidores de powerlifting</span></li>
+        <li class="rv"><b>Revisão semanal</b><span>Você manda o treino, ele ajusta carga e volume</span></li>
+      </ul>
+      <a href="#planos" class="pill mag rv" data-cursor><span>Treinar com o Alex</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+  </div>
+
+  <div class="results">
+    <div class="wrap res-head"><h3 class="rv">Resultados reais, número na mesa</h3><p class="rv">Medidas antes e depois de 12 semanas de plano.</p></div>
+    <div class="res-track" id="resTrack">
+      <article class="res glass">
+        <div class="res-top"><div class="res-av" style="background-image:url(img/ph-girl.webp)"></div><div><b>Camila R.</b><small>Plano Em casa</small></div></div>
+        <p>“Treino 30 minutos antes de abrir o notebook. Em três meses voltei a usar roupas que estavam guardadas.”</p>
+        <div class="ba"><div><small>Antes</small><b>78 kg</b></div><svg viewBox="0 0 40 12"><path d="M0 6h36M30 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div class="d"><small>Depois</small><b>67 kg</b></div></div>
+      </article>
+      <article class="res glass">
+        <div class="res-top"><div class="res-av" style="background-image:url(img/ph-weights.webp)"></div><div><b>Rafael T.</b><small>Plano Hipertrofia</small></div></div>
+        <p>“Estava travado no mesmo peso havia um ano. O ajuste de carga toda semana destravou tudo.”</p>
+        <div class="ba"><div><small>Supino</small><b>60 kg</b></div><svg viewBox="0 0 40 12"><path d="M0 6h36M30 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div class="d"><small>Depois</small><b>100 kg</b></div></div>
+      </article>
+      <article class="res glass">
+        <div class="res-top"><div class="res-av" style="background-image:url(img/ph-run.webp)"></div><div><b>Juliana M.</b><small>Plano Corrida</small></div></div>
+        <p>“Saí do sofá para a minha primeira meia maratona. O ritmo por zona fez toda a diferença.”</p>
+        <div class="ba"><div><small>5 km</small><b>38 min</b></div><svg viewBox="0 0 40 12"><path d="M0 6h36M30 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div class="d"><small>Depois</small><b>27 min</b></div></div>
+      </article>
+      <article class="res glass">
+        <div class="res-top"><div class="res-av" style="background-image:url(img/ph-studio.webp)"></div><div><b>Diego S.</b><small>Plano Força</small></div></div>
+        <p>“Entrei para treinar sem dor nas costas. Hoje faço levantamento terra com técnica e confiança.”</p>
+        <div class="ba"><div><small>Gordura</small><b>26%</b></div><svg viewBox="0 0 40 12"><path d="M0 6h36M30 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div class="d"><small>Depois</small><b>15%</b></div></div>
+      </article>
+      <article class="res glass">
+        <div class="res-top"><div class="res-av" style="background-image:url(img/ph-cap.webp)"></div><div><b>Bruno A.</b><small>Plano Pesado</small></div></div>
+        <p>“O Alex me fez parar de treinar por ego. Menos volume inútil, mais carga onde importa.”</p>
+        <div class="ba"><div><small>Agachamento</small><b>110 kg</b></div><svg viewBox="0 0 40 12"><path d="M0 6h36M30 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div class="d"><small>Depois</small><b>160 kg</b></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. METODO -->
+<section class="method" id="metodo" data-tone="0.85">
+  <div class="wrap">
+    <div class="m-head"><p class="eyebrow rv">Método</p><h2 class="rv split">Quatro passos, nenhuma enrolação</h2></div>
+    <div class="m-list">
+      <div class="m-item"><span>01</span><div><h3>Avaliação em vídeo</h3><p>Você grava movimentos simples. O coach vê mobilidade, postura e pontos de atenção.</p></div><figure class="m-img"><img src="img/ph-weights.webp" alt="" loading="lazy"></figure><i class="m-line"></i></div>
+      <div class="m-item"><span>02</span><div><h3>Plano sob medida</h3><p>Treino e prato montados para o seu objetivo, sua agenda e o equipamento que você tem.</p></div><figure class="m-img"><img src="img/ph-run.webp" alt="" loading="lazy"></figure><i class="m-line"></i></div>
+      <div class="m-item"><span>03</span><div><h3>Acompanhamento semanal</h3><p>Revisão de carga, volume e descanso. O plano muda quando você muda.</p></div><figure class="m-img"><img src="img/ph-barbell.webp" alt="" loading="lazy"></figure><i class="m-line"></i></div>
+      <div class="m-item"><span>04</span><div><h3>Resultado que você mede</h3><p>Fotos, medidas e cargas no app. Você enxerga o ponto A e o ponto B.</p></div><figure class="m-img"><img src="img/ph-studio.webp" alt="" loading="lazy"></figure><i class="m-line"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. PLANOS -->
+<section class="plans" id="planos" data-tone="0.8">
+  <div class="wrap">
+    <div class="pl-head">
+      <p class="eyebrow rv">Planos</p>
+      <h2 class="rv split">Comece hoje, cancele quando quiser</h2>
+      <div class="toggle rv" id="toggle" role="group" aria-label="Periodicidade">
+        <i class="knob" id="knob"></i>
+        <button type="button" class="on" data-p="m" data-cursor>Mensal</button>
+        <button type="button" data-p="a" data-cursor>Anual <em>20% off</em></button>
+      </div>
+    </div>
+    <div class="pl-grid">
+      <article class="plan glass rv">
+        <h3>Start</h3><p class="pd">Para criar o hábito com plano e app.</p>
+        <div class="price"><small>R$</small><b data-m="59" data-a="47">59</b><span>/mês</span></div>
+        <small class="bill" data-m="Cobrado todo mês" data-a="Cobrado R$ 564 por ano">Cobrado todo mês</small>
+        <ul><li>Plano de treino individual</li><li>App com vídeos dos exercícios</li><li>Revisão do plano a cada 4 semanas</li><li>Comunidade de alunos</li></ul>
+        <a href="#cta" class="pill pill-ghost mag" data-cursor><span>Escolher Start</span></a>
+      </article>
+      <article class="plan glass feat-plan rv">
+        <span class="badge">Mais escolhido</span>
+        <h3>Pro</h3><p class="pd">Coach de perto e ajustes toda semana.</p>
+        <div class="price"><small>R$</small><b data-m="119" data-a="95">119</b><span>/mês</span></div>
+        <small class="bill" data-m="Cobrado todo mês" data-a="Cobrado R$ 1.140 por ano">Cobrado todo mês</small>
+        <ul><li>Tudo do Start</li><li>Revisão semanal com o coach</li><li>Plano de alimentação simples</li><li>Chat com resposta no mesmo dia</li><li>Relatório mensal de evolução</li></ul>
+        <a href="#cta" class="pill mag" data-cursor><span>Escolher Pro</span></a>
+      </article>
+      <article class="plan glass rv">
+        <h3>Elite</h3><p class="pd">Acompanhamento individual do Alex.</p>
+        <div class="price"><small>R$</small><b data-m="249" data-a="199">249</b><span>/mês</span></div>
+        <small class="bill" data-m="Cobrado todo mês" data-a="Cobrado R$ 2.388 por ano">Cobrado todo mês</small>
+        <ul><li>Tudo do Pro</li><li>Chamada de vídeo quinzenal</li><li>Análise de técnica por vídeo</li><li>Planejamento de competição</li></ul>
+        <a href="#cta" class="pill pill-ghost mag" data-cursor><span>Escolher Elite</span></a>
+      </article>
+    </div>
+    <p class="pl-note rv">7 dias de garantia em qualquer plano. Se não gostar, devolvemos o valor.</p>
+  </div>
+</section>
+
+<!-- 10. FAQ -->
+<section class="faq" id="faq" data-tone="0.9">
+  <div class="wrap faq-grid">
+    <div><p class="eyebrow rv">Dúvidas</p><h2 class="rv split">Perguntas frequentes</h2></div>
+    <div class="acc">
+      <div class="acc-i"><button type="button" aria-expanded="false" data-cursor>Preciso de academia?<i></i></button><div class="acc-p"><p>Não. O programa Em casa funciona com peso do corpo e elástico. Se você tem academia, o plano usa os equipamentos que ela oferece.</p></div></div>
+      <div class="acc-i"><button type="button" aria-expanded="false" data-cursor>Sou iniciante, posso começar?<i></i></button><div class="acc-p"><p>Pode e deve. A avaliação em vídeo define o ponto de partida, e a carga sobe só quando a técnica está pronta.</p></div></div>
+      <div class="acc-i"><button type="button" aria-expanded="false" data-cursor>Em quanto tempo vejo resultado?<i></i></button><div class="acc-p"><p>Força e disposição costumam melhorar nas primeiras 3 semanas. Mudança visível no corpo aparece entre a 8ª e a 12ª.</p></div></div>
+      <div class="acc-i"><button type="button" aria-expanded="false" data-cursor>Posso trocar de plano depois?<i></i></button><div class="acc-p"><p>Sim, a qualquer momento, sem multa. O valor é ajustado proporcionalmente no próximo ciclo.</p></div></div>
+      <div class="acc-i"><button type="button" aria-expanded="false" data-cursor>Como funciona a garantia?<i></i></button><div class="acc-p"><p>Você testa por 7 dias. Se decidir sair, pedimos só uma mensagem e devolvemos tudo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. CTA FINAL -->
+<section class="cta" id="cta" data-tone="0">
+  <div class="cta-word" aria-hidden="true">RITMO+</div>
+  <div class="cta-ath" id="ctaAth"><img src="img/cut-lift.webp" alt="Atleta levantando halteres acima da cabeça" loading="lazy" width="1184" height="900"></div>
+  <div class="cta-in">
+    <p class="eyebrow">Sua vez</p>
+    <h2 class="cta-title" id="ctaTitle"><span class="cl"><span class="cli">Seu ritmo</span></span><span class="cl"><span class="cli">começa agora</span></span></h2>
+  </div>
+  <div class="cta-foot">
+    <p class="cta-sub">Faça a avaliação grátis e receba seu primeiro plano em até 48 horas.</p>
+    <div class="cta-btns"><a href="#planos" class="pill pill-lg pill-white mag" data-cursor><span>Quero começar</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><small>Sem cartão para a avaliação</small></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><a href="#top" class="logo">RITMO<b>+</b></a><p>Treino personalizado e coaching de perto, com o Coach Alex Moura.</p></div>
+    <nav aria-label="Rodapé"><b>Navegar</b><a href="#transformacao">Transformação</a><a href="#programas">Programas</a><a href="#app">App</a><a href="#planos">Planos</a></nav>
+    <nav aria-label="Social"><b>Contato</b><a href="#cta">Instagram</a><a href="#cta">YouTube</a><a href="#cta">WhatsApp</a></nav>
+  </div>
+  <div class="wrap foot-bot"><span>2025 Ritmo+. Todos os direitos reservados.</span><span>Projeto de demonstração</span></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="webgl.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

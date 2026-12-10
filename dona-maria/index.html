@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marmita da Dona Maria · Monte a sua marmita</title>
+<meta name="description" content="Conceito de design: monte a sua marmita escolhendo arroz, feijão, mistura, verde e acompanhamento. Marca fictícia.">
+<meta name="theme-color" content="#2B4BEA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E5322D'/%3E%3Cpath d='M7 14h18v6a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6z' fill='%23FFD21F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="collage" aria-hidden="true"></div>
+  <div id="paper-grain" aria-hidden="true"></div>
+
+  <a id="logo" href="./" aria-label="Marmita da Dona Maria, início">
+    <svg class="pot" viewBox="0 0 48 40" aria-hidden="true">
+      <path d="M8 16h32v8a12 12 0 0 1-12 12h-8A12 12 0 0 1 8 24z" fill="#E5322D"/>
+      <rect x="5" y="13" width="38" height="5" rx="2.5" fill="#E5322D" stroke="#FFD21F" stroke-width="1.5"/>
+      <path d="M18 9c0-3 3-3 3-6M26 9c0-3 3-3 3-6" fill="none" stroke="#E5322D" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M38 7l4-5" stroke="#E5322D" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="2.5" r="3" fill="#E5322D"/>
+    </svg>
+    <span class="wm"><b>MARMITA</b><i>da Dona Maria</i></span>
+  </a>
+
+  <button id="snd" type="button" aria-pressed="false" aria-label="Ligar o som">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <main id="stage">
+    <section id="table-wrap" aria-label="Opções do passo atual">
+      <img id="table" src="assets/table.webp" alt="" width="727" height="721" decoding="async">
+      <div id="bowls" role="group" aria-label="Escolha uma opção"></div>
+    </section>
+
+    <section id="card" aria-live="polite" aria-label="Passo atual">
+      <div class="card-in">
+        <p class="kicker"><span id="c-step">PASSO 1/6</span></p>
+        <h1 id="c-title">A BASE</h1>
+        <p id="c-desc">Escolha um arroz para a sua marmita</p>
+        <p id="c-hint" class="hint" hidden></p>
+        <div class="c-actions">
+          <button type="button" id="b-back" aria-label="Voltar um passo">‹ voltar</button>
+          <button type="button" id="b-next" aria-label="Avançar para o próximo passo" hidden>seguir ›</button>
+          <button type="button" id="b-reset" aria-label="Refazer a marmita do zero">refazer</button>
+          <button type="button" id="b-surprise" aria-label="Montar uma marmita aleatória">surpreenda-me</button>
+        </div>
+        <button type="button" id="b-close" class="close-btn" hidden>FECHAR PEDIDO</button>
+      </div>
+    </section>
+
+    <section id="tray-wrap" aria-label="Sua marmita">
+      <div id="tray-bob">
+        <img id="tray" src="assets/tray.webp" alt="Tabuleiro vermelho de marmita com cinco divisórias" width="1000" height="643" decoding="async">
+        <div id="slots">
+          <div class="slot" data-slot="base"></div>
+          <div class="slot" data-slot="feijao"></div>
+          <div class="slot" data-slot="fogao"></div>
+          <div class="slot" data-slot="verde"></div>
+          <div class="slot" data-slot="acomp1"></div>
+          <div class="slot" data-slot="acomp2"></div>
+        </div>
+        <div id="size-sticker" aria-hidden="true"><b></b></div>
+        <div id="drink-sticker" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <aside id="receipt" aria-label="Recibo do pedido" class="">
+      <button type="button" id="r-handle" aria-expanded="false" aria-controls="r-paper"><span>RECIBO</span><b id="r-handle-total">R$ 0,00</b><i aria-hidden="true">▲</i></button>
+      <div class="paper" id="r-paper">
+        <div class="r-head"><b>MARMITA</b><span>DA DONA MARIA</span><small>QUENTINHA DELIVERY</small></div>
+        <div class="r-meta"><span class="r-order">PEDIDO #----</span><span class="r-date"></span></div>
+        <ul class="r-lines" id="r-lines"></ul>
+        <div class="r-total"><span>TOTAL</span><b id="r-total">R$ 0,00</b></div>
+        <svg class="r-bars" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <button type="button" id="r-btn">EMBALAR MINHA MARMITA</button>
+      </div>
+    </aside>
+  </main>
+
+  <img id="hand" src="assets/hand.webp" alt="" aria-hidden="true" width="181" height="947">
+  <div id="fx" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <section id="final" hidden aria-label="Pedido finalizado">
+    <div class="f-head"><h2>SUA MARMITA<br>ESTÁ A CAMINHO!</h2><p>Chega quentinha em 25 a 35 min. Bom apetite!</p></div>
+    <div class="f-tray" id="f-tray"></div>
+    <div class="f-receipt" id="f-receipt"></div>
+    <button type="button" id="f-again">MONTAR OUTRA</button>
+  </section>
+
+  <footer id="foot">Conceito de design, marca fictícia. Nenhum pedido real é feito.</footer>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/collage.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

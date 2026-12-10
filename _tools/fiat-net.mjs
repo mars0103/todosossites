@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const b = await chromium.connectOverCDP('http://localhost:9341');
+const p = b.contexts()[0].pages()[0];
+const urls=[]; p.on('response',r=>{const u=r.url(); if(/fiat/.test(u)&&!/google|teads/.test(u)) urls.push(r.status()+' '+r.request().resourceType()+' '+u)});
+await p.goto(process.argv[2],{waitUntil:'domcontentloaded'}); await p.waitForTimeout(9000);
+await p.screenshot({path:'out/fiat-explore.png'});
+fs.writeFileSync('fiat-raw/net-'+process.argv[3]+'.txt',urls.join('\n'));
+console.log(await p.evaluate(()=>document.body.innerText.slice(0,2500)));
+console.log(urls.filter(u=>!/\.(woff2?|css|js)\b/.test(u)).slice(0,100).join('\n'));
+process.exit(0);

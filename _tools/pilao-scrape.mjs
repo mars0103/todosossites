@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport:{width:1440,height:900}, userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36', locale:'pt-BR' });
+await p.goto('https://www.pilao.com.br/',{waitUntil:'domcontentloaded',timeout:60000}).catch(e=>console.log('goto',e.message));
+await p.waitForTimeout(6000);
+await p.screenshot({path:'out/pilao-ref1.png'});
+await p.evaluate(()=>window.scrollTo(0,1200)); await p.waitForTimeout(1500);
+await p.screenshot({path:'out/pilao-ref2.png'});
+const imgs = await p.evaluate(()=>[...document.querySelectorAll('img,source,svg use')].map(i=>(i.currentSrc||i.src||i.srcset||i.getAttribute('href')||'')).filter(Boolean).slice(0,120));
+console.log(p.url()); console.log(imgs.join('\n'));
+console.log(await p.evaluate(()=>document.body.innerText.slice(0,1500)));
+await b.close();

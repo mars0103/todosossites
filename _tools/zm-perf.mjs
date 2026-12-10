@@ -1,0 +1,28 @@
+import { open } from './zm-lib.mjs';
+const [W, H, mob, DSF] = [+(process.argv[2] || 1440), +(process.argv[3] || 900), process.argv[4] === 'm', +(process.argv[5] || 1)];
+const { b, p, errs } = await open({ w: W, h: H, mobile: mob, url: 'http://localhost:5174/ze-da-manga/?fps=1' });
+const gl = await p.evaluate(() => { const c = document.createElement('canvas').getContext('webgl'); const e = c.getExtension('WEBGL_debug_renderer_info'); return c.getParameter(e.UNMASKED_RENDERER_WEBGL); });
+const rec = async (name, fn, ms) => {
+  await p.evaluate(() => { window.__ft = []; let l = performance.now(); const f = t => { window.__ft.push(t - l); l = t; if (window.__rec) requestAnimationFrame(f); }; window.__rec = true; requestAnimationFrame(f); __zm.stage.rendered = 0; __zm.stage.ticks = 0; });
+  await fn(); await p.waitForTimeout(ms);
+  const r = await p.evaluate(() => { window.__rec = false; const a = window.__ft.slice(5).sort((x, y) => x - y), q = f => a[Math.min(a.length - 1, Math.floor(a.length * f))]; const avg = a.reduce((x, y) => x + y, 0) / a.length; return { n: a.length, fps: 1000 / avg, p50: q(.5), p95: q(.95), p99: q(.99), max: a[a.length - 1], over: a.filter(x => x > 17.5).length / a.length * 100, rend: __zm.stage.rendered, ticks: __zm.stage.ticks, pr: __zm.stage.pr }; });
+  console.log(`${name.padEnd(14)} ${W}x${H}${mob ? 'm' : ''} fps=${r.fps.toFixed(1)} p50=${r.p50.toFixed(1)} p95=${r.p95.toFixed(1)} p99=${r.p99.toFixed(1)} max=${r.max.toFixed(0)} >16.7=${r.over.toFixed(1)}% renders=${r.rend}/${r.ticks} pr=${r.pr}`);
+};
+console.log('GPU:', gl);
+await rec('intro', async () => {}, 5000);
+await p.evaluate(() => __zm.go('manga'));  await p.waitForTimeout(3200);
+await p.evaluate(() => __zm.go('peel')); await p.waitForTimeout(1500);
+const c = await p.evaluate(() => { const s = __zm.stage, v = s.mango.group.getWorldPosition(new s.camera.position.constructor()).project(s.camera), r = s.canvas.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; });
+await rec('descascar', async () => { await p.mouse.move(c[0] - 80, c[1] - 150); await p.mouse.down(); for (let k = 0; k < 40; k++) { await p.mouse.move(c[0] - 80 + (k % 10) * 16, c[1] - 150 + Math.floor(k / 10) * 90, { steps: 4 }); await p.waitForTimeout(40); } await p.mouse.up(); }, 500);
+await p.evaluate(() => __zm.stage.peelAuto()); await p.waitForTimeout(1500);
+await p.evaluate(() => { __zm.S.peelDone = true; __zm.go('cut'); }); await p.waitForTimeout(2500);
+await rec('cortar', async () => { await p.evaluate(() => __zm.stage.cutAll()); }, 5000);
+await p.evaluate(() => { __zm.S.cutDone = true; __zm.go('pot'); });
+await rec('pote-entrando', async () => {}, 6000);
+await p.evaluate(() => { __zm.S.stripsIn = true; __zm.go('build'); });
+await p.waitForTimeout(2000);
+await rec('montar-bisnaga', async () => { await p.evaluate(() => __zm.applyCombo(__zm.COMBOS[1])); }, 12000);
+await rec('girar-pote', async () => { const r = [W * 0.35, H * 0.5]; await p.mouse.move(r[0], r[1]); await p.mouse.down(); for (let k = 0; k < 60; k++) { await p.mouse.move(r[0] + Math.sin(k / 6) * 120, r[1], { steps: 2 }); await p.waitForTimeout(16); } await p.mouse.up(); }, 300);
+await p.evaluate(() => __zm.go('summary')); 
+await rec('fechar-tampa', async () => {}, 4500);
+console.log(errs.join('\n') || 'sem erros'); await b.close();

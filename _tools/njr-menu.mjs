@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', headless:false, args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.type()+' '+m.text())});
+await p.goto('http://localhost:5174/neymar/'); await p.waitForTimeout(5500);
+await p.click('#burger'); await p.waitForTimeout(1300);
+console.log(await p.evaluate(()=>[document.body.className, getComputedStyle(document.querySelector('#menu')).opacity]));
+await p.screenshot({path:'D:/sites/_tools/njr-tmp/menu.png'});
+await p.click('#menu a[data-goto="#camisas"]'); await p.waitForTimeout(400); await p.screenshot({path:'D:/sites/_tools/njr-tmp/wipe.png'}); await p.waitForTimeout(2600);
+await p.screenshot({path:'D:/sites/_tools/njr-tmp/after-jump.png'}); console.log(await p.evaluate(()=>[document.querySelector('#wipe').style.visibility, document.querySelector('#wipe i').style.transform, scrollY, document.querySelector('#camisas').getBoundingClientRect().top, document.elementFromPoint(700,60).outerHTML.slice(0,120), document.elementFromPoint(300,500).outerHTML.slice(0,120), getComputedStyle(document.querySelector('#hdr')).opacity]));
+console.log(errs.join('\n')||'no errors'); await b.close();

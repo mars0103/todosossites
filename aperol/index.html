@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aperol — L'ora dello Spritz</title>
+<meta name="description" content="Passeio imersivo em WebGL pelo universo do Aperol: a garrafa gelada, a anatomia, o líquido e o Spritz 3·2·1. Conceito de design não oficial.">
+<meta name="theme-color" content="#0a3fb0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23FF5A00%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body class="loading">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="scroller"></div>
+<svg id="lines" aria-hidden="true"></svg>
+<div id="notes"></div>
+
+<!-- preloader -->
+<div id="pre">
+  <div class="pre-in">
+    <svg id="pre-bottle" viewBox="0 0 120 300" aria-hidden="true"></svg>
+    <div class="pre-count"><span id="pre-n">000</span><small>%</small></div>
+    <div class="pre-txt hud-font">Gelando a garrafa</div>
+  </div>
+</div>
+
+<!-- painéis de fotografia (revelados por máscara durante o scroll) -->
+<div id="photos">
+  <section class="photo p1" data-a="0.30" data-b="0.385" data-fade="0.02">
+    <div class="ph pbig"><i style="background-image:url(assets/photos/a-mao-taca.jpg)"></i></div>
+    <div class="ph ps1"><i style="background-image:url(assets/photos/b-gelo-gotas.jpg)"></i></div>
+    <div class="ph ps2"><i style="background-image:url(assets/photos/e-garrafa-bloco.jpg)"></i></div>
+    <p class="cap"><span class="hud-font">Verão · Spritz</span><b>Laranja.<br>Gelo.<br>Cobalto.</b></p>
+  </section>
+  <section class="photo p2" data-a="0.595" data-b="0.675" data-fade="0.02">
+    <div class="ph pbig"><i style="background-image:url(assets/photos/d-brinde.jpg)"></i></div>
+    <div class="ph ps1"><i style="background-image:url(assets/photos/c-laranjas.jpg)"></i></div>
+    <div class="ph ps2"><i style="background-image:url(assets/photos/f-selfie.jpg)"></i></div>
+    <p class="cap"><span class="hud-font">L'ora dello Spritz</span><b>A hora<br>de brindar.</b></p>
+  </section>
+</div>
+
+<div class="bars t" id="barT"></div><div class="bars b" id="barB"></div>
+<!-- HUD -->
+<header class="hud">
+  <a class="mark" href="#" id="mark" data-mag aria-label="Aperol — topo"><canvas id="logo" width="320" height="154"></canvas></a>
+  <div class="tr">
+    <button class="ibtn hud-font" id="snd" data-mag data-cursor="som" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="snd-t">som off</span></button>
+    <button class="ibtn hud-font" id="menu-btn" data-mag data-cursor="menu" aria-expanded="false"><span>menu</span><b></b></button>
+  </div>
+  <div class="bl hud-font" id="bl"><span>scroll</span> <span id="pct">000</span>%<div class="bar"><i id="barfill"></i></div></div>
+  <div class="br hud-font" id="br"><span id="chn">01</span>/05 <span id="cht">Aperol</span></div>
+</header>
+
+<!-- menu -->
+<nav id="menu" aria-hidden="true">
+  <div class="menu-in">
+    <div class="menu-k hud-font">Índice</div>
+    <ol id="menu-list"></ol>
+    <div class="menu-f hud-font">Conceito de design não oficial · Aperol é marca de seus titulares</div>
+  </div>
+</nav>
+
+<!-- capítulos -->
+<main id="chapters">
+  <section class="ch c2 gch" data-g="1" data-a="0.83" data-b="0.874" data-fade="0.012">
+    <p class="hud-font kicker">Capítulo 05 — O servir</p>
+    <h2 class="big">Gelo.<br><em>Espumante</em>.<br>Aperol.</h2>
+  </section>
+
+  <section class="ch c0" data-a="-1" data-b="0.09" data-fade="0.03">
+    <div class="herotag hud-font">
+      <span>Aperol Aperitivo · 11% vol. · Dal 1919</span>
+      <div class="scrl" id="hint"><span>role para descer</span><i></i></div>
+    </div>
+  </section>
+
+  <section class="ch c2" data-a="0.11" data-b="0.29" data-fade="0.03">
+    <p class="hud-font kicker">01 · gelada</p>
+    <h2 class="mid">Gelada.<br>Na <em>hora</em>.</h2>
+    <p class="small">Condensação, gotas e luz dura de verão. Role para girar a garrafa.</p>
+  </section>
+
+  <section class="ch c3" data-a="0.415" data-b="0.60" data-fade="0.025">
+    <p class="hud-font kicker">02 · anatomia</p>
+    <h2 class="mid">Sete peças, um <em>ícone</em></h2>
+    <p class="tip hud-font">Role, passe o mouse ou clique numa peça.</p>
+    <ul id="parts" class="parts hud-font"></ul>
+    <div class="actions hud-font">
+      <button id="asm" class="btn" data-mag data-cursor="montar"><span id="asm-t">Montar</span></button>
+      <button id="unfocus" class="btn ghost hud-font" data-mag>vista geral</button>
+    </div>
+  </section>
+
+  <section class="ch c4" data-a="0.70" data-b="0.775" data-fade="0.02">
+    <p class="hud-font kicker">03 · mergulho</p>
+    <h2 class="big center">Dentro do <em>laranja</em></h2>
+    <p class="small center">Botânicos, raízes e casca de laranja amarga, em suspensão.</p>
+  </section>
+
+  <section class="ch c5" data-a="0.805" data-b="0.915" data-fade="0.02">
+    <p class="hud-font kicker">04 · spritz</p>
+    <h2 class="mid right">A regra<br><em>3 · 2 · 1</em></h2>
+    <div class="serve hud-font" id="serve">
+      <div class="layers">
+        <div class="ly" data-i="0"><b>3</b><span>Prosecco</span><i></i></div>
+        <div class="ly" data-i="1"><b>2</b><span>Aperol</span><i></i></div>
+        <div class="ly" data-i="2"><b>1</b><span>Água com gás</span><i></i></div>
+      </div>
+      <button id="pour" class="btn pour" data-mag data-cursor="servir"><span id="pour-t">Segure para servir</span></button>
+      <button id="reset" class="btn ghost" data-mag>esvaziar</button>
+    </div>
+  </section>
+
+  <section class="ch c6" data-g="1" data-a="0.9" data-b="2" data-fade="0.03">
+    <h2 class="giant fin">L'ora dello<br><em>Spritz</em></h2>
+    <a class="cta hud-font" href="https://www.aperol.com/pt-br/" target="_blank" rel="noopener" data-mag data-cursor="ver"><span>Descubra mais no aperol.com</span><b>↗</b></a>
+    <footer class="foot hud-font">
+      <div class="fl"><a href="https://www.aperol.com/pt-br/" target="_blank" rel="noopener">aperol.com/pt-br ↗</a><a href="#" id="totop">voltar ao topo ↑</a><a href="#" id="idx">índice</a></div>
+      <p class="legal">Conceito de design não oficial. Aperol é marca de seus titulares. Beba com moderação. Proibido para menores de 18 anos.</p>
+      <p class="credit">Conceito de fã · WebGL · Three.js · GSAP · Lenis · fotos geradas por IA</p>
+    </footer>
+  </section>
+</main>
+
+<!-- ui contextual (hover) -->
+<div id="acard" class="hud-font"><i id="ac-n"></i><b id="ac-t"></b><span id="ac-d"></span></div>
+<div id="partcard" class="hud-font"><i id="pc-n"></i><b id="pc-t"></b><span id="pc-d"></span></div>
+<div id="cursor"><span id="cursor-t" class="hud-font"></span></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#0a3fb0;color:#fff">Este site precisa de JavaScript e WebGL.</p></noscript>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

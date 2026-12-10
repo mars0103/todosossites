@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E61D2B">
+<title>Coca-Cola | Máquina gelada (conceito)</title>
+<meta name="description" content="Conceito não oficial de site: escolha o número, pague, veja a lata cair, abra e sirva no copo. Coca-Cola, Fanta, Sprite e Kuat.">
+<link rel="icon" href="img/lata-coca.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="splash" id="splash" role="presentation">
+  <i class="sp-c sp-c1"></i><i class="sp-c sp-c2"></i>
+  <div class="sp-in"><div class="sp-logo" aria-label="Coca-Cola"></div><p>Gelando a máquina</p><div class="sp-bar"><i></i></div></div>
+</div>
+
+<!-- Menu -->
+<header class="nav" id="nav">
+  <a class="brand" href="#topo" aria-label="Coca-Cola"><span class="logo"></span></a>
+  <nav class="nav-l" aria-label="Principal">
+    <a href="#como">Como funciona</a>
+    <a href="#produtos">Sabores</a>
+    <a href="#maquina">Máquina</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#faq">Perguntas</a>
+  </nav>
+  <div class="nav-r">
+    <span class="aviso">Conceito não oficial</span>
+    <a class="cta" href="#maquina">Ir pra máquina</a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    
+    <div class="hero-in">
+      <div class="hero-txt">
+        <p class="kick">Máquina gelada</p>
+        <h1>Aperte o número.<br>A gelada desce.</h1>
+        <p class="lead">Escolha a sua, pague, veja a lata cair e sirva no copo com gelo. A máquina mais refrescante da internet fica logo abaixo.</p>
+        <div class="hero-btns">
+          <a class="btn btn-w" href="#maquina">Abrir a máquina</a>
+          <a class="btn btn-o" href="#produtos">Ver os sabores</a>
+        </div>
+      </div>
+      <div class="hero-vis" id="heroVis">
+        <i class="orb o1"></i><i class="orb o2"></i>
+        <img class="hv hv-l" data-d="22" src="img/lata-laranja.webp" alt="Lata de Fanta Laranja">
+        <img class="hv hv-r" data-d="-26" src="img/lata-sprite.webp" alt="Lata de Sprite">
+        <img class="hv hv-c" data-d="12" src="img/garrafa.webp" alt="Garrafa de Coca-Cola">
+        <div class="hv-label" data-d="12"><span class="logo"></span></div>
+        <img class="hv hv-f" data-d="-34" src="img/lata-coca.webp" alt="Lata de Coca-Cola">
+        <img class="hv hv-g" data-d="30" src="img/lata-uva.webp" alt="Lata de Fanta Uva">
+      </div>
+    </div>
+    <a class="scroll" href="#produtos" aria-label="Rolar"><i></i></a>
+  </section>
+
+  <div class="tabs"><div class="tabs-in"><a href="#como">Como funciona</a><a href="#produtos">Sabores</a><a class="on" href="#maquina">Máquina</a></div></div>
+
+  <!-- Como funciona -->
+  <section class="sec como" id="como">
+    <div class="wrap center">
+      <h2>Uma máquina de verdade, na sua tela</h2>
+      <p class="sub">Escolha o refrigerante pelo número, pague com nota ou moeda, veja a lata cair, abra e sirva no copo com gelo.</p>
+      <h3 class="mini">Como funciona?</h3>
+      <ol class="steps">
+        <li><span class="circ">1</span><b>Digite o número</b><p>Use o painel da máquina. Cada sabor tem um número de 1 a 6.</p></li>
+        <li><span class="circ">2</span><b>Pague</b><p>Clique nas notas e moedas. Se passar do valor, vem troco.</p></li>
+        <li><span class="circ">3</span><b>Retire e sirva</b><p>Pegue a lata na bandeja, abra e derrame no copo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Sabores -->
+  <section class="sec produtos" id="produtos">
+    <div class="wrap">
+      <h2 class="left">Escolha o seu número</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- Máquina -->
+  <section class="maq" id="maquina">
+    <div class="maq-bg"></div>
+    <div class="maq-wrap">
+      <div class="maq-head">
+        <h2>Digite, pague e retire</h2>
+      </div>
+      <div class="maq-grid">
+        <div class="mach-box" id="machBox"><div class="machine" id="machine"></div></div>
+
+        <div class="side">
+          <ol class="passos" id="passos">
+            <li data-p="1"><b>1</b><span>Digite o número no painel.</span></li>
+            <li data-p="2"><b>2</b><span>Pague com nota ou moeda.</span></li>
+            <li data-p="3"><b>3</b><span>Retire a lata na bandeja.</span></li>
+            <li data-p="4"><b>4</b><span>Abra e sirva no copo.</span></li>
+          </ol>
+          <div class="wallet">
+            <h3>Sua carteira</h3>
+            <div class="money" id="money"></div>
+          </div>
+          <div class="table" id="table">
+            <div class="mesa-top" id="mesaTop"></div>
+            <div class="mesa-can" id="mesaCan"></div>
+            <div class="glass" id="glass"><img class="g-ghost" id="gGhost" alt="" draggable="false"><img class="g-full" id="gFull" alt="" draggable="false"><div class="bubs" id="bubs"></div></div>
+            <p class="mesa-msg" id="mesaMsg">Sua bebida vai aparecer aqui.</p>
+            <button class="again" id="again" hidden>Pegar outra</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section class="sec sobre" id="sobre">
+    <div class="wrap sobre-g">
+      <div>
+        <h2 class="left">Uma máquina que dá vontade</h2>
+        <p class="txt">Um site de conceito que troca a página de produto parada por uma coisa que você faz com as mãos: escolher, pagar, ouvir a lata cair e abrir. O objetivo é simples, que dê sede.</p>
+        <p class="txt">Tudo aqui é fictício e feito para demonstração. Preços e sabores são de exemplo.</p>
+      </div>
+      <ul class="feat">
+        <li><b>01</b><span>Painel numérico de verdade</span></li>
+        <li><b>02</b><span>Pagamento com notas e moedas, com troco</span></li>
+        <li><b>03</b><span>Lata que cai e quica na bandeja</span></li>
+        <li><b>04</b><span>Abrir, servir e ouvir o gás com os olhos</span></li>
+      </ul>
+    </div>
+  </section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap center">
+    <h2>Perguntas frequentes</h2>
+    <div class="acc">
+      <details><summary>Isso vende refrigerante de verdade?</summary><p>Não. É um site de conceito, feito para demonstração. Nenhuma compra ou pagamento real acontece aqui.</p></details>
+      <details><summary>Posso comprar mais de uma bebida?</summary><p>Pode. Depois de servir no copo, clique em "Pegar outra" e a máquina fica liberada de novo.</p></details>
+      <details><summary>O que acontece se eu pagar a mais?</summary><p>A máquina devolve o troco em moedas no copinho. Clique nele para recolher.</p></details>
+    </div>
+    <a class="btn btn-red" href="#maquina">Ir pra máquina</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top"><span class="the">THE</span><span class="logo"></span><span class="the">COMPANY</span></div>
+    <div class="foot-cols">
+      <div><h4>Sobre o conceito</h4><a href="#como">Como funciona</a><a href="#produtos">Sabores</a><a href="#sobre">Sobre</a></div>
+      <div><h4>Precisa de ajuda?</h4><a href="#faq">Perguntas frequentes</a><a href="#maquina">A máquina</a></div>
+      <div><h4>Legal</h4><a>Site de conceito não oficial</a><a>Preços de exemplo</a></div>
+    </div>
+    <p class="foot-note">Site de conceito não oficial, criado para demonstração. Coca-Cola, Fanta, Sprite e Kuat são marcas de seus titulares. Nenhuma venda real é feita neste site. Fotos das embalagens brasileiras: Open Food Facts, licença CC BY-SA, colaboradores do projeto.</p>
+  </div>
+</footer>
+
+<div id="fly"></div>
+<canvas class="fx" id="fx"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

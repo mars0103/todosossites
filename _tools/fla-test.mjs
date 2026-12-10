@@ -1,0 +1,21 @@
+import { chromium } from 'playwright';
+const [,, w='1440', h='900', tag='a'] = process.argv;
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({ viewport:{ width:+w, height:+h } })).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,160))});
+p.on('requestfailed',r=>errs.push('REQFAIL '+r.url().slice(-60)));
+await p.goto('http://127.0.0.1:5174/flamengo/',{waitUntil:'domcontentloaded'});
+const sh = n => p.screenshot({path:`out/fla-${tag}-${n}.png`});
+await p.waitForTimeout(1200); await sh('0-loader');
+await p.waitForFunction('window.__fla',{timeout:90000}); await p.waitForTimeout(3500); await sh('1-hero');
+const H = await p.evaluate(()=>document.documentElement.scrollHeight); console.log('altura',H);
+const stops = {portal:.0};
+async function go(y,n,wt=1600){ await p.evaluate(v=>window.__fla.lenis.scrollTo(v,{immediate:true}),y); await p.waitForTimeout(wt); await sh(n); }
+const pos = await p.evaluate(()=>{ const r=id=>document.querySelector(id).getBoundingClientRect().top+scrollY; return { portal:r('#portal'), hist:r('#historia'), jogos:r('#jogos'), nacao:r('#nacao'), elenco:r('#elenco'), tacas:r('#tacas'), idolos:r('#idolos'), final:r('#final') }; });
+console.log(JSON.stringify(pos));
+const vh=+h;
+await go(pos.portal+vh*0.6,'2-portal-a'); await go(pos.portal+vh*1.6,'3-portal-b'); await go(pos.portal+vh*2.6,'4-portal-c'); await go(pos.portal+vh*3.6,'5-portal-d'); await go(pos.portal+vh*4.6,'6-portal-e');
+await go(pos.hist+vh*1.2,'7-hist-a'); await go(pos.hist+vh*3,'8-hist-b'); await go(pos.hist+vh*5,'9-hist-c');
+await go(pos.jogos+vh*.3,'9b-jogos',2600); await go(pos.nacao+vh*.3,'10-nacao'); await go(pos.elenco+vh*.4,'11-elenco-a'); await go(pos.elenco+vh*1.2,'12-elenco-b');
+await go(pos.tacas+vh*.3,'13-tacas'); await go(pos.idolos+vh*.5,'14-idolos'); await go(pos.final+vh*.2,'15-final',2200);
+console.log(JSON.stringify(errs.slice(0,10))); await b.close();

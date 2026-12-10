@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const [W,H]=[+(process.argv[2]||1440),+(process.argv[3]||900)];
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-gpu'] });
+const p = await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push('PE '+e.stack.slice(0,400))); p.on('console',m=>{ if(['error','warning'].includes(m.type())) errs.push(m.type()+' '+m.text().slice(0,200)); });
+await p.goto('http://localhost:5174/stanley/',{waitUntil:'load'});
+await p.waitForTimeout(700); await p.screenshot({path:'out/st-01-splash.png'});
+await p.waitForTimeout(3800); await p.screenshot({path:'out/st-02-default.png'});
+console.log(errs.join('\n')||'no errors');
+await b.close();

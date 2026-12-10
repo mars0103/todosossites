@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1033">
+<title>Simulador de Barba | Conceito Gillette</title>
+<meta name="description" content="Site conceito: simulador de barba 3D. Escolha o estilo e o aparelho, aplique a espuma, barbeie arrastando a lâmina e veja o seu resultado.">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="fonts/Jost-800i.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Jost-500.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body class="loading" data-step="0">
+
+<div class="splash" id="splash" aria-hidden="true">
+  <img src="img/logo.png" alt="" width="174" height="41">
+  <p>O melhor que um homem pode ter</p>
+  <i></i>
+</div>
+
+<canvas id="gl" role="img" aria-label="Rosto 3D para barbear. Use o mouse ou o dedo para arrastar a ferramenta sobre o rosto."></canvas>
+<div class="vapor" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="brand">
+    <img src="img/logo.png" alt="Gillette" width="116" height="27">
+    <span class="sep" aria-hidden="true"></span>
+    <h1>Simulador de <em>barba</em></h1>
+  </div>
+  <ol class="stepper" id="stepper" aria-label="Etapas">
+    <li class="stp" data-step="0"><b>1</b><span>Perfil</span></li>
+    <li class="stp" data-step="1"><b>2</b><span>Espuma</span></li>
+    <li class="stp" data-step="2"><b>3</b><span>Barbear</span></li>
+    <li class="stp" data-step="3"><b>4</b><span>Acabamento</span></li>
+  </ol>
+  <div class="util">
+    <button type="button" id="btnRinseTop" class="ghost" hidden><span>Enxaguar lâmina</span></button>
+    <button type="button" id="btnVapor" class="ghost icon" aria-pressed="false" aria-label="Vapor no espelho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-2 0-3-1.4-3-3s1.2-3 3-3c0-2.4 1.8-4 4-4 1.8 0 3.2 1 3.8 2.4C17 10.2 19 11.6 19 14c0 2.4-1.6 4-3.8 4z" fill="currentColor"/></svg><span>Vapor</span></button>
+    <button type="button" id="btnSound" class="ghost icon" aria-pressed="false" aria-label="Ligar ou desligar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Som</span></button>
+    <button type="button" id="btnReset" class="ghost icon" aria-label="Recomeçar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7M5 4v5.5h5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Recomeçar</span></button>
+  </div>
+</header>
+
+<aside class="panel" id="panel" aria-label="Controles">
+  <!-- 1. PERFIL -->
+  <section data-for="0">
+    <p class="kick">Etapa 1 de 4</p>
+    <h2>Matheus, <em>bora</em> barbear?</h2>
+    <p class="lead">Escolha a barba de hoje e o aparelho. Depois é só espalhar a espuma e arrastar a lâmina sobre o rosto.</p>
+    <h3>Estilo da barba</h3>
+    <div class="chips" id="styleList"></div>
+    <h3>Aparelho</h3>
+    <div class="cards" id="razorList"></div>
+    <h3>Sua pele</h3>
+    <div class="chips two" id="skinList">
+      <button type="button" class="chip" data-skin="normal" aria-pressed="true"><b>Normal</b></button>
+      <button type="button" class="chip" data-skin="sens" aria-pressed="false"><b>Sensível</b></button>
+    </div>
+    <div class="actions"><button type="button" class="btn" id="btnStart"><span>Começar</span></button><button type="button" class="btn alt" id="btnFree"><span>Modo livre</span></button></div>
+    <p class="mini">Modo livre: apare e desenhe o contorno com o Styler, sem nota.</p>
+  </section>
+  <!-- 2. ESPUMA -->
+  <section data-for="1" hidden>
+    <p class="kick">Etapa 2 de 4</p>
+    <h2>Espalhe a <em>espuma</em></h2>
+    <p class="lead">Segure e arraste a lata sobre bochechas, queixo e pescoço. Quanto mais você demora num ponto, mais volume.</p>
+    <div class="cards four" id="foamList"></div>
+    <p class="note" id="foamNote"></p>
+    <div class="prog"><span>Cobertura</span><div class="bar" id="foamCov"><i></i></div><b id="foamPct">0%</b></div>
+    <div class="actions"><button type="button" class="btn alt" id="btnBack1"><span>Voltar</span></button><button type="button" class="btn" id="btnToShave" disabled><span>Pronto, barbear</span></button></div>
+  </section>
+  <!-- 3. BARBEAR -->
+  <section data-for="2" hidden>
+    <p class="kick">Etapa 3 de 4</p>
+    <h2>Hora de <em>barbear</em></h2>
+    <p class="lead">Segure e arraste o aparelho em linhas curtas. Gire o rosto com as setas para alcançar as costeletas e o pescoço.</p>
+    <div class="razor"><b id="razorName"></b><ul id="razorFeat"></ul></div>
+    <div id="combs" class="combs"><span>Pente do Styler</span></div>
+    <div class="prog"><span>Sujeira na lâmina</span><div class="bar inv"><i id="clogFill"></i></div><button type="button" class="mini-btn" id="btnRinse">Enxaguar</button></div>
+    <div class="actions"><button type="button" class="btn alt" id="btnBack2"><span>Mais espuma</span></button><button type="button" class="btn" id="btnDone2"><span>Concluir</span></button></div>
+  </section>
+  <section data-for="free" hidden>
+    <div class="actions"><button type="button" class="btn" id="btnDoneFree"><span>Finalizar estilo</span></button></div>
+  </section>
+  <!-- 4. ACABAMENTO -->
+  <section data-for="3" hidden>
+    <p class="kick">Etapa 4 de 4</p>
+    <h2>Enxágue e <em>finalize</em></h2>
+    <p class="lead">Passe a toalha para tirar o que sobrou de espuma e aplique o pós-barba para fechar com sensação de conforto.</p>
+    <ul class="steps"><li><b>Toalha</b> arraste em toques leves</li><li><b>Pós-barba</b> segure sobre o rosto</li></ul>
+    <div class="actions"><button type="button" class="btn" id="btnResult"><span>Ver resultado</span></button></div>
+  </section>
+</aside>
+
+<aside class="hud" id="hud" hidden aria-label="Medidores">
+  <div class="meters" data-m="shave">
+    <div class="m"><span>Rente</span><div class="bar" id="mRente"><i></i></div><b>0%</b></div>
+    <div class="m"><span>Conforto</span><div class="bar" id="mConf"><i></i></div><b>100%</b></div>
+    <div class="m"><span>Área barbeada</span><div class="bar" id="mArea"><i></i></div><b>0%</b></div>
+  </div>
+  <div class="tip" id="tip" aria-live="polite"><small>Academia de Barbear</small><p id="tipTxt"></p></div>
+</aside>
+
+<div class="dockwrap" id="dockwrap">
+  <button type="button" class="rot" id="rotL" aria-label="Girar o rosto para a esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="dock" id="dock" hidden></div>
+  <button type="button" class="rot" id="rotR" aria-label="Girar o rosto para a direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<section class="result" id="result" hidden aria-label="Resultado">
+  <h2 id="resTitle">Resultado</h2>
+  <div class="rgrid">
+    <div class="ba" id="baWrap" style="--p:50%">
+      <img id="baA" alt="Antes: rosto com barba" draggable="false"><img id="baB" class="b" alt="Depois: rosto barbeado" draggable="false">
+      <span class="lab l">Antes</span><span class="lab r">Depois</span><i class="hd" aria-hidden="true"></i>
+      <input type="range" min="2" max="98" value="50" aria-label="Comparar antes e depois">
+    </div>
+    <div class="score">
+      <div id="resNotaBox"><small>Nota de barbeado</small><div class="nota"><b id="resNota">0</b><span>/10</span></div><p id="resLabel"></p></div>
+      <div class="rbars" id="resBars">
+        <div class="m"><span>Rente</span><div class="bar" id="rRente"><i></i></div><b></b></div>
+        <div class="m"><span>Conforto</span><div class="bar" id="rConf"><i></i></div><b></b></div>
+        <div class="m"><span>Técnica</span><div class="bar" id="rTec"><i></i></div><b></b></div>
+        <div class="m"><span>Pele</span><div class="bar" id="rPele"><i></i></div><b></b></div>
+      </div>
+    </div>
+  </div>
+  <div class="rec">
+    <div class="rimg"><img id="recImg" alt=""></div>
+    <div class="rtxt">
+      <small>Recomendado para o seu perfil</small>
+      <h3 id="recName"></h3>
+      <p class="prof" id="recProf"></p>
+      <ul id="recWhy"></ul>
+      <div class="cta"><a class="btn" id="recCta" href="https://www.gillette.com.br/pt-br" target="_blank" rel="noopener noreferrer"><span>Ver no site oficial</span></a>
+        <a class="foamlink" id="recFoam" href="https://www.gillette.com.br/pt-br/produtos/geis-e-espumas-de-barbear" target="_blank" rel="noopener noreferrer"><img id="recFoamImg" alt=""><span>Combina com<br><b id="recFoamTxt"></b></span></a></div>
+    </div>
+  </div>
+  <div class="actions"><button type="button" class="btn alt" id="btnAgain"><span>Barbear de novo</span></button><button type="button" class="btn alt" id="btnFree2"><span>Modo livre</span></button><button type="button" class="btn alt" id="btnBackToFix"><span>Voltar ao acabamento</span></button></div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<footer class="foot">Conceito sem vínculo oficial com a Gillette. Marcas e imagens de produtos pertencem aos seus titulares.</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

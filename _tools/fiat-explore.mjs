@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.connectOverCDP('http://localhost:9341');
+const ctx = b.contexts()[0]; const p = ctx.pages()[0] || await ctx.newPage();
+const url = process.argv[2];
+await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000}).catch(e=>console.log('err',e.message));
+await p.waitForTimeout(6000);
+console.log(await p.title(), p.url());
+const txt = await p.evaluate(()=>document.body.innerText);
+console.log(txt.slice(0,+process.argv[3]||3000));
+const imgs = await p.evaluate(()=>[...document.querySelectorAll('img')].map(i=>i.currentSrc||i.src).filter(Boolean).slice(0,60));
+console.log(imgs.join('\n'));
+await p.screenshot({path:'out/fiat-explore.png'});
+process.exit(0);

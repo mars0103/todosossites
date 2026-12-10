@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Lição do Duo</title>
+<meta name="description" content="Paródia não oficial de uma lição de idiomas, com humor de 5ª série.">
+<link rel="icon" href="assets/duo-face.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Splash verde de abertura -->
+<div class="splash" id="splash" role="presentation">
+  <i class="sp-c sp-c1"></i><i class="sp-c sp-c2"></i><i class="sp-c sp-c3"></i>
+  <div class="sp-in">
+    <img class="sp-duo" src="assets/duo-1.png" alt="Duo de fita, pronto para brigar" data-fallback>
+    <p class="sp-t">Carregando sua vergonha<span class="dots"><b>.</b><b>.</b><b>.</b></span></p>
+  </div>
+</div>
+
+<!-- Cenário de fundo (aparece no desktop, ao redor do cartão da lição) -->
+<div class="bg" data-scene="bg" aria-hidden="true"></div>
+
+<!-- Menu: streak, logo no meio, gemas -->
+<nav class="nav" id="nav" aria-label="Menu">
+  <div class="nav-l">
+    <span class="pill streak" title="Sequência">
+      <svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0C14 7 22 10 22 19a10 10 0 0 1-20 0c0-6 4-8 5-13 3 2 4 3 5-6z" fill="#FF9600"/><path d="M12 14c1 3 5 4 5 8a5 5 0 0 1-10 0c0-3 4-4 5-8z" fill="#FFC800"/></svg>
+      <b id="streak-n">1</b>
+    </span>
+  </div>
+  <a class="brand" id="brand" href="#" aria-label="Duolingo (paródia)">
+    <img class="brand-img" src="assets/logo.png" alt="" onerror="this.parentNode.classList.add('sem-logo')">
+    <span class="brand-fb"><img src="assets/duo-face.svg" alt=""><b>duolingo</b></span>
+  </a>
+  <div class="nav-r">
+    <span class="pill gems" id="gems" title="Gemas">
+      <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 0 22 8l-4 18-6 2-6-2L2 8Z" fill="#49C0F8"/><path d="M12 0 22 8l-10 4L2 8Z" fill="#9BE4FF"/><path d="M12 12v16l-6-2L2 8Z" fill="#1CB0F6" opacity=".55"/></svg>
+      <b id="gems-n">500</b>
+    </span>
+  </div>
+</nav>
+
+<div class="app" id="app" data-step="0">
+
+  <!-- Topo da lição: sair, barra de progresso e corações -->
+  <header class="top" id="top">
+    <button class="x" id="btn-x" aria-label="Sair da lição">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+    </button>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+      <div class="fill" id="fill"></div>
+    </div>
+    <div class="hearts" id="hearts" aria-label="Corações">
+      <svg class="heart" id="heart" viewBox="0 0 32 28" aria-hidden="true">
+        <path class="h-body" d="M16 27C14 25.2 2 17.4 2 9.2 2 4.9 5.2 2 9 2c2.8 0 5.2 1.5 7 4 1.8-2.5 4.2-4 7-4 3.8 0 7 2.9 7 7.2C30 17.4 18 25.2 16 27z"/>
+        <path class="h-shine" d="M7.2 8.6c.5-1.9 2-3 3.8-3" />
+        <path class="h-crack" d="M17.5 3l-3.6 6.4 4.2 3.4-4 5.2 3-3.8-4-3.2z"/>
+      </svg>
+      <span id="hearts-n">5</span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- Passo 0: provador do Duo -->
+    <section class="step" id="s0" data-step="0">
+      <h1 class="q">Escolha o look do Duo</h1>
+      <div class="panel panel-prova">
+        <div class="pbg sky"><div class="scene" data-scene="prova"></div></div>
+        <div class="fala0" id="fala0" aria-live="polite"><span id="fala-t">Me veste aí, vai.</span></div>
+        <div class="prova"><div class="mascot dress" id="prev" data-pose="base"></div></div>
+      </div>
+      <div class="legenda" aria-live="polite">
+        <strong id="leg-n">Natural</strong>
+        <span id="leg-s">Só penas. Confiança total.</span>
+      </div>
+      <div class="looks" id="looks" role="radiogroup" aria-label="Roupa do Duo"></div>
+    </section>
+
+    <!-- Passo 1: nível -->
+    <section class="step" id="s1" data-step="1" hidden>
+      <h1 class="q">Qual é o seu nível?</h1>
+      <div class="panel">
+        <div class="pbg sky"><div class="scene" data-scene="sky"></div></div>
+        <div class="say">
+          <div class="mwrap"><div class="mascot dress" id="m1" data-pose="joinha" role="img" aria-label="Duo de joinha"></div></div>
+          <div class="bubble"><span>Seja sincero. Eu vou saber.</span></div>
+        </div>
+      </div>
+      <div class="opts col" data-group="nivel">
+        <button class="card" data-val="basico">
+          <span class="ic ic-verde"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V17" stroke="#58A700" stroke-width="3" stroke-linecap="round"/><path d="M16 18C16 10 11 7 4 7c0 8 4 11 12 11z" fill="#58CC02"/><path d="M16 16c0-6 4-9 12-9 0 6-4 9-12 9z" fill="#89E219"/></svg></span>
+          <span class="lbl">Básico</span>
+        </button>
+        <button class="card" data-val="inter">
+          <span class="ic ic-azul"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="19" width="7" height="9" rx="2.2" fill="#49C0F8"/><rect x="12.5" y="12" width="7" height="16" rx="2.2" fill="#1CB0F6"/><rect x="21" y="4" width="7" height="24" rx="2.2" fill="#1899D6"/></svg></span>
+          <span class="lbl">Intermediário</span>
+        </button>
+        <button class="card" data-val="corno">
+          <span class="ic ic-laranja"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5c-2 8 1 15 9 16" fill="none" stroke="#F5E6C8" stroke-width="4.6" stroke-linecap="round"/><path d="M27 5c2 8-1 15-9 16" fill="none" stroke="#F5E6C8" stroke-width="4.6" stroke-linecap="round"/><path d="M5 5c-1 3-1 6 0 8M27 5c1 3 1 6 0 8" fill="none" stroke="#C9A97A" stroke-width="2" stroke-linecap="round"/><ellipse cx="16" cy="23" rx="8" ry="6.5" fill="#B5651D"/><circle cx="13" cy="22" r="1.4" fill="#2b1a0a"/><circle cx="19" cy="22" r="1.4" fill="#2b1a0a"/><ellipse cx="16" cy="26" rx="3.2" ry="2" fill="#E8A66B"/></svg></span>
+          <span class="lbl">Quem leu é corno</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Passo 2: tradução -->
+    <section class="step" id="s2" data-step="2" hidden>
+      <h1 class="q">Traduza esta palavra</h1>
+      <div class="panel">
+        <div class="pbg natal"><div class="scene" data-scene="natal"></div></div>
+        <div class="say">
+          <div class="mwrap"><img class="mascot" data-pose="duo-peru" src="assets/duo-peru.png" alt="Duo olhando um peru assado" data-fallback></div>
+          <div class="bubble"><span class="word">Turkey</span></div>
+        </div>
+      </div>
+      <div class="opts grid3" data-group="peru">
+        <button class="card pic" data-val="turquia">
+          <span class="tile flagtile" id="flag-tr"></span>
+          <span class="lbl">Turquia</span>
+        </button>
+        <button class="card pic" data-val="frango">
+          <span class="tile t-laranja"><img class="ico" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f357.svg" alt="" width="64" height="64"></span>
+          <span class="lbl">Frango</span>
+        </button>
+        <button class="card pic" data-val="peru">
+          <span class="tile t-vermelho"><img class="ico" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f983.svg" alt="" width="64" height="64"></span>
+          <span class="lbl">Peru</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Passo 3: escrever -->
+    <section class="step" id="s3" data-step="3" hidden>
+      <h1 class="q">Escreva em português</h1>
+      <div class="panel">
+        <div class="pbg noite"><div class="scene" data-scene="noite"></div></div>
+        <div class="say">
+          <div class="mwrap"><div class="mascot dress" id="m3" data-pose="ameaca" role="img" aria-label="Duo apontando o dedo, bravo"></div></div>
+          <div class="bubble"><span class="word">See you</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <textarea id="txt" rows="3" placeholder="Digite em português" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Sua resposta"></textarea>
+      </div>
+    </section>
+
+    <!-- Tela final -->
+    <section class="step fim" id="s4" data-step="4" hidden>
+      <div class="panel hero">
+        <div class="pbg sky"><div class="scene" data-scene="fim"></div></div>
+        <div class="hero-duo"><div class="mascot mascot-solo dress" id="festa" data-pose="festa" role="img" aria-label="Duo comemorando"></div></div>
+      </div>
+      <h1 class="done">Lição concluída!</h1>
+      <div class="stats">
+        <div class="stat xp"><div class="st-h">XP total</div><div class="st-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.8h-6z" fill="currentColor"/></svg><span>+10</span></div></div>
+        <div class="stat prec"><div class="st-h">Precisão</div><div class="st-b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg><span>100%</span></div></div>
+        <div class="stat mat"><div class="st-h">Maturidade</div><div class="st-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 8-4v6h2V8z" fill="currentColor"/><path d="M6 13v4c0 1.5 3 3 6 3s6-1.5 6-3v-4l-6 3z" fill="currentColor"/></svg><span>5ª série</span></div></div>
+      </div>
+      <p class="paro">site paródia, não oficial</p>
+    </section>
+
+  </main>
+
+  <!-- Rodapé da lição: botão VERIFICAR vira faixa de feedback -->
+  <footer class="foot" id="foot">
+    <div class="foot-in">
+      <div class="fb" id="fb" aria-live="polite">
+        <div class="fb-ico" id="fb-ico" aria-hidden="true"></div>
+        <div class="fb-txt">
+          <strong id="fb-t"></strong>
+          <span id="fb-s"></span>
+        </div>
+        <div class="fb-duo dress" id="fb-duo" data-pose="chorando" aria-hidden="true"></div>
+      </div>
+      <button class="btn" id="btn" disabled>Verificar</button>
+    </div>
+  </footer>
+</div>
+
+<!-- Telona verde de resposta certa -->
+<div class="win" id="win" aria-live="assertive" hidden>
+  <div class="win-fx" data-scene="win" aria-hidden="true"></div>
+  <div class="win-in">
+    <div class="win-duo dress" id="win-duo" data-pose="base" aria-hidden="true"></div>
+    <h2 class="win-t" id="win-t"></h2>
+    <p class="win-s" id="win-s"></p>
+  </div>
+  <div class="win-foot"><button class="btn btn-w" id="win-btn">Continuar</button></div>
+</div>
+
+<!-- Notificação estilo iOS -->
+<div class="notif" id="notif" role="status" aria-live="polite">
+  <img class="n-ico" src="assets/duo-face.svg" alt="">
+  <div class="n-txt">
+    <div class="n-top"><b>Duolingo</b><span>agora</span></div>
+    <div class="n-body">Volta amanhã. Seu peru tá esperando.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="scene.js"></script>
+<script src="outfits.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

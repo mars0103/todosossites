@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slice Pizzaria | Forno a lenha, massa de 48 horas</title>
+<meta name="description" content="Pizzas artesanais de fermentação lenta, assadas a 450 graus em forno a lenha. Veja o ritual, monte a sua e peça online.">
+<meta name="theme-color" content="#120c0a">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pl-flame">
+    <svg viewBox="0 0 48 64" width="40" height="54"><path d="M24 2c4 12 18 20 18 36a18 18 0 0 1-36 0c0-8 4-13 8-18 1 6 4 8 7 8-2-9 0-18 3-26z" fill="currentColor"/></svg>
+  </div>
+  <div class="pl-count"><span id="plNum">0</span><i>%</i></div>
+  <div class="pl-brand">Slice Pizzaria</div>
+  <div class="pl-bar"><span id="plBar"></span></div>
+</div>
+
+<div class="fx-grain" aria-hidden="true"></div>
+<div class="fx-vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="c-dot"></span><span class="c-ring"><em id="cursorLabel"></em></span></div>
+
+<header class="nav" id="nav">
+  <a href="#inicio" class="logo" aria-label="Slice Pizzaria, início">
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 3 4 8l12 21L28 8z"/><circle cx="14" cy="12" r="1.6"/><circle cx="19" cy="15" r="1.6"/><circle cx="15" cy="20" r="1.6"/></svg>
+    <span>SLICE<small>Pizzaria</small></span>
+  </a>
+  <nav class="links" id="links" aria-label="Principal">
+    <a href="#ritual">O ritual</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#monte">Monte a sua</a>
+    <a href="#forno">Forno</a>
+    <a href="#entrega">Entrega</a>
+  </nav>
+  <div class="nav-r">
+    <a href="#cardapio" class="cart" id="cart" aria-label="Seu pedido">Pedido <b id="cartN">0</b></a>
+    <a href="#monte" class="btn btn-sm mag">Pedir online</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- 1. HERO -->
+<section class="hero" id="inicio">
+  <canvas class="gl hero-gl" id="heroGL" aria-hidden="true"></canvas>
+  <img class="hero-fallback" src="img/new/hero.webp" alt="Pizza margherita recém saída do forno sobre uma pá de madeira, com vapor subindo">
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow" data-hero="up">Forno a lenha · desde 2014</p>
+    <h1 class="hero-h" aria-label="Fogo, massa e tempo.">
+      <span class="ln" aria-hidden="true"><i>Fogo,</i></span>
+      <span class="ln" aria-hidden="true"><i>massa</i></span>
+      <span class="ln" aria-hidden="true"><i class="o">e tempo.</i></span>
+    </h1>
+    <p class="lead" data-hero="up">Massa de 48 horas, tomate italiano e mussarela fresca. A pizza sai do forno a 450 graus e vai direto para a sua mesa.</p>
+    <div class="cta" data-hero="up">
+      <a href="#cardapio" class="btn mag"><span>Ver cardápio</span></a>
+      <a href="#monte" class="btn btn-ghost mag"><span>Montar a minha</span></a>
+    </div>
+  </div>
+  <div class="hero-foot wrap" data-hero="up">
+    <div class="hf"><b>18h às 23h30</b><span>Aberto todos os dias</span></div>
+    <div class="hf"><b>35 min</b><span>Entrega média</span></div>
+    <a href="#ritual" class="hf-scroll" aria-label="Rolar para o ritual"><span>Role</span><i></i></a>
+  </div>
+</section>
+
+<!-- 2. MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="wrap">
+    <p class="kicker" data-reveal>Nosso jeito</p>
+    <p class="mani-text" id="maniText">Fazemos pizza do jeito lento. A massa descansa por dois dias, o forno chega a quatrocentos e cinquenta graus e a pizza fica pronta em noventa segundos. O resto é deixar o fogo trabalhar.</p>
+  </div>
+</section>
+
+<!-- 3. RITUAL (pinned WebGL) -->
+<section class="ritual" id="ritual">
+  <div class="ritual-stage" id="ritualStage">
+    <canvas class="gl ritual-gl" id="ritualGL" aria-label="Pizza em 3D que gira enquanto os ingredientes entram em camadas" role="img"></canvas>
+    <div class="ritual-bg" aria-hidden="true"></div>
+    <div class="wrap ritual-in">
+      <div class="r-copy">
+        <p class="kicker">O ritual · <span id="rStepNum">01</span> / 05</p>
+        <div class="r-slides" id="rSlides">
+          <article class="r-slide on" data-i="0"><h2>Massa de 48 horas</h2><p>Farinha, água, sal e fermento natural. Dois dias de descanso até a massa ficar leve e cheia de bolhas.</p></article>
+          <article class="r-slide" data-i="1"><h2>Molho de tomate</h2><p>Tomate italiano amassado à mão, um fio de azeite e sal. Sem açúcar, sem pressa.</p></article>
+          <article class="r-slide" data-i="2"><h2>Mussarela fresca</h2><p>Rasgada na hora e espalhada até a borda. Derrete em segundos e puxa fio.</p></article>
+          <article class="r-slide" data-i="3"><h2>Pepperoni e manjericão</h2><p>Fatias finas que enrolam no calor e folhas colhidas na nossa horta, no último minuto.</p></article>
+          <article class="r-slide" data-i="4"><h2>Forno a 450 graus</h2><p>Noventa segundos na lenha de eucalipto. Borda estufada, fundo crocante, pontos queimados.</p></article>
+        </div>
+        <div class="r-dots" id="rDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="r-line" aria-hidden="true"><span id="rLine"></span></div>
+    <p class="r-hint" aria-hidden="true">Role para montar a pizza</p>
+  </div>
+</section>
+
+<div class="marquee m1" aria-hidden="true">
+  <div class="mq-track"><span>Massa de 48 horas</span><i>✦</i><span>Forno a lenha</span><i>✦</i><span>450 graus</span><i>✦</i><span>Tomate italiano</span><i>✦</i><span>Mussarela fresca</span><i>✦</i><span>Massa de 48 horas</span><i>✦</i><span>Forno a lenha</span><i>✦</i><span>450 graus</span><i>✦</i><span>Tomate italiano</span><i>✦</i><span>Mussarela fresca</span><i>✦</i></div>
+</div>
+
+<!-- 4. CARDÁPIO (horizontal pinned) -->
+<section class="menu" id="cardapio">
+  <div class="menu-pin" id="menuPin">
+    <div class="menu-track" id="menuTrack">
+      <div class="m-intro">
+        <p class="kicker">Cardápio</p>
+        <h2 data-split>As mais pedidas da casa</h2>
+        <p>Cinco clássicos e três companhias para a mesa. Arraste ou role para o lado.</p>
+        <div class="m-hint" aria-hidden="true"><span>Role</span><i></i></div>
+      </div>
+
+      <article class="m-card" data-name="Margherita" data-price="44">
+        <div class="m-img"><img src="img/new/card_marg.webp" alt="Pizza margherita com manjericão e mussarela" loading="lazy"></div>
+        <div class="m-info"><span class="m-n">01</span><h3>Margherita</h3><p>Tomate italiano, mussarela fresca, manjericão e azeite.</p><div class="m-row"><b>R$ 44</b><button class="add" type="button" data-cursor="Adicionar">Adicionar</button></div></div>
+      </article>
+      <article class="m-card" data-name="Pepperoni" data-price="49">
+        <div class="m-img"><img src="img/new/card_p1.webp" alt="Pizza de pepperoni com manjericão" loading="lazy"></div>
+        <div class="m-info"><span class="m-n">02</span><h3>Pepperoni</h3><p>Pepperoni artesanal, mussarela e folhas de manjericão.</p><div class="m-row"><b>R$ 49</b><button class="add" type="button" data-cursor="Adicionar">Adicionar</button></div></div>
+      </article>
+      <article class="m-card" data-name="Vegetariana" data-price="46">
+        <div class="m-img"><img src="img/new/card_p2.webp" alt="Pizza vegetariana com cogumelos, pimentão e azeitonas" loading="lazy"></div>
+        <div class="m-info"><span class="m-n">03</span><h3>Vegetariana</h3><p>Cogumelos, pimentão, azeitonas pretas e manjericão.</p><div class="m-row"><b>R$ 46</b><button class="add" type="button" data-cursor="Adicionar">Adicionar</button></div></div>
+      </article>
+      <article class="m-card" data-name="Carnes" data-price="54">
+        <div class="m-img"><img src="img/new/card_p3.webp" alt="Pizza de carnes com linguiça, bacon e pepperoni" loading="lazy"></div>
+        <div class="m-info"><span class="m-n">04</span><h3>Carnes</h3><p>Linguiça, bacon crocante e pepperoni sobre mussarela dourada.</p><div class="m-row"><b>R$ 54</b><button class="add" type="button" data-cursor="Adicionar">Adicionar</button></div></div>
+      </article>
+      <article class="m-card" data-name="Frango BBQ" data-price="52">
+        <div class="m-img"><img src="img/new/card_p4.webp" alt="Pizza de frango desfiado com cebola roxa e molho barbecue" loading="lazy"></div>
+        <div class="m-info"><span class="m-n">05</span><h3>Frango BBQ</h3><p>Frango desfiado, cebola roxa e molho barbecue da casa.</p><div class="m-row"><b>R$ 52</b><button class="add" type="button" data-cursor="Adicionar">Adicionar</button></div></div>
+      </article>
+      <article class="m-card m-side" data-name="Batata rústica" data-price="24">
+        <div class="m-img"><img src="img/new/t1.webp" alt="Batatas fritas rústicas com ketchup" loading="lazy"></div>
+        <div class="m-info"><span class="m-n">06</span><h3>Batata rústica</h3><p>Fritas na hora, sal em flocos e molho da casa.</p><div class="m-row"><b>R$ 24</b><button class="add" type="button" data-cursor="Adicionar">Adicionar</button></div></div>
+      </article>
+      <article class="m-card m-side" data-name="Salada da casa" data-price="26">
+        <div class="m-img"><img src="img/new/t2.webp" alt="Salada de folhas verdes com tomate cereja" loading="lazy"></div>
+        <div class="m-info"><span class="m-n">07</span><h3>Salada da casa</h3><p>Folhas crocantes, tomate cereja e azeite extra virgem.</p><div class="m-row"><b>R$ 26</b><button class="add" type="button" data-cursor="Adicionar">Adicionar</button></div></div>
+      </article>
+      <article class="m-card m-side" data-name="Brownie com sorvete" data-price="28">
+        <div class="m-img"><img src="img/new/t3.webp" alt="Brownie de chocolate com sorvete de creme" loading="lazy"></div>
+        <div class="m-info"><span class="m-n">08</span><h3>Brownie com sorvete</h3><p>Chocolate meio amargo, quente, com sorvete de creme.</p><div class="m-row"><b>R$ 28</b><button class="add" type="button" data-cursor="Adicionar">Adicionar</button></div></div>
+      </article>
+
+      <div class="m-end">
+        <p class="kicker">Nenhuma serviu?</p>
+        <h2>Monte a sua do zero</h2>
+        <a href="#monte" class="btn mag"><span>Ir para o montador</span></a>
+      </div>
+    </div>
+    <div class="menu-bar" aria-hidden="true"><span id="menuBar"></span></div>
+  </div>
+</section>
+
+<!-- 5. MONTE A SUA -->
+<section class="build" id="monte">
+  <div class="wrap build-grid">
+    <div class="build-visual" id="buildVisual">
+      <div class="b-glow" aria-hidden="true"></div>
+      <canvas id="buildCanvas" width="900" height="900" aria-label="Sua pizza, atualizada conforme você escolhe os ingredientes" role="img"></canvas>
+      <div class="b-tag"><span>Sua pizza</span><b id="bSummary">Margherita simples</b></div>
+    </div>
+    <div class="build-copy">
+      <p class="kicker" data-reveal>Monte a sua</p>
+      <h2 data-split>Do seu jeito, na hora</h2>
+      <p class="b-lead" data-reveal>Escolha tamanho, massa e ingredientes. A pizza ao lado muda de verdade e o valor acompanha.</p>
+
+      <div class="group" data-reveal><label>1. Tamanho</label>
+        <div class="chips" data-group="size" role="radiogroup" aria-label="Tamanho">
+          <button class="chip on" type="button" data-p="38" data-v=".72" role="radio" aria-checked="true">Média <small>6 fatias</small></button>
+          <button class="chip" type="button" data-p="48" data-v=".86" role="radio" aria-checked="false">Grande <small>8 fatias</small></button>
+          <button class="chip" type="button" data-p="58" data-v="1" role="radio" aria-checked="false">Gigante <small>12 fatias</small></button>
+        </div></div>
+      <div class="group" data-reveal><label>2. Massa</label>
+        <div class="chips" data-group="base" role="radiogroup" aria-label="Massa">
+          <button class="chip on" type="button" data-p="0" data-v="trad" role="radio" aria-checked="true">Tradicional</button>
+          <button class="chip" type="button" data-p="4" data-v="int" role="radio" aria-checked="false">Integral <small>+ R$ 4</small></button>
+          <button class="chip" type="button" data-p="6" data-v="sg" role="radio" aria-checked="false">Sem glúten <small>+ R$ 6</small></button>
+        </div></div>
+      <div class="group" data-reveal><label>3. Ingredientes <em>R$ 5 cada</em></label>
+        <div class="chips multi" data-group="top">
+          <button class="chip" type="button" data-p="5" data-v="pep" aria-pressed="false">Pepperoni</button>
+          <button class="chip" type="button" data-p="5" data-v="mush" aria-pressed="false">Cogumelos</button>
+          <button class="chip" type="button" data-p="5" data-v="bacon" aria-pressed="false">Bacon</button>
+          <button class="chip" type="button" data-p="5" data-v="olive" aria-pressed="false">Azeitona</button>
+          <button class="chip" type="button" data-p="5" data-v="onion" aria-pressed="false">Cebola roxa</button>
+          <button class="chip" type="button" data-p="5" data-v="basil" aria-pressed="false">Manjericão</button>
+        </div></div>
+      <div class="total" data-reveal>
+        <div><span>Total</span><b id="total">R$ 38</b></div>
+        <button class="btn mag" type="button" id="orderBuild"><span>Adicionar ao pedido</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FORNO (WebGL fogo) -->
+<section class="forno" id="forno">
+  <canvas class="gl forno-gl" id="fornoGL" aria-hidden="true"></canvas>
+  <div class="forno-shade"></div>
+  <div class="wrap forno-in">
+    <div class="forno-copy">
+      <p class="kicker" data-reveal>O forno</p>
+      <h2 data-split>Lenha de eucalipto, tijolo refratário e muito fogo</h2>
+      <p data-reveal>Acendemos o forno às quatro da tarde. Quando o tijolo passa dos 450 graus, a primeira pizza entra. Cada uma gira na pá duas vezes e sai com a borda estufada e queimada nos pontos certos.</p>
+    </div>
+    <ul class="stats">
+      <li><b data-count="450" data-suf="°">0</b><span>graus no tijolo</span></li>
+      <li><b data-count="90" data-suf="s">0</b><span>no forno</span></li>
+      <li><b data-count="48" data-suf="h">0</b><span>de fermentação</span></li>
+      <li><b data-count="12" data-suf="">0</b><span>anos de brasa</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. PIZZAIOLO / PROCESSO -->
+<section class="craft" id="craft">
+  <div class="wrap craft-grid">
+    <div class="craft-img" data-reveal>
+      <img src="img/new/g2.webp" alt="Detalhe de pizza com cogumelos, pimentão e manjericão" loading="lazy">
+      <div class="craft-badge"><b>2014</b><span>primeiro forno aceso</span></div>
+    </div>
+    <div class="craft-copy">
+      <p class="kicker" data-reveal>Feita a mão</p>
+      <h2 data-split>Quem cuida do fogo conhece cada pizza</h2>
+      <p data-reveal>A equipe abre a massa à mão, sem rolo, para manter as bolhas. O pizzaiolo escolhe o ponto no olho, gira a pizza no calor e só tira quando a borda estufa.</p>
+      <ul class="craft-list" data-reveal>
+        <li><b>Sem rolo</b><span>A massa é aberta com os dedos para a borda crescer.</span></li>
+        <li><b>Sem pressa</b><span>Cada bola descansa 48 horas em temperatura controlada.</span></li>
+        <li><b>Sem atalho</b><span>Tomate pelado, mussarela do dia e manjericão da horta.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ENTREGA + HORÁRIOS -->
+<section class="delivery" id="entrega">
+  <div class="wrap">
+    <div class="d-head">
+      <div>
+        <p class="kicker" data-reveal>Entrega e horários</p>
+        <h2 data-split>Quente até a sua porta</h2>
+      </div>
+      <p class="d-status" id="dStatus" data-reveal><i></i><span>Verificando horário</span></p>
+    </div>
+    <div class="d-grid">
+      <div class="d-map" id="dMap" data-reveal>
+        <svg viewBox="0 0 640 520" role="img" aria-label="Mapa estilizado da área de entrega ao redor da pizzaria">
+          <defs>
+            <radialGradient id="mg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f26a1b" stop-opacity=".28"/><stop offset="1" stop-color="#f26a1b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="640" height="520" fill="#150d0b"/>
+          <g class="m-streets" stroke="#2c1d18" fill="none" stroke-width="2">
+            <path d="M0 140 L640 90"/><path d="M0 300 L640 250"/><path d="M0 430 L640 400"/>
+            <path d="M120 0 L170 520"/><path d="M300 0 L330 520"/><path d="M470 0 L520 520"/><path d="M0 40 L640 200" stroke-width="3"/>
+          </g>
+          <circle cx="320" cy="260" r="230" fill="url(#mg)"/>
+          <g fill="none" stroke="#f26a1b" stroke-dasharray="3 7" stroke-width="1.2">
+            <circle cx="320" cy="260" r="70" class="ring r1"/>
+            <circle cx="320" cy="260" r="140" class="ring r2"/>
+            <circle cx="320" cy="260" r="210" class="ring r3"/>
+          </g>
+          <g font-family="Instrument Sans, sans-serif" font-size="11" fill="#a39384" letter-spacing="1.2">
+            <text x="396" y="214">2 KM</text><text x="466" y="144">4 KM</text><text x="536" y="76">6 KM</text>
+          </g>
+          <path id="route" d="M320 260 C 380 230, 420 300, 500 280 S 560 190, 548 150" fill="none" stroke="#f7efd9" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6"/>
+          <circle id="rider" r="6" fill="#f26a1b"/>
+          <circle cx="548" cy="150" r="5" fill="#f7efd9"/>
+          <g class="pin"><circle cx="320" cy="260" r="26" fill="#f26a1b" fill-opacity=".18" class="pulse"/><circle cx="320" cy="260" r="9" fill="#f26a1b"/><circle cx="320" cy="260" r="3.5" fill="#150d0b"/></g>
+          <g font-family="Instrument Sans, sans-serif" font-size="12" fill="#f7efd9" font-weight="600">
+            <text x="336" y="288">Slice Pizzaria</text>
+            <text x="150" y="190" fill="#a39384" font-weight="500">Centro</text>
+            <text x="190" y="380" fill="#a39384" font-weight="500">Vila Nova</text>
+            <text x="470" y="340" fill="#a39384" font-weight="500">Bela Vista</text>
+            <text x="540" y="130" fill="#a39384" font-weight="500">Alto da Serra</text>
+            <text x="400" y="450" fill="#a39384" font-weight="500">Santa Luzia</text>
+          </g>
+        </svg>
+        <div class="map-note"><b>Rua das Oliveiras, 123</b><span>Retirada no balcão também disponível</span></div>
+      </div>
+      <div class="d-side">
+        <div class="d-box" data-reveal>
+          <h3>Tempo por bairro</h3>
+          <ul class="d-times">
+            <li><span>Centro</span><b>15 a 20 min</b></li>
+            <li><span>Vila Nova</span><b>20 a 25 min</b></li>
+            <li><span>Bela Vista</span><b>25 a 30 min</b></li>
+            <li><span>Santa Luzia</span><b>30 a 35 min</b></li>
+            <li><span>Alto da Serra</span><b>35 a 45 min</b></li>
+          </ul>
+        </div>
+        <div class="d-box" data-reveal>
+          <h3>Horários</h3>
+          <ul class="d-hours" id="dHours">
+            <li data-d="1"><span>Segunda</span><b>18h às 23h30</b></li>
+            <li data-d="2"><span>Terça</span><b>18h às 23h30</b></li>
+            <li data-d="3"><span>Quarta</span><b>18h às 23h30</b></li>
+            <li data-d="4"><span>Quinta</span><b>18h às 23h30</b></li>
+            <li data-d="5"><span>Sexta</span><b>18h às 00h30</b></li>
+            <li data-d="6"><span>Sábado</span><b>18h às 00h30</b></li>
+            <li data-d="0"><span>Domingo</span><b>17h às 23h</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. DEPOIMENTOS -->
+<section class="quotes" id="depoimentos">
+  <div class="wrap">
+    <p class="kicker" data-reveal>Quem já sentou à mesa</p>
+    <div class="q-stage" id="qStage">
+      <span class="q-mark" aria-hidden="true">“</span>
+      <blockquote class="q on"><p>A borda estufa e estala, o miolo é macio. Pedi uma Margherita para testar e voltei na semana seguinte.</p><footer><b>Ana Paula</b><span>Vila Nova</span></footer></blockquote>
+      <blockquote class="q"><p>Chegou quente, de verdade. A caixa térmica funciona e a pizza ainda tinha o crocante do forno.</p><footer><b>Rafael Moreira</b><span>Centro</span></footer></blockquote>
+      <blockquote class="q"><p>Montei a minha com bacon e cebola roxa. O molho barbecue da casa é outra história.</p><footer><b>Camila Duarte</b><span>Bela Vista</span></footer></blockquote>
+      <blockquote class="q"><p>Fomos em seis e pedimos de tudo. A Carnes some da mesa em dez minutos.</p><footer><b>Bruno e família</b><span>Santa Luzia</span></footer></blockquote>
+    </div>
+    <div class="q-ctrl">
+      <div class="q-dots" id="qDots" role="tablist" aria-label="Depoimentos">
+        <button type="button" class="on" aria-label="Depoimento 1"></button><button type="button" aria-label="Depoimento 2"></button><button type="button" aria-label="Depoimento 3"></button><button type="button" aria-label="Depoimento 4"></button>
+      </div>
+      <div class="q-prog"><span id="qProg"></span></div>
+      <div class="q-score"><b>4,9</b><span>nota média nos pedidos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. GALERIA -->
+<section class="gallery" id="galeria">
+  <div class="wrap g-head">
+    <div><p class="kicker" data-reveal>Instagram</p><h2 data-split>@slicepizzaria</h2></div>
+    <a href="#galeria" class="btn btn-ghost mag" tabindex="-1"><span>Siga a brasa</span></a>
+  </div>
+  <div class="g-cols wrap">
+    <div class="g-col" data-speed="0.12">
+      <figure class="g-it tall"><img src="img/new/g1.webp" alt="Detalhe de pepperoni com mussarela derretida" loading="lazy"><figcaption>Pepperoni de perto</figcaption></figure>
+      <figure class="g-it"><img src="img/new/t3.webp" alt="Brownie quente com sorvete" loading="lazy"><figcaption>Fim de noite</figcaption></figure>
+    </div>
+    <div class="g-col" data-speed="-0.1">
+      <figure class="g-it"><img src="img/new/g6.webp" alt="Margherita saindo do forno com vapor" loading="lazy"><figcaption>Saiu agora</figcaption></figure>
+      <figure class="g-it tall"><img src="img/new/g3.webp" alt="Fatias de bacon crocante e linguiça sobre mussarela" loading="lazy"><figcaption>Bacon na brasa</figcaption></figure>
+    </div>
+    <div class="g-col" data-speed="0.16">
+      <figure class="g-it tall"><img src="img/new/g4.webp" alt="Frango desfiado com cebola roxa e molho barbecue" loading="lazy"><figcaption>Frango BBQ</figcaption></figure>
+      <figure class="g-it"><img src="img/new/t2.webp" alt="Salada de folhas com tomate cereja" loading="lazy"><figcaption>Para começar</figcaption></figure>
+    </div>
+    <div class="g-col" data-speed="-0.08">
+      <figure class="g-it"><img src="img/new/t1.webp" alt="Batata rústica com ketchup" loading="lazy"><figcaption>Batata rústica</figcaption></figure>
+      <figure class="g-it tall"><img src="img/new/g5.webp" alt="Borda queimada de pizza no forno a lenha" loading="lazy"><figcaption>Pontos queimados</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- RODAPÉ -->
+<footer class="foot" id="contato">
+  <div class="marquee m2" aria-hidden="true">
+    <div class="mq-track"><span>Slice Pizzaria</span><i>✦</i><span>Forno a lenha</span><i>✦</i><span>Peça agora</span><i>✦</i><span>Slice Pizzaria</span><i>✦</i><span>Forno a lenha</span><i>✦</i><span>Peça agora</span><i>✦</i><span>Slice Pizzaria</span><i>✦</i><span>Forno a lenha</span><i>✦</i><span>Peça agora</span><i>✦</i></div>
+  </div>
+  <div class="wrap foot-grid">
+    <div class="foot-cta">
+      <h2>Fome de fogo?</h2>
+      <a href="#cardapio" class="btn btn-lg mag"><span>Pedir agora</span></a>
+    </div>
+    <div class="foot-col"><h4>Visite</h4><p>Rua das Oliveiras, 123<br>Todos os dias, 18h às 23h30</p></div>
+    <div class="foot-col"><h4>Fale com a gente</h4><p><a href="tel:+551140028922">(11) 4002-8922</a><br><a href="mailto:oi@slicepizzaria.com">oi@slicepizzaria.com</a></p></div>
+    <div class="foot-col"><h4>Novidades do forno</h4>
+      <form class="news" id="news"><label class="sr" for="nEmail">E-mail</label><input id="nEmail" type="email" placeholder="Seu e-mail" required><button type="submit" class="btn btn-sm">Enviar</button></form>
+      <p class="news-ok" id="newsOk" hidden>Pronto. Avisamos quando abrir fornada especial.</p>
+    </div>
+  </div>
+  <div class="foot-word" aria-hidden="true">SLICE</div>
+  <div class="wrap foot-bot"><span>© 2026 Slice Pizzaria. Projeto de demonstração.</span><a href="#inicio" id="toTop">Voltar ao topo</a></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="webgl.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

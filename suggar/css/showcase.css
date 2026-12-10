@@ -1,0 +1,110 @@
+/* ------------------------------------------------ vitrine de abertura (destaques) */
+#show { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--navy); user-select: none; -webkit-user-select: none; cursor: grab; touch-action: pan-y; }
+#show.is-drag { cursor: grabbing; }
+#show.gone { visibility: hidden; pointer-events: none; }
+body.is-splash #show { pointer-events: none; }
+.sh-track { position: absolute; inset: 0; }
+
+/* temas: bases institucionais do manual (Azul Suggar, Branco Natural, Cinza quente, Grafite),
+   cor de categoria só como destaque */
+.sh-slide { --bg: var(--navy); --name: #0a4f97; --tx: #F5F3F1; --title: #fff; --mut: rgba(245, 243, 241, .74); --dot: var(--lav); --line: rgba(245, 243, 241, .28); --floor: rgba(0, 10, 30, .55); --tex: url(../assets/brand/texture-s.svg); --tex-o: .045; }
+.t-blue-lav { --name: var(--lav); --dot: #4fb3dd; }
+.t-blue { --name: #1F5397; --dot: #7fb0e6; }
+.t-light-ocre { --bg: #F5F3F1; --name: var(--ocre); --tx: #262626; --title: var(--navy); --mut: #55524e; --dot: var(--ocre); --line: rgba(38, 38, 38, .22); --floor: rgba(60, 40, 20, .34); --tex: url(../assets/brand/texture-s-dark.svg); --tex-o: .035; }
+.t-warm { --bg: #D9D4CC; --name: var(--navy); --tx: #262626; --title: var(--navy); --mut: #4d4a46; --dot: #8a8987; --line: rgba(38, 38, 38, .24); --floor: rgba(40, 32, 22, .38); --tex: url(../assets/brand/texture-s-dark.svg); --tex-o: .04; }
+.t-graphite { --bg: #262626; --name: #3b3b3b; --tx: #F5F3F1; --title: #fff; --mut: rgba(245, 243, 241, .7); --dot: #9D9C9C; --line: rgba(245, 243, 241, .24); --floor: rgba(0, 0, 0, .6); --tex-o: .04; }
+
+.sh-slide { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--tx); will-change: transform; contain: strict; }
+.sh-in { position: absolute; inset: 0; will-change: transform; }
+.sh-tex { position: absolute; inset: -4vh -14vw; background: var(--tex) center / cover no-repeat; opacity: var(--tex-o); will-change: transform;
+  -webkit-mask-image: linear-gradient(100deg, transparent 22%, #000 70%); mask-image: linear-gradient(100deg, transparent 22%, #000 70%); }
+
+/* nome enorme, sólido */
+.sh-name { position: absolute; left: 0; right: 0; top: 11.5vh; text-align: center; white-space: nowrap; pointer-events: none; }
+.sh-name span { display: inline-block; font: 800 100px/.8 'Inter'; letter-spacing: -.055em; text-transform: uppercase; color: var(--name); will-change: transform; padding: 0 .02em; }
+
+/* produto */
+.sh-prod { position: absolute; left: 0; right: 0; bottom: 12.5vh; display: flex; justify-content: center; padding-left: 16vw; pointer-events: none; will-change: transform; transform-origin: 58% 100%; }
+.sh-prod .pi { position: relative; }
+.sh-prod img { display: block; position: relative; height: 62vh; width: auto; }
+.sh-floor { position: absolute; left: 50%; bottom: -2.4vh; width: 118%; height: 6vh; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, var(--floor), transparent); }
+.p-le10 img { height: 69vh; }
+.p-neo5 img { height: 61vh; }
+.p-mg5 img { height: 63vh; }
+.p-fe54 { padding-left: 10vw; }
+.p-fe54 img { height: auto; width: 37vw; }
+.p-dth80 { bottom: 31vh; padding-left: 10vw; }
+.p-dth80 img { height: auto; width: 45vw; }
+.p-dth80 .sh-floor { bottom: -9vh; width: 70%; height: 4vh; opacity: .55; }
+
+/* texto: Inter para chamada, Source Sans 3 para descrição e técnica, Georgia como acento */
+.sh-copy { position: absolute; left: 5vw; bottom: 13.5vh; width: min(30vw, 470px); }
+.sh-kick { display: flex; align-items: center; gap: 10px; font: 600 12px/1 'Inter'; letter-spacing: .16em; text-transform: uppercase; color: var(--mut); }
+.sh-kick > i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); flex: none; }
+.sh-badge { margin-left: 4px; font: 700 10.5px/1 'Inter'; letter-spacing: .12em; padding: 5px 9px; border-radius: 999px; background: var(--cy); color: #00302d; }
+.sh-copy h3 { font: 600 clamp(28px, 2.35vw, 42px)/1.1 'Inter'; letter-spacing: -.032em; color: var(--title); margin: 16px 0 10px; text-wrap: balance; }
+.sh-body { font: 400 clamp(15px, 1.12vw, 19px)/1.45 var(--ff-tech); color: var(--mut); max-width: 34ch; }
+.sh-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.sh-facts li { font: 600 13.5px/1 var(--ff-tech); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--tx); }
+.sh-price { margin-top: 16px; font: 400 15px/1.3 var(--ff-tech); color: var(--mut); }
+.sh-price b { font: 600 21px/1 'Inter'; letter-spacing: -.02em; color: var(--title); margin-left: 4px; }
+.sh-price span { display: block; font-size: 12px; margin-top: 4px; opacity: .85; }
+.sh-act { margin-top: 20px; }
+.sh-act .btn { height: 52px; }
+.t-light-ocre .sh-act .btn, .t-warm .sh-act .btn { background: var(--navy); color: #fff; }
+.t-light-ocre .sh-act .btn:hover, .t-warm .sh-act .btn:hover { background: #0a4a8f; }
+
+/* janela em pílula (grafismo do manual) com detalhe da foto oficial */
+.sh-pill { position: absolute; right: 4.5vw; bottom: 22vh; width: 19vw; will-change: transform; }
+.sh-pill span { display: block; aspect-ratio: 2 / 1; border-radius: 999px; overflow: hidden; background: #111; box-shadow: 0 18px 40px rgba(0, 0, 0, .22); }
+.sh-pill img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sh-pill figcaption { margin-top: 12px; font: italic 400 17px/1.25 var(--ff-acc); color: var(--tx); padding-left: 6px; }
+
+/* assinatura de posicionamento: Georgia + logotipo oficial */
+.sh-sign { position: absolute; right: 4.5vw; bottom: 12.4vh; display: flex; align-items: center; gap: 9px; font: 400 17px/1 var(--ff-acc); color: var(--tx); white-space: nowrap; }
+.sh-sign img { height: 15px; width: auto; display: block; }
+
+/* topo da vitrine */
+.sh-top { position: absolute; top: 0; left: 0; right: 0; z-index: 6; display: flex; align-items: center; gap: 22px; padding: 24px 34px; pointer-events: none; }
+.sh-top > * { pointer-events: auto; }
+.sh-brand img { height: 21px; width: auto; display: block; }
+.sh-brand .lb { display: none; }
+#show[data-tone=light] .sh-brand .lw { display: none; }
+#show[data-tone=light] .sh-brand .lb { display: block; }
+.sh-ttl { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, .3); font: 500 13px/20px 'Inter'; letter-spacing: .12em; text-transform: uppercase; color: rgba(245, 243, 241, .85); }
+.sh-skip { margin-left: auto; display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 20px 0 22px; border-radius: 999px; background: var(--cream); color: #001a3a; font-weight: 600; font-size: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); transition: transform .35s var(--e); }
+.sh-skip span { font-weight: 500; font-size: 13.5px; color: #55524e; padding-right: 14px; border-right: 1px solid rgba(38, 38, 38, .2); }
+.sh-skip:hover { transform: translateY(-2px); }
+#show[data-tone=light] .sh-ttl { color: #3d3b38; border-color: rgba(38, 38, 38, .25); }
+#show[data-tone=light] .sh-skip { background: var(--navy); color: #fff; }
+#show[data-tone=light] .sh-skip span { color: rgba(255, 255, 255, .78); border-color: rgba(255, 255, 255, .3); }
+
+/* navegação: abas com progresso, como uma vitrine de modelos */
+.sh-nav { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 6px; }
+.sh-tabs { display: flex; gap: 4px; }
+.sh-tabs button { position: relative; display: flex; align-items: baseline; gap: 8px; height: 44px; padding: 0 14px; font: 600 14px/44px 'Inter'; letter-spacing: -.01em; color: rgba(245, 243, 241, .55); transition: color .3s; white-space: nowrap; }
+.sh-tabs button small { font: 500 11px/1 var(--ff-tech); letter-spacing: .08em; opacity: .8; }
+.sh-tabs button i { position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: rgba(245, 243, 241, .2); overflow: hidden; border-radius: 2px; }
+.sh-tabs button u { position: absolute; inset: 0; background: currentColor; transform-origin: 0 50%; transform: scaleX(0); }
+.sh-tabs button.on { color: #fff; }
+.sh-tabs button.on u { transform: scaleX(var(--prog, 1)); }
+.sh-tabs button:hover { color: #fff; }
+.sh-arw { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 1px solid rgba(245, 243, 241, .3); transition: background .3s, opacity .3s; }
+.sh-arw:hover { background: rgba(255, 255, 255, .12); }
+.sh-arw:disabled { opacity: .25; pointer-events: none; }
+#show[data-tone=light] .sh-tabs button { color: rgba(38, 38, 38, .5); }
+#show[data-tone=light] .sh-tabs button.on, #show[data-tone=light] .sh-tabs button:hover { color: var(--navy); }
+#show[data-tone=light] .sh-tabs button i { background: rgba(38, 38, 38, .15); }
+#show[data-tone=light] .sh-arw { color: var(--navy); border-color: rgba(0, 58, 120, .3); }
+#show[data-tone=light] .sh-arw:hover { background: rgba(0, 58, 120, .08); }
+
+/* rodapé legal acima da vitrine, com contraste nos painéis claros */
+#legal { z-index: 45; transition: color .5s; }
+body[data-tone=light] #legal { color: rgba(38, 38, 38, .72); }
+body[data-tone=dark] #legal { color: rgba(245, 243, 241, .7); }
+
+@media (max-height: 820px) {
+  .sh-copy h3 { font-size: 26px; }
+  .sh-facts { margin-top: 12px; }
+  .sh-price { margin-top: 12px; }
+}

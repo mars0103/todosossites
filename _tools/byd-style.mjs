@@ -1,0 +1,10 @@
+import { chromium } from 'playwright'; import fs from 'fs';
+const b=await chromium.launch({channel:'chrome'}); const p=await (await b.newContext({viewport:{width:1440,height:900},locale:'pt-BR'})).newPage();
+const fonts=[]; p.on('response',r=>{const u=r.url(); if(/\.(woff2?|ttf|otf)(\?|$)/i.test(u)) fonts.push(u)});
+await p.goto('https://www.byd.com/br/car/dolphin-mini',{waitUntil:'networkidle'}); await p.waitForTimeout(3000);
+const info=await p.evaluate(()=>{const cs=(sel)=>{const e=document.querySelector(sel); if(!e) return null; const c=getComputedStyle(e); return {font:c.fontFamily,size:c.fontSize,weight:c.fontWeight,color:c.color,bg:c.backgroundColor,ls:c.letterSpacing,tt:c.textTransform}};
+ const logos=[...document.querySelectorAll('img,svg,a')].filter(e=>/logo/i.test((e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className)+(e.getAttribute('src')||'')+(e.id||''))).slice(0,12).map(e=>e.tagName+' '+(e.getAttribute('src')||e.getAttribute('href')||'')+' '+(e.className.baseVal??e.className));
+ const btns=[...document.querySelectorAll('a,button')].filter(e=>/TEST DRIVE|VER OFERTAS|GARANTA/i.test(e.innerText)).slice(0,4).map(e=>{const c=getComputedStyle(e);return e.innerText.trim()+' | '+c.backgroundColor+' | '+c.color+' | '+c.borderRadius+' | '+c.fontFamily+' | '+c.fontSize+' '+c.fontWeight+' | '+c.border});
+ return {body:cs('body'),h1:cs('h1'),h2:cs('h2'),p:cs('p'),header:cs('header'),nav:cs('nav a'),logos,btns,vars:[...document.styleSheets].slice(0,0)}});
+console.log(JSON.stringify(info,null,1)); console.log([...new Set(fonts)].join('\n'));
+await p.screenshot({path:'out/byd-site-top.png'}); await b.close();

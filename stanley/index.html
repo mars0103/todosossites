@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14261f">
+<title>Monte o seu Stanley | Conceito</title>
+<meta name="description" content="Site conceito: configurador 3D de copos Stanley. Gire 360 graus, dê zoom, escolha cor, grave o seu nome e envie a sua logo.">
+<link rel="icon" href="img/logo-bear.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-in">
+    <span class="logo-mask splash-logo" role="img" aria-label="Stanley"></span>
+    <div class="splash-bar"><i></i></div>
+    <p>Monte o seu. Do seu jeito.</p>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#app" aria-label="Stanley, início"><span class="logo-mask brand-logo"></span></a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#app">Configurador</a>
+    <a href="#linhas">Linhas do site</a>
+    <a href="#como">Como funciona</a>
+  </nav>
+  <div class="top-actions">
+    <button class="tbtn" id="btn-undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -4)"/></svg><span>Desfazer</span></button>
+    <button class="tbtn" id="btn-redo" title="Refazer (Ctrl+Y)" aria-label="Refazer"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -4)"/></svg></button>
+    <button class="tbtn" id="btn-dice" title="Surpreenda-me"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="15" r="1.4" fill="currentColor"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><circle cx="9" cy="15" r="1.4" fill="currentColor"/></svg><span>Surpreenda-me</span></button>
+  </div>
+</header>
+
+<main>
+<section class="app" id="app" data-theme="dark">
+  <div class="stage" id="stage">
+    <div class="stage-bg" aria-hidden="true"><span class="mark">1913</span></div>
+    <canvas id="cup" aria-label="Copo Stanley em 3D. Arraste para girar, role para dar zoom."></canvas>
+    <div class="tag" id="tag" hidden><i class="tag-dot"></i><i class="tag-line"></i><span class="tag-lbl" id="tag-lbl">Corpo</span></div>
+
+    <div class="stage-title">
+      <p class="eyebrow" id="st-eyebrow">Quencher H2.0 FlowState</p>
+      <h1 id="st-title">Seu Stanley,<br>do seu jeito.</h1>
+      <p class="st-sub" id="st-sub">Arraste para girar. Role para dar zoom. Clique numa parte para personalizar.</p>
+    </div>
+
+    <div class="stage-tools" aria-label="Zoom e giro">
+      <button class="sbtn" id="z-in" aria-label="Aproximar">+</button>
+      <button class="sbtn" id="z-out" aria-label="Afastar">&minus;</button>
+      <button class="sbtn" id="z-auto" aria-label="Giro automático" aria-pressed="true" title="Giro automático"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="sbtn" id="z-lid" aria-label="Abrir ou girar a tampa" title="Tampa: abrir / girar"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="8" ry="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 13V9.5c0-2 3.5-3.5 7-3.5s7 1.5 7 3.5V13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+
+    <div class="views" id="views" role="group" aria-label="Vistas rápidas">
+      <button data-view="front">Frente</button><button data-view="side">Alça</button><button data-view="back">Costas</button><button data-view="left">Lado</button><button data-view="top">Topo</button><button data-view="base">Base</button><button data-view="lid">Tampa</button><button data-view="zoom">Zoom</button>
+    </div>
+
+    <div class="ctxs" id="ctxs" role="group" aria-label="Cenário">
+      <button data-ctx="studio" class="on">Estúdio</button><button data-ctx="mesa">Mesa</button><button data-ctx="carro">Carro</button><button data-ctx="academia">Academia</button>
+    </div>
+    <div class="hint" id="hint">Arraste: girar 360&deg;<br>Role: zoom<br>Clique numa parte: personalizar</div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Personalização">
+    <nav class="steps" id="steps" role="tablist">
+      <button role="tab" data-tab="modelo" class="on"><b>1</b>Modelo</button>
+      <button role="tab" data-tab="cor"><b>2</b>Cores</button>
+      <button role="tab" data-tab="gravar"><b>3</b>Gravar</button>
+      <button role="tab" data-tab="extras"><b>4</b>Extras</button>
+      <button role="tab" data-tab="pedido"><b>5</b>Pedido</button>
+    </nav>
+    <div class="panel-body" id="pbody"></div>
+    <footer class="panel-foot">
+      <div class="pf-price"><small id="pf-label">Preço no site</small><strong id="pf-price">R$ 0,00</strong><em id="pf-note"></em></div>
+      <button class="cta" id="cta-order"><span>Pedir pelo WhatsApp</span></button>
+    </footer>
+  </aside>
+</section>
+
+<section class="lines" id="linhas">
+  <div class="wrap">
+    <p class="eyebrow">Direto do site oficial</p>
+    <h2>As linhas reais que você pode montar aqui</h2>
+    <p class="lead">Nomes, volumes, cores e preços vêm de <a href="https://www.stanley1913.com.br/" target="_blank" rel="noopener">stanley1913.com.br</a>, consultados em 26/11/2026. As fotos abaixo são do site oficial.</p>
+    <div class="line-grid" id="line-grid"></div>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="wrap">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Do clique ao copo na mão</h2>
+    <ol class="how-grid">
+      <li><b>01</b><h3>Escolha e gire</h3><p>Modelo, tamanho e cor, com o copo em 3D girando 360 graus. Dê zoom até ver a textura da pintura.</p></li>
+      <li><b>02</b><h3>Grave o seu jeito</h3><p>Escreva o nome, escolha a fonte, envie a sua logo e arraste direto no copo. Laser ou impressão colorida.</p></li>
+      <li><b>03</b><h3>Peça pelo WhatsApp</h3><p>O resumo vai pronto com cor, tamanho, texto e o preço do site. Baixe o pôster em PNG ou copie o link do seu copo.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="logo-mask foot-logo" aria-hidden="true"></span>
+  <p>Conceito de design, sem vínculo oficial com a Stanley. Marcas e imagens pertencem aos titulares.</p>
+</footer>
+
+<input type="file" id="file-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+<script src="vendor/gsap.min.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

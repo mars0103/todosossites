@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E61D2B">
+<title>Geladeira de boteco | Coca-Cola (conceito)</title>
+<meta name="description" content="Conceito não oficial: abra a geladeira do boteco, pegue uma Coca gelada com o seu nome, sacuda, abra e mande a tampinha no balde.">
+<link rel="icon" href="img/garrafa.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Splash -->
+<div class="splash" id="splash" role="presentation">
+  <i class="sp-c sp-c1"></i><i class="sp-c sp-c2"></i>
+  <div class="sp-in">
+    <div class="sp-logo" aria-label="Coca-Cola"></div>
+    <p class="sp-t">Geladeira de boteco</p>
+    <div class="sp-bar"><i></i></div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-logo" aria-label="Coca-Cola"></div>
+  <p class="top-t">Geladeira de boteco</p>
+  <span class="top-r">Conceito não oficial</span>
+</header>
+
+<main class="scene" id="scene" data-state="fechada">
+  <div class="wall"></div>
+
+  <!-- Geladeira -->
+  <section class="fridge" id="fridge" aria-label="Geladeira">
+    <div class="fr-sign"><div class="fr-logo"></div><span>sempre gelada</span></div>
+    <div class="fr-body">
+      <div class="fr-cavity" id="cavity">
+        <div class="fr-in"></div>
+        <div class="fr-light"></div>
+        <div class="shelves" id="shelves"></div>
+      </div>
+      <button class="fr-door" id="door" aria-label="Abrir a geladeira">
+        <span class="glass"><i class="frost"></i><i class="drops"></i></span>
+        <span class="handle"></span>
+        <span class="door-hint" id="door-hint">Abrir a geladeira</span>
+      </button>
+    </div>
+    <div class="fr-feet"></div>
+    <div class="mist" id="mist"><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- Balcão -->
+  <div class="counter" id="counter"></div>
+
+  <div class="bucket" id="bucket"><img src="img/balde.webp" alt="Balde de tampinhas" draggable="false"><span class="bk-tag">Balde de tampinhas</span></div>
+
+  <!-- Garrafa no balcão -->
+  <div class="bottle" id="bottle" hidden>
+    <img class="b-closed" src="img/garrafa.webp" alt="Garrafa de Coca gelada" draggable="false">
+    <img class="b-open" src="img/garrafa-aberta.webp" alt="" draggable="false">
+    <div class="label" id="label"><i class="l-logo"></i><b id="l-name">Freguês</b></div>
+    <div class="gauge" id="gauge"><i id="gauge-fill"></i><span id="gauge-t">Sacuda a garrafa</span></div>
+  </div>
+
+  <!-- mira e força da tampinha -->
+  <svg class="aim" id="aim" aria-hidden="true"><line id="aim-line" x1="0" y1="0" x2="0" y2="0"/><circle id="aim-dot" r="7"/></svg>
+  <div class="power" id="power" hidden><i id="power-fill"></i><span>Força</span></div>
+  <div class="cap" id="cap" hidden></div>
+  <canvas class="fx" id="fx"></canvas>
+  <div class="float" id="float"></div>
+  <p class="dica" id="dica">Clique na geladeira para abrir.</p>
+
+  <!-- Comanda -->
+  <aside class="comanda" id="comanda" aria-label="Comanda">
+    <div class="spiral"></div>
+    <h2>Comanda</h2>
+    <label class="nome">Freguês<input id="nome" maxlength="12" value="Zé" autocomplete="off" spellcheck="false"></label>
+    <ul class="lista" id="lista"></ul>
+    <div class="linha-total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+    <p class="status" id="status">Garrafas: 0 de 3</p>
+    <button class="btn-nota" id="btn-nova" hidden>Voltar ao balcão</button>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

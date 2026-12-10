@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({ viewport:{width:1440,height:810} })).newPage();
+p.on('pageerror',e=>console.log('ERR',e)); 
+await p.goto('http://localhost:5174/agentai/'); 
+await p.waitForFunction('window.__app&&window.__app.app.state.ready'); await p.waitForTimeout(5000);
+const st = await p.evaluate(()=>({s:__app.exST.start,e:__app.exST.end}));
+await p.evaluate((y)=>__app.lenis.scrollTo(y,{immediate:true,force:true}), st.s+(st.e-st.s)*0.78);
+await p.waitForTimeout(4000);
+console.log(JSON.stringify(await p.evaluate(()=>({c:{...__app.app.view.c},t:{x:__app.app.view.t.x,y:__app.app.view.t.y,s:__app.app.view.t.s,b:__app.app.view.t.bright},ex:__app.app.state.ex,act:__app.app.state.active,op:getComputedStyle(document.querySelector('#gl')).opacity,sy:scrollY}))));
+await b.close();

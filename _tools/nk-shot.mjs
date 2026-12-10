@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const mode=process.argv[2]||'d'; const tag=process.argv[3]||'a'; const [W,H]= mode==='m'?[390,844]:[1440,900];
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-gpu'] });
+const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:mode==='m'?2:1,hasTouch:mode==='m',isMobile:mode==='m'}); const p = await ctx.newPage();
+p.on('pageerror',e=>console.log('PAGEERR',e.message)); p.on('console',m=>{if(['error','warning'].includes(m.type()))console.log('C:',m.text().slice(0,300))});
+await p.goto('http://localhost:5174/nike/index.html'+(process.argv[4]||''));
+await p.waitForFunction(()=>window.__nk&&window.__nk.ready,null,{timeout:30000});
+await p.waitForTimeout(4500);
+await p.screenshot({path:`out/nike-${tag}-${mode}-0.png`});
+await b.close();

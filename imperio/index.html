@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Império Ourivesaria | Escolha uma ideia, a oficina fabrica a peça</title>
+<meta name="description" content="Conceito interativo para a Império Ourivesaria: escolha uma peça, personalize o ouro e acompanhe a fabricação em 3D, do grão de ouro ao polimento.">
+<meta name="theme-color" content="#121826">
+<link rel="icon" href="img/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="preload" href="img/logo-imperio.png" as="image">
+<link rel="preload" href="fonts/syncopate-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/syncopate-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+<script src="vendor/gsap.min.js"></script>
+</head>
+<body data-screen="splash">
+
+<canvas id="gl" aria-label="Cena 3D da oficina"></canvas>
+<div id="vig" aria-hidden="true"></div>
+<div id="fade" aria-hidden="true"></div>
+
+<!-- splash: 3 s -->
+<div id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <div class="sp-logo"><img src="img/logo-imperio.png" alt="" width="605" height="526"><i class="sp-shine"></i></div>
+    <div class="sp-bar"><i></i></div>
+    <p class="sp-cap">Preparando a oficina</p>
+  </div>
+</div>
+<script>
+  // splash de exatamente 3 s desde o início da navegação; animação no compositor (não depende da thread principal)
+  (function () { var s = document.getElementById('splash'), d = -Math.round(performance.now()) + 'ms';
+    if (/[?&]nosplash/.test(location.search)) { s.style.display = 'none'; return; }
+    s.style.animationDelay = d; s.querySelector('.sp-bar i').style.animationDelay = d; })();
+</script>
+
+<header class="hd">
+  <a class="hd-logo" href="./" aria-label="Império Ourivesaria, início"><img src="img/logo-h.png" alt="Império Ourivesaria" width="800" height="175"></a>
+  <nav class="hd-r">
+    <span class="hd-tag">Ourivesaria autoral · desde 2017</span>
+    <a class="btn-ghost" href="#contato">Fale com a Império</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. escolha da ideia -->
+  <section class="screen" id="s-select" aria-labelledby="sel-h">
+    <div class="sel-in">
+      <p class="eyebrow">Fabricação ao vivo</p>
+      <h1 id="sel-h"><span class="h-a">Escolha uma ideia.</span><span class="h-b">A oficina fabrica a peça.</span></h1>
+      <p class="lead">Do grão de ouro ao brilho final: escolha a peça, defina o ouro e participe de cada etapa da fabricação, em tempo real.</p>
+      <ol class="plist" id="plist"></ol>
+      <div class="sel-cta">
+        <button class="btn-gold" id="to-custom" type="button"><span>Personalizar esta peça</span></button>
+        <span class="drag-note">Arraste a vitrine para girar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. personalização -->
+  <section class="screen" id="s-custom" aria-labelledby="c-name">
+    <div class="panel">
+      <button class="back" id="back-select" type="button">Trocar ideia</button>
+      <p class="eyebrow">Sua peça</p>
+      <h2 id="c-name">Corrente Cartier</h2>
+      <p class="c-tag" id="c-tag"></p>
+      <div class="opt"><p class="opt-l">Ouro 18k</p><div class="sws" id="o-gold"></div></div>
+      <div class="opt"><p class="opt-l" id="l-size">Espessura</p><div class="segs" id="o-size"></div></div>
+      <div class="opt" id="g-stone"><p class="opt-l">Pedra</p><div class="sws" id="o-stone"></div></div>
+      <div class="opt"><label class="opt-l" for="eng">Gravação <small>opcional</small></label>
+        <div class="eng-w"><input id="eng" type="text" maxlength="16" placeholder="Ex.: Ana & Leo 2025" autocomplete="off"><span id="eng-n">0/16</span></div>
+        <p class="eng-where" id="eng-where"></p>
+      </div>
+      <div class="c-foot">
+        <p class="c-weight" id="c-weight"></p>
+        <button class="btn-gold" id="to-fab" type="button"><span>Fabricar minha peça</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. fabricação -->
+  <section class="screen" id="s-fab" aria-label="Fabricação da peça">
+    <ol class="rail" id="rail" aria-label="Etapas"></ol>
+    <div class="stepcard" id="stepcard" aria-live="polite">
+      <p class="sc-n"><span id="sc-n">01</span> Etapa</p>
+      <h2 id="sc-t">Matéria-prima</h2>
+      <p class="sc-x" id="sc-x"></p>
+      <p class="sc-f" id="sc-f"></p>
+    </div>
+    <div class="hud" id="hud" aria-live="polite"></div>
+    <button class="hint" id="hint" type="button">
+      <svg class="hint-p" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" class="bgc"/><circle cx="20" cy="20" r="18" id="hint-ring" class="fgc"/></svg>
+      <span class="hint-i" id="hint-i" aria-hidden="true"></span>
+      <span class="hint-l" id="hint-l">Segure</span>
+    </button>
+    <p class="toast" id="toast" role="status"></p>
+    <div id="hots"></div>
+    <button class="quit" id="quit" type="button">Sair da oficina</button>
+  </section>
+
+  <!-- 4. revelação -->
+  <section class="screen" id="s-final" aria-labelledby="f-name">
+    <div class="fin">
+      <p class="eyebrow">Sua peça está pronta</p>
+      <h2 id="f-name">Corrente Cartier</h2>
+      <p class="f-lead">Feita grama a grama, do grão ao contraste 750. Leve esta ideia para a bancada da Império.</p>
+      <dl class="f-rows" id="f-rows"></dl>
+      <a class="btn-gold" href="#contato"><span>Fale com a Império</span></a>
+      <p class="f-note">Neste conceito, o botão é ilustrativo: o link de contato real ainda não foi configurado.</p>
+      <button class="link" id="again" type="button">Criar outra peça</button>
+    </div>
+  </section>
+</main>
+
+<div id="curtain" aria-hidden="true"><div class="cu-in"><img src="img/mark.svg" alt="" width="64" height="66"><p id="cu-n">01 / 07</p><p class="cu-t" id="cu-t">Matéria-prima</p></div></div>
+
+<dialog id="contato" aria-labelledby="ct-h">
+  <img src="img/mark.svg" alt="" width="48" height="50">
+  <h2 id="ct-h">Fale com a Império</h2>
+  <p>Na versão final, este botão abre a conversa no WhatsApp da Império Ourivesaria com o resumo da sua peça. Neste conceito, o link ainda não foi configurado.</p>
+  <button class="btn-gold" id="ct-close" type="button"><span>Voltar</span></button>
+</dialog>
+
+<footer class="ft"><p>Conceito de design, sem vínculo oficial com a Império Ourivesaria. Marcas e imagens pertencem aos titulares.</p></footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

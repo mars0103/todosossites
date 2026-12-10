@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5B0C3">
+<title>Milky Moo | Monte o seu milkshake (conceito)</title>
+<meta name="description" content="Site conceito: monte o seu milkshake Milky Moo em 3D. Escolha o sabor, passe a calda com a bisnaga, capriche nas coberturas e escolha o canudo.">
+<link rel="icon" href="img/logo-round.png">
+<link rel="preload" href="fonts/Bubblegum.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/LemonMilk.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body class="loading">
+
+<div class="splash" id="splash" aria-hidden="true">
+  <img src="img/logo-footer.png" alt="" width="160" height="158">
+  <p>Gelando o copo...</p>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="top over" id="top">
+  <a class="brand" href="#hero" aria-label="Milky Moo, início"><img src="img/logo-round.png" alt="" width="56" height="56"></a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#como">Como funciona</a>
+    <a href="#sabores">Sabores</a>
+    <a href="#montar">Montador</a>
+  </nav>
+  <a class="btn btn-pink sm" href="#montar" data-go="montar"><span>Montar o meu</span></a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="spots" aria-hidden="true"></div>
+    <div class="hero-in over">
+      <p class="kicker">+de 30 sabores</p>
+      <h1 class="h-xl" aria-label="Monte o seu milkshake do muuundo">
+        <span class="ln"><span>Monte o seu</span></span>
+        <span class="ln"><span>milkshake</span></span>
+        <span class="ln"><span>do <em>muuundo</em>!</span></span>
+      </h1>
+      <p class="lead">Escolha o sabor, passe a calda com a bisnaga, capriche nas coberturas e coloque o canudo. Tudo em 3D, do jeito malhadinho de ser.</p>
+      <div class="cta-row">
+        <a class="btn btn-black big" href="#montar" data-go="montar"><span>Montar o meu</span></a>
+        <a class="btn btn-ghost big" href="#sabores" data-go="sabores"><span>Ver os sabores</span></a>
+      </div>
+    </div>
+    <div class="hero-cup" id="anchor-hero" aria-hidden="true"></div>
+    <img class="hero-cow over" src="img/cow.png" alt="Malhadinho, a vaquinha da Milky Moo, deitada de lado" width="997" height="839">
+    <ul class="hero-tags over" aria-label="Destaques">
+      <li>Calda de bisnaga</li><li>Chantilly de bico</li><li>Canudo malhado</li>
+    </ul>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marq" aria-label="Slogan">
+    <div class="marq-track" aria-hidden="true">
+      <span>+de 30 sabores do melhor milkshake do muuundo!!!</span><i></i>
+      <span>+de 30 sabores do melhor milkshake do muuundo!!!</span><i></i>
+      <span>+de 30 sabores do melhor milkshake do muuundo!!!</span><i></i>
+      <span>+de 30 sabores do melhor milkshake do muuundo!!!</span><i></i>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="how" id="como">
+    <div class="wrap">
+      <h2 class="h-l rv">Cinco passos pro seu copo ficar com a sua cara</h2>
+      <ol class="how-grid">
+        <li class="rv"><b>1</b><h3>Copo e sabor</h3><p>Tamanho P, M ou G e um dos 36 sabores do cardápio como base de sorvete.</p></li>
+        <li class="rv"><b>2</b><h3>Calda na bisnaga</h3><p>Pegue a bisnaga, arraste sobre o copo e aperte. A calda é grossa: fica no topo e se espalha devagar.</p></li>
+        <li class="rv"><b>3</b><h3>Coberturas</h3><p>Chantilly em bico, granulado, coco, biscoito, paçoca, suspiros, cereja e mais.</p></li>
+        <li class="rv"><b>4</b><h3>Canudo</h3><p>Rosa, preto, listrado ou malhado. Ou sem canudo, quem sou eu pra julgar.</p></li>
+        <li class="rv"><b>5</b><h3>Pedido</h3><p>Resumo pronto para mandar no WhatsApp ou baixar a imagem do seu copo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SABORES -->
+  <section class="flavors" id="sabores">
+    <div class="wrap">
+      <div class="bar rv"><h2>Existe milkshake e existe Milky Moo</h2></div>
+      <div class="tabs" id="f-tabs" role="tablist" aria-label="Categorias de sabores"></div>
+      <div class="f-grid" id="f-grid"></div>
+      <p class="note rv">Descrições feitas a partir das fotos do cardápio oficial. Confirme ingredientes e alérgenos na loja: todos os milkshakes podem conter traços de soja, castanhas, lactose, glúten e ovo. Sabores alcoólicos são vendidos só para maiores de 18 anos.</p>
+    </div>
+  </section>
+
+  <!-- MONTADOR -->
+  <section class="build" id="montar" aria-label="Montador de milkshake">
+    <div class="b-stage" id="b-stage">
+      <div class="spots" aria-hidden="true"></div>
+      <div class="counter" aria-hidden="true"></div>
+      <div class="cup-anchor" id="anchor-build" aria-hidden="true"></div>
+      <div class="guide over" id="guide" aria-live="polite">
+        <div class="bubble" id="bubble"><span id="bubble-t">Muuu! Vem montar o seu.</span></div>
+        <img src="img/cow.png" alt="" width="200" height="168">
+      </div>
+      <button class="btn btn-pink sm spin over" id="btn-spin" type="button"><span>Girar copo</span></button>
+      <p class="hint over" id="hint" hidden></p>
+      <div class="bag" id="bag" aria-hidden="true">
+        <svg viewBox="0 0 120 190" width="120" height="190"><path d="M18 8 L102 8 L84 128 L36 128Z" fill="#FFFFFF"/><path d="M18 8 L102 8 L98 26 L22 26Z" fill="#E993A7"/><path d="M36 128 L84 128 L66 168 L54 168Z" fill="#F3E9DA"/><path d="M52 166 L68 166 L74 188 L46 188Z" fill="#C9C2B8"/><path d="M42 40 C52 70 50 100 52 118" fill="none" stroke="#fff" stroke-opacity=".0"/><ellipse cx="60" cy="70" rx="14" ry="22" fill="#F4A6C2"/><circle cx="56" cy="62" r="4" fill="#1D1D1B"/><circle cx="68" cy="82" r="3" fill="#1D1D1B"/></svg>
+      </div>
+      <div class="fps" id="fps" hidden></div>
+    </div>
+
+    <aside class="panel over" id="panel" aria-label="Painel do montador">
+      <ol class="steps" id="steps" aria-label="Etapas">
+        <li data-s="0"><b>1</b><span>Copo</span></li>
+        <li data-s="1"><b>2</b><span>Calda</span></li>
+        <li data-s="2"><b>3</b><span>Cobertura</span></li>
+        <li data-s="3"><b>4</b><span>Canudo</span></li>
+        <li data-s="4"><b>5</b><span>Pedido</span></li>
+      </ol>
+      <div class="panes" data-lenis-prevent>
+        <section class="pane" data-pane="0">
+          <h2>Copo e sabor</h2>
+          <h3>Tamanho</h3>
+          <div class="sizes" id="sizes" role="radiogroup" aria-label="Tamanho do copo"></div>
+          <h3>Sabor</h3>
+          <div class="tabs sm" id="p-tabs" role="tablist" aria-label="Categorias"></div>
+          <div class="p-flavors" id="p-flavors" role="radiogroup" aria-label="Sabor"></div>
+          <div class="detail" id="detail" hidden></div>
+        </section>
+        <section class="pane" data-pane="1">
+          <h2>Calda</h2>
+          <p class="lead">Toque numa bisnaga para pegar. Depois segure e arraste sobre a boca do copo para apertar. A calda assenta no sorvete e vai se espalhando devagar.</p>
+          <div class="caldas" id="caldas" role="radiogroup" aria-label="Calda"></div>
+          <div class="row"><button class="btn btn-ghost sm" id="btn-clear-calda" type="button"><span>Limpar calda</span></button><button class="btn btn-ghost sm" id="btn-drop" type="button"><span>Despejar sozinho</span></button></div>
+          <p class="stat" id="calda-stat">Nenhuma calda ainda.</p>
+        </section>
+        <section class="pane" data-pane="2">
+          <h2>Coberturas</h2>
+          <p class="lead">Cada toque no mais joga uma porção, que cai, quica e se acomoda. O chantilly sai em bico de confeiteiro.</p>
+          <div class="tops" id="tops"></div>
+        </section>
+        <section class="pane" data-pane="3">
+          <h2>Canudo</h2>
+          <div class="straws" id="straws" role="radiogroup" aria-label="Canudo"></div>
+        </section>
+        <section class="pane" data-pane="4">
+          <h2>Seu pedido</h2>
+          <div class="ticket" id="ticket"></div>
+          <label class="field"><span>Seu nome (só vai na mensagem)</span><input id="in-name" maxlength="24" placeholder="Como a Moo te chama?" autocomplete="off"></label>
+          <div class="row wrap">
+            <a class="btn btn-black" id="btn-wa" href="#" target="_blank" rel="noopener"><span>Enviar no WhatsApp</span></a>
+            <button class="btn btn-ghost" id="btn-copy" type="button"><span>Copiar pedido</span></button>
+          </div>
+          <div class="row wrap">
+            <button class="btn btn-ghost sm" id="btn-dl" type="button"><span>Baixar imagem</span></button>
+            <button class="btn btn-ghost sm" id="btn-again" type="button"><span>Montar outro</span></button>
+          </div>
+          <p class="hint-s">Conceito: nada é enviado a lugar nenhum. O botão só abre uma mensagem pronta no WhatsApp.</p>
+        </section>
+      </div>
+      <footer class="p-foot">
+        <button class="btn btn-ghost sm" id="btn-back" type="button"><span>Voltar</span></button>
+        <button class="btn btn-black" id="btn-next" type="button"><span id="next-t">Continuar</span></button>
+      </footer>
+    </aside>
+  </section>
+
+  <!-- LOJA -->
+  <section class="store">
+    <div class="wrap store-in">
+      <div>
+        <p class="kicker w">+600 malhadinhas pelo país</p>
+        <h2 class="h-l w">Tem Milky Moo na sua cidade?</h2>
+      </div>
+      <a class="btn btn-pink big" href="https://www.milkymoo.com.br/" target="_blank" rel="noopener"><span>Descubra no site oficial</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-cow" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <img src="img/logo-footer.png" alt="Milky Moo" width="96" height="95">
+    <p class="disc">Site conceito de estudo, sem vínculo oficial com a Milky Moo. Marca, logotipo, mascote e fotos do cardápio pertencem aos seus titulares e foram usados apenas para a demonstração.</p>
+    <a href="https://www.milkymoo.com.br/cardapio" target="_blank" rel="noopener">Cardápio oficial</a>
+  </div>
+</footer>
+
+<div class="held" id="held" hidden aria-hidden="true"><div class="stream" id="stream"></div><div class="hb" id="hb"></div></div>
+
+<dialog id="age" aria-labelledby="age-t">
+  <div class="dlg">
+    <h2 id="age-t">Só para maiores de 18</h2>
+    <p>Este sabor leva bebida alcoólica. A venda é proibida para menores de 18 anos.</p>
+    <div class="row"><button class="btn btn-black" id="age-ok" type="button"><span>Tenho 18 anos ou mais</span></button><button class="btn btn-ghost" id="age-no" type="button"><span>Voltar</span></button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

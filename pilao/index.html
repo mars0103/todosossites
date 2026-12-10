@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR" data-th="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pilão | O café forte do Brasil, do grão à xícara</title>
+<meta name="description" content="Site conceito para o Café Pilão: do grão ao coador, do coador à máquina, da bica à xícara. Uma viagem em 3D guiada pelo scroll. Sem vínculo oficial com a marca.">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body class="loading">
+<a class="skip" href="#produtos">Ir para os produtos</a>
+
+<div id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <img src="assets/logo.png" alt="" width="160" height="112">
+    <div class="pre-line"><i></i></div>
+  </div>
+</div>
+
+<header class="hd" id="hd">
+  <a class="hd-logo" href="#top" aria-label="Pilão, início"><img src="assets/logo.png" alt="Pilão" width="160" height="112"></a>
+  <nav class="hd-nav" aria-label="Principal">
+    <a href="#forte">O forte</a>
+    <a href="#produtos">Linha</a>
+    <a class="hd-btn" href="https://www.pilao.com.br/" target="_blank" rel="noopener">Loja oficial</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section id="story" aria-labelledby="h1">
+    <div class="stage" id="stage">
+      <h1 id="h1" class="sr">Café Pilão. O café forte do Brasil, do grão à xícara.</h1>
+
+      <div class="gt gt1" aria-hidden="true">
+        <div class="ln">O CAFÉ</div>
+        <div class="ln hl">FORTE</div>
+        <div class="ln"><span>DO </span><span>BRASIL</span></div>
+      </div>
+      <div class="gt gt2" aria-hidden="true">
+        <div class="ln">DO GRÃO</div>
+        <div class="ln hl">AO COADOR</div>
+      </div>
+      <div class="gt gt3" aria-hidden="true">
+        <div class="ln">A FORÇA</div>
+        <div class="ln">ENTRA POR</div>
+        <div class="ln hl">AQUI</div>
+      </div>
+      <div class="gt gt4" aria-hidden="true">
+        <div class="ln">ESSE É O</div>
+        <div class="ln hl">NOSSO FORTE</div>
+      </div>
+
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div id="fb" class="fb" aria-hidden="true"><img src="assets/pack-tradicional.png" alt=""></div>
+
+      <div class="caps">
+        <p class="cap cap1"><b>01</b>Grãos especialmente selecionados e torrados lentamente. Esse é o nosso forte.</p>
+        <p class="cap cap2"><b>02</b>Do saco para o coador. Moagem, filtro e água quente, o ritual de todo dia.</p>
+        <p class="cap cap3"><b>03</b>Entra o pó, sai o café. Sem pressa e sem complicação.</p>
+        <p class="cap cap4"><b>04</b>Um fio de café, uma xícara cheia.</p>
+      </div>
+      <a class="down" href="#produtos" id="down" aria-label="Conhecer a linha Pilão"><span>Conheça a linha</span><i></i></a>
+      <div class="hint" id="hint" aria-hidden="true"><span>Role</span><i></i></div>
+    </div>
+  </section>
+
+  <section class="band" id="forte" aria-label="Lema">
+    <div class="band-track" aria-hidden="true">
+      <span>Esse é o nosso forte</span><span>Pilão</span><span>O café forte do Brasil</span><span>Pilão</span>
+      <span>Esse é o nosso forte</span><span>Pilão</span><span>O café forte do Brasil</span><span>Pilão</span>
+    </div>
+    <p class="sr">Esse é o nosso forte. O café forte do Brasil.</p>
+  </section>
+
+  <section class="prod" id="produtos" aria-labelledby="hp">
+    <div class="prod-head">
+      <p class="eyebrow">A linha</p>
+      <h2 id="hp">Um forte para cada xícara</h2>
+      <p class="lead">Em pó, em grãos ou em cápsulas. Escolha o seu e siga para a loja oficial.</p>
+    </div>
+    <ul class="grid">
+      <li class="card c-red">
+        <a href="https://www.pilao.com.br/pilao-tradicional-abre-e-fecha-250g/p" target="_blank" rel="noopener">
+          <div class="shot"><img src="assets/pack-tradicional.png" alt="Pacote de Pilão Tradicional Abre e Fecha 250 g" loading="lazy" width="476" height="628"></div>
+          <h3>Tradicional</h3><p>Torrado e moído. Abre e fecha, 250 g.</p><span class="go">Ver na loja</span>
+        </a>
+      </li>
+      <li class="card c-cream">
+        <a href="https://www.pilao.com.br/pilao-extra-forte-vacuo-500g/p" target="_blank" rel="noopener">
+          <div class="shot"><img src="assets/pack-extraforte.png" alt="Pacote de Pilão Extraforte a vácuo 500 g" loading="lazy" width="435" height="788"></div>
+          <h3>Extraforte</h3><p>Torrado e moído. Vácuo, 500 g.</p><span class="go">Ver na loja</span>
+        </a>
+      </li>
+      <li class="card c-gold">
+        <a href="https://www.pilao.com.br/pilao-descafeinado-vacuo-250g/p" target="_blank" rel="noopener">
+          <div class="shot"><img src="assets/pack-descafeinado.png" alt="Pacote de Pilão Descafeinado a vácuo 250 g" loading="lazy" width="449" height="637"></div>
+          <h3>Descafeinado</h3><p>Torrado e moído. Vácuo, 250 g.</p><span class="go">Ver na loja</span>
+        </a>
+      </li>
+      <li class="card c-brown">
+        <a href="https://www.pilao.com.br/pilao-cafeteria-espresso-500g/p" target="_blank" rel="noopener">
+          <div class="shot"><img src="assets/pack-cafeteria.png" alt="Pacote de Pilão Cafeteria Especialidades 500 g" loading="lazy" width="527" height="996"></div>
+          <h3>Cafeteria</h3><p>Especialidades. Torrado e moído, 500 g.</p><span class="go">Ver na loja</span>
+        </a>
+      </li>
+      <li class="card c-red">
+        <a href="https://www.pilao.com.br/capsulas-pilao-extraforte-12-20un/p" target="_blank" rel="noopener">
+          <div class="shot"><img src="assets/pack-capsulas.png" alt="Caixa de Cápsulas Pilão Extraforte" loading="lazy" width="703" height="712"></div>
+          <h3>Cápsulas</h3><p>Cápsulas de alumínio. Extraforte, 20 unidades.</p><span class="go">Ver na loja</span>
+        </a>
+      </li>
+      <li class="card c-cream">
+        <a href="https://www.pilao.com.br/pilao-graos-espresso-500g/p" target="_blank" rel="noopener">
+          <div class="shot"><img src="assets/pack-graos.png" alt="Pacote de Pilão Grãos Espresso 500 g" loading="lazy" width="518" height="881"></div>
+          <h3>Grãos Espresso</h3><p>Café torrado em grãos, 500 g.</p><span class="go">Ver na loja</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="cta" id="cta" aria-labelledby="hc">
+    <img class="cta-logo" src="assets/logo.png" alt="" width="160" height="112">
+    <h2 id="hc"><span>Esse é o</span> <em>nosso forte.</em></h2>
+    <a class="btn" href="https://www.pilao.com.br/" target="_blank" rel="noopener">Ir para a loja oficial</a>
+  </section>
+</main>
+
+<footer class="ft">
+  <img src="assets/logo.png" alt="Pilão" width="80" height="56">
+  <p>Site conceito feito por admiração à marca, sem vínculo oficial com a Pilão. Logo e fotos de produto pertencem aos seus titulares e foram obtidas em pilao.com.br.</p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

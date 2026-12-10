@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const ctx = await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+const p = await ctx.newPage();
+await p.goto('http://localhost:5173/ifood/',{waitUntil:'networkidle'});
+await p.waitForFunction(()=>window.__ifood&&window.__ifood.isReady(),null,{timeout:120000});
+await p.tap('#goMarket');
+await p.waitForFunction(()=>window.__ifood.state.playing,null,{timeout:60000});
+await p.waitForTimeout(5000);
+console.log(await p.evaluate(()=>{const r=document.querySelector('#reticle');const cs=getComputedStyle(r,'::before');return [r.className,r.getBoundingClientRect().toJSON(),cs.backgroundColor,cs.borderColor,document.elementsFromPoint(195,422).map(e=>e.id||e.className||e.tagName).join(',')]}));
+await p.screenshot({path:'out/ifood-dbg.png',clip:{x:95,y:322,width:200,height:200}});
+await b.close();

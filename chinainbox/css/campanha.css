@@ -1,0 +1,50 @@
+/* ==========================================================
+   Identidade da campanha Bowls Colecionáveis · Mistérios do Zodíaco
+   (compartilhado entre o site e o pedido)
+   ========================================================== */
+@font-face{font-family:"Clash Grotesk";src:url(../assets/fonts/clash-grotesk-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Clash Grotesk";src:url(../assets/fonts/clash-grotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Clash Grotesk";src:url(../assets/fonts/clash-grotesk-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Clash Grotesk";src:url(../assets/fonts/clash-grotesk-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Clash Grotesk";src:url(../assets/fonts/clash-grotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --bw-red:#E5242C; --bw-deep:#9E1818; --bw-wine:#5C100E; --bw-ink:#161513;
+  --bw-cream:#FBEBE2; --bw-pink:#FCDCD2; --bw-salmon:#F29383; --bw-coral:#EB5545;
+  --camp:"Clash Grotesk","Open Sans",system-ui,sans-serif;
+}
+
+/* fundo recomposto para desktop a partir da arte oficial */
+.kv{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  background:linear-gradient(176deg,#8F1717 0%,#A11918 12%,#CF2229 38%,#E5242C 55%,#E4453A 72%,#C42B27 86%,#7E211C 100%)}
+.kv img{position:absolute;display:block;max-width:none;user-select:none}
+.kv__nuvem-d{right:0;top:29%;width:clamp(300px,23vw,440px);height:auto;will-change:transform}
+.kv__nuvem-e{left:0;bottom:11%;width:clamp(270px,21vw,400px);height:auto;will-change:transform}
+.kv__chama{left:0;top:17%;width:clamp(130px,11vw,210px);height:auto}
+.kv__lines{position:absolute;inset:0;width:100%;height:100%}
+.kv__lines path{fill:none;stroke:rgba(255,244,238,.85);stroke-width:1.5;vector-effect:non-scaling-stroke}
+
+/* mecânica */
+.bw-price{display:inline-block;background:var(--bw-cream);color:var(--bw-deep);padding:2px 10px;border-radius:8px;font-weight:700}
+
+/* canvas dos bowls */
+.bowl3d{display:block;width:100%;height:auto;aspect-ratio:1}
+.mont-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ---------- cena da caixinha: parede, lanternas e luz quente ---------- */
+.mont-host{overflow:hidden;background:#1c0805}
+.amb,.amb__wall,.amb__glow{position:absolute;inset:0;pointer-events:none}
+.amb__wall{background:
+  radial-gradient(46% 52% at 50% 54%,rgba(190,74,28,.55) 0%,rgba(120,34,16,.28) 55%,transparent 100%),
+  repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.42) 118px 132px,rgba(255,170,90,.07) 132px 134px,transparent 134px 156px),
+  repeating-linear-gradient(180deg,transparent 0 150px,rgba(0,0,0,.3) 150px 160px,rgba(255,170,90,.05) 160px 162px),
+  linear-gradient(180deg,#240A06 0%,#47140C 55%,#1A0604 100%)}
+.amb__glow{inset:auto;width:46%;aspect-ratio:1;top:-8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,60,.42),rgba(255,110,40,.12) 55%,transparent)}
+.amb__glow--l{left:-12%}.amb__glow--r{right:-12%}
+.amb__lan{position:absolute;top:0;display:block;transform-origin:50% 0;animation:ambSway 6s ease-in-out infinite alternate}
+.amb__lan svg{display:block;width:100%;height:auto}
+.amb__lan--a{left:5%;width:12%;max-width:118px}
+.amb__lan--b{right:6%;width:11%;max-width:108px;animation-delay:-2.4s}
+.amb__lan--c{left:22%;width:6%;max-width:56px;opacity:.6;top:-14px;animation-delay:-4s}
+.amb__lan--d{right:23%;width:5.4%;max-width:50px;opacity:.5;top:-20px;animation-delay:-1.2s}
+@keyframes ambSway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}

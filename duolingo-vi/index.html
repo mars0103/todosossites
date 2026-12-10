@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duolingo VI | A coruja tá te procurando</title>
+<meta name="description" content="Paródia/conceito de design: Duolingo na versão mundo aberto neon. Cada bairro é um idioma, cada lição é uma missão, e a ofensiva vira nível de procurado.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2358CC02'/%3E%3Cpath d='M16 5l3.2 7 7.6.8-5.7 5.2 1.7 7.5L16 21.5 9.2 25.5l1.7-7.5L5.200 12.800 12.800 12z' fill='%23FF3D9A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="splash" class="lvl-5">
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="palm" fill="currentColor">
+      <path d="M198 1000C214 800 204 560 168 292L196 286C236 560 242 800 234 1000Z"/>
+      <g transform="translate(184 262)">
+        <path d="M0 0C-40-70-130-90-240-40-170-70-90-70-30-20z"/>
+        <path d="M0 0C-30-110-90-170-190-190-120-150-70-100-20-30z"/>
+        <path d="M0 0C10-110 40-190 120-250 80-190 50-110 22-26z"/>
+        <path d="M0 0C50-70 130-100 250-50 170-90 90-80 26-20z"/>
+        <path d="M0 0C-50 30-130 50-220 130-140 90-70 70-10 24z"/>
+        <path d="M0 0C50 40 140 50 230 140 150 90 80 60 14 20z"/>
+        <path d="M-10 0C-60-40-90-80-150-150-80-100-50-60 0-20z"/>
+        <path d="M10 0C60-40 90-80 150-150 80-100 50-60 0-20z"/>
+      </g>
+    </g>
+    <linearGradient id="lensG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0c4a"/><stop offset=".5" stop-color="#0d0420"/><stop offset="1" stop-color="#3a0d5a"/></linearGradient>
+    <linearGradient id="lensR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".95"/><stop offset=".55" stop-color="#ff3d9a" stop-opacity=".7"/><stop offset="1" stop-color="#b02dff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#ffc800"/><stop offset="1" stop-color="#c78a00"/></linearGradient>
+    <linearGradient id="silverG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8ff"/><stop offset=".45" stop-color="#cfc8e6"/><stop offset="1" stop-color="#8f84b5"/></linearGradient>
+    <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46308a"/><stop offset="1" stop-color="#1c1040"/></linearGradient>
+    <radialGradient id="chromeG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d5cfe8"/><stop offset="1" stop-color="#8d83b0"/></radialGradient>
+  
+    <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 3.5l5.9 14.1 15.3 1.3-11.6 10 3.5 14.9L24 35.800 10.900 43.800l3.500-14.900-11.600-10 15.300-1.300z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 32 28"><path d="M16 27C6 19.500 1.500 14.800 1.500 9.300 1.500 4.800 5 1.500 9 1.500c2.800 0 5.200 1.500 7 4 1.800-2.500 4.200-4 7-4 4 0 7.500 3.300 7.500 7.800C30.500 14.800 26 19.500 16 27z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 32 40"><path d="M16 1c1 7 9 10 9 20 0 8-5 15-9 15S7 29 7 21c0-4 2-6 3-9 2 2 3 3 3 6 3-2 4-6 3-17z"/><path fill="#FFC800" d="M16 38c-3 0-5.500-3.200-5.500-7 0-3.500 3-5 5.500-9 2.500 4 5.500 5.500 5.500 9 0 3.800-2.500 7-5.500 7z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="9.500" fill="none" stroke="#B87600" stroke-width="2.200"/><path d="M16 9v14M12.500 12.500c0-2.600 7-2.600 7 0S12.500 16 12.500 19.500c0 2.600 7 2.600 7 0" fill="none" stroke="#B87600" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 32 32"><path d="M4 12h5l7-6v20l-7-6H4z"/><path d="M21 11c2.500 2.500 2.500 7.500 0 10M24.500 7.500c4.500 4.500 4.500 12.500 0 17" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 32 32"><path d="M4 12h5l7-6v20l-7-6H4z"/><path d="M21 12l7 8M28 12l-7 8" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 32 32"><rect x="3" y="11" width="26" height="16" rx="4"/><path d="M9 11L24 3" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" fill="none"/><circle cx="21" cy="19" r="4.600" fill="#1b0f3a"/><rect x="6.500" y="15" width="8" height="2.400" rx="1.200" fill="#1b0f3a"/><rect x="6.500" y="20" width="8" height="2.400" rx="1.200" fill="#1b0f3a"/></symbol>
+    <symbol id="i-list" viewBox="0 0 32 32"><rect x="4" y="6" width="5" height="5" rx="1.500"/><rect x="12" y="7" width="16" height="3" rx="1.500"/><rect x="4" y="13.500" width="5" height="5" rx="1.500"/><rect x="12" y="14.500" width="16" height="3" rx="1.500"/><rect x="4" y="21" width="5" height="5" rx="1.500"/><rect x="12" y="22" width="16" height="3" rx="1.500"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 32 32"><rect x="7" y="5" width="6.500" height="22" rx="2"/><rect x="18.500" y="5" width="6.500" height="22" rx="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 32 32"><path d="M7 7l18 18M25 7L7 25" stroke="currentColor" stroke-width="4.200" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 32 32"><path d="M6 17l7 7 13-15" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 48 48"><path d="M6 18h8l12-10v32L14 30H6z"/><path d="M32 17c4 4 4 10 0 14M37 11c7 7 7 19 0 26" fill="none" stroke="currentColor" stroke-width="3.800" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 32 32"><rect x="8" y="2" width="16" height="28" rx="4"/><rect x="11" y="6" width="10" height="17" rx="1.500" fill="#1b0f3a"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- camadas globais de efeito (sirene suave, vinheta) -->
+  <div id="fx" aria-hidden="true">
+    <div class="fx-siren fx-red"></div><div class="fx-siren fx-blue"></div>
+    <div class="fx-vig"></div>
+  </div>
+
+  <!-- ============ ABERTURA (3 s) ============ -->
+  <section id="splash" class="scene on" aria-label="Abertura">
+    <div class="cv-art" data-art></div>
+    <div class="sp-dark"></div>
+    <div class="splash-stars" id="splash-stars" role="img" aria-label="Cinco estrelas de procurado"></div>
+    <div class="splash-wanted"><b>PROCURADO</b><span>ofensiva perdida (0 dias)</span></div>
+    <div class="sp-title" data-px="-5"><span class="lg-duo">duolingo</span><span class="lg-vi" aria-label="seis">VI</span></div>
+    <h1 class="splash-h" data-px="-8">A CORUJA DO DUOLINGO<br><em>TÁ TE PROCURANDO.</em></h1>
+    <p class="splash-msg" id="splash-msg">Duo: &ldquo;Você perdeu a ofensiva. Eu sei onde você mora.&rdquo;</p>
+    <button class="btn btn-green splash-go" id="splash-go" type="button">COMEÇAR <small>com som</small></button>
+    <div class="splash-prog"><i id="splash-prog"></i></div>
+  </section>
+
+  <!-- ============ CAPA ============ -->
+  <section id="cover" class="scene" aria-label="Capa">
+    <div class="cv-art" data-art></div>
+    <div class="cv-title" data-px="-6">
+      <div class="cv-logo"><span class="lg-duo">duolingo</span><span class="lg-vi" aria-label="seis">VI</span></div>
+      <p class="cv-sub">Learn. Pass. Repeat.</p>
+    </div>
+    <div class="cv-cta">
+      <button class="btn btn-green btn-xl" id="cta-start" type="button">COMEÇAR MISSÃO</button>
+      <button class="btn btn-ghost" id="cta-how" type="button">Como jogar</button>
+    </div>
+    <div class="cv-rating" title="Brincadeira: classificação indicativa fictícia"><b>L</b><span>RATED &ldquo;L&rdquo;<br>Livre para aprender idiomas</span></div>
+  </section>
+
+  <!-- ============ MUNDO ABERTO ============ -->
+  <section id="world" class="scene" aria-label="Mundo aberto de Leonida">
+    <canvas id="gl" aria-label="Leonida em primeira pessoa. Clique para capturar o mouse e olhar; WASD para andar; E para iniciar uma missão; F para entrar no carro."></canvas>
+    <div class="w-cross" aria-hidden="true"></div>
+    <div class="w-zone" id="w-zone" aria-live="polite"><span class="zn-flag" id="zn-flag"></span><div><b id="zn-name">QG DO DUO</b><small id="zn-lang">Quartel-general</small></div></div>
+    <div class="w-mini"><canvas id="mini" width="200" height="200"></canvas><div class="mini-ring"></div><div class="mini-label" id="mini-label">QG DO DUO</div></div>
+    <div class="w-obj" id="w-obj"><i></i><span id="w-obj-t">Objetivo: siga a seta até a coluna de luz amarela</span></div>
+    <div class="w-gps" id="w-gps" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L34 33 L20 26 L6 33 Z"/></svg><span>0 m</span></div>
+    <div class="w-prompt" id="w-prompt" hidden><kbd>E</kbd><div><small id="wp-d">Little Madrid</small><b id="wp-t">Missão</b></div></div>
+    <div class="w-hint" id="w-hint"><b>CLIQUE PARA CAPTURAR O MOUSE</b><span>Esc libera · ou arraste para olhar</span></div>
+    <div class="w-keys" id="w-keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> andar</span><span><kbd>SHIFT</kbd> correr</span><span><kbd>ESPAÇO</kbd> pular/freio</span><span><kbd>E</kbd> missão</span><span><kbd>F</kbd> carro</span><span><kbd>V</kbd> câmera</span><span><kbd>M</kbd> missões</span></div>
+    <div class="w-camtag" id="w-camtag"></div>
+    <div class="w-chase" id="w-chase" hidden>A CORUJA TE ALCANÇOU</div>
+  </section>
+
+  <!-- ============ HUD GLOBAL ============ -->
+  <header id="hud" aria-label="HUD">
+    <div class="h-player">
+      <div class="h-av"><img src="assets/duo-base.png" alt="" width="601" height="766"></div>
+      <div class="h-stats">
+        <div class="h-row"><b class="h-lv">NÍVEL <span id="h-lv">1</span></b><div class="h-xpbar"><i id="h-xpfill"></i></div><small id="h-xp">0 XP</small></div>
+        <div class="h-row">
+          <span class="h-money"><svg class="ic"><use href="#i-coin"/></svg><b id="h-money">$0</b></span>
+          <span class="h-streak"><svg class="ic"><use href="#i-flame"/></svg><b id="h-streak">0</b><small>dias</small></span>
+        </div>
+      </div>
+    </div>
+    <div class="h-wanted" id="h-wanted" role="img" aria-label="Nível de procurado">
+      <div class="stars" id="h-stars"></div>
+      <div class="h-wlabel"><b>PROCURADO</b><span id="h-wtext">ofensiva perdida (0 dias)</span></div>
+    </div>
+    <div class="h-btns">
+      <button class="ibtn" id="b-sound" type="button" aria-label="Efeitos sonoros" aria-pressed="false" title="Som (efeitos)"><svg><use href="#i-mute"/></svg></button>
+      <button class="ibtn" id="b-radio" type="button" aria-label="Rádio Duo FM" aria-pressed="false" title="Rádio Duo FM (neon sintético)"><svg><use href="#i-radio"/></svg></button>
+      <button class="ibtn" id="b-list" type="button" aria-label="Lista de missões" title="Missões (M)"><svg><use href="#i-list"/></svg></button>
+      <button class="ibtn" id="b-pause" type="button" aria-label="Pausar" title="Pausa (Esc)"><svg><use href="#i-pause"/></svg></button>
+    </div>
+  </header>
+
+  <!-- celular do Duo: simulador de dias + mensagem -->
+  <aside id="phone" aria-label="Celular do Duo e simulador de dias">
+    <div class="ph-top"><svg class="ic"><use href="#i-phone"/></svg><b>CELULAR DO DUO</b></div>
+    <div class="ph-msg"><img id="ph-av" src="assets/duo-ameaca.png" alt="" width="705" height="699"><p id="ph-text">Você perdeu a ofensiva. Eu sei onde você mora.</p></div>
+    <div class="ph-sim">
+      <label for="ph-range">Dias sem estudar: <b id="ph-days">5</b></label>
+      <input type="range" id="ph-range" min="0" max="5" step="1" value="5" aria-label="Dias sem estudar (simulador)">
+      <div class="ph-btns"><button class="btn btn-blue btn-s" id="ph-skip" type="button">Pular 1 dia</button><button class="btn btn-ghost btn-s" id="ph-back" type="button">Voltar 1 dia</button></div>
+    </div>
+  </aside>
+
+  <div id="toasts" aria-live="polite"></div>
+  <div id="flash"></div>
+
+  <!-- ============ MISSION / QUIZ ============ -->
+  <section id="lesson" class="overlay" aria-label="Missão" hidden>
+    <div class="ls-bg"></div>
+    <div class="ls-top">
+      <button class="x-btn" id="ls-close" type="button" aria-label="Sair da missão"><svg><use href="#i-x"/></svg></button>
+      <div class="pbar"><i id="ls-fill"></i></div>
+      <div class="hearts" id="ls-hearts" aria-label="Corações"></div>
+    </div>
+    <div class="ls-main" id="ls-main"></div>
+    <footer class="ls-foot" id="ls-foot"></footer>
+  </section>
+
+  <!-- ============ RESULTADO ============ -->
+  <section id="result" class="overlay" aria-label="Resultado da missão" hidden>
+    <div class="rs-bg"></div>
+    <div class="rs-body" id="rs-body"></div>
+  </section>
+
+  <!-- ============ MISSIONS (list) ============ -->
+  <section id="missions" class="overlay panel-ov" aria-label="Missões" hidden>
+    <div class="pv-card pv-wide">
+      <div class="pv-head"><h2>MISSÕES DE LEONIDA</h2><button class="x-btn" data-close type="button" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div>
+      <div class="ms-grid" id="ms-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP ============ -->
+  <section id="shop" class="overlay panel-ov" aria-label="Loja Duo Motors" hidden>
+    <div class="pv-card">
+      <div class="pv-head"><h2>DUO MOTORS</h2><button class="x-btn" data-close type="button" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div>
+      <p class="pv-sub">Gaste seu dinheiro de mentirinha. Saldo: <b id="shop-money">$0</b></p>
+      <div class="shop-list" id="shop-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ PAUSE ============ -->
+  <section id="pause" class="overlay panel-ov" aria-label="Pausa" hidden>
+    <div class="pv-card pv-narrow">
+      <div class="pv-head"><h2>PAUSA</h2><button class="x-btn" data-close type="button" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div>
+      <p class="pv-sub">A coruja também pausa. Mas não por muito tempo.</p>
+      <div class="pv-btns">
+        <button class="btn btn-green" id="p-resume" type="button">CONTINUAR</button>
+        <button class="btn btn-blue" id="p-credits" type="button">CRÉDITOS</button>
+        <button class="btn btn-ghost" id="p-reset" type="button">RESETAR JOGO</button>
+      </div>
+      <p class="pv-legal">Paródia/conceito de design, sem vínculo oficial com Duolingo, Rockstar Games ou Take-Two. Marcas pertencem aos titulares.</p>
+    </div>
+  </section>
+
+  <!-- ============ CRÉDITOS ============ -->
+  <section id="credits" class="overlay panel-ov" aria-label="Créditos" hidden>
+    <div class="pv-card pv-narrow cr">
+      <div class="pv-head"><h2>CRÉDITOS</h2><button class="x-btn" data-close type="button" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div>
+      <div class="cr-roll">
+        <p><small>PROTAGONISTA</small><b>Duo, a coruja</b><i>(não foi consultado)</i></p>
+        <p><small>NOTIFICAÇÕES AMEAÇADORAS</small><b>Duo, a coruja</b><i>(horário: sempre 3 da manhã)</i></p>
+        <p><small>MÃE DO JOGADOR</small><b>Ela mesma</b><i>(a pedido do Duo)</i></p>
+        <p><small>TRILHA SONORA</small><b>Rádio Duo FM 98 BPM</b><i>(sintetizada no seu navegador, de graça)</i></p>
+        <p><small>CLASSIFICAÇÃO</small><b>“L”: Livre para aprender idiomas</b><i>(nenhum aplicativo foi ferido)</i></p>
+        <p><small>AGRADECIMENTOS</small><b>Quem voltou a estudar hoje</b><i>A coruja viu. A coruja sempre vê.</i></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMO JOGAR ============ -->
+  <section id="how" class="overlay panel-ov" aria-label="Como jogar" hidden>
+    <div class="pv-card">
+      <div class="pv-head"><h2>COMO JOGAR</h2><button class="x-btn" data-close type="button" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></div>
+      <ol class="how-list">
+        <li><b>Dirija pelo mapa</b> com as setas ou WASD. Clique em qualquer ponto para chamar o táxi aéreo.</li>
+        <li><b>Entre no círculo amarelo</b> e aperte ENTER. Cada missão é uma lição de 5 questões.</li>
+        <li><b>Não perca os corações.</b> Zerou, a missão falha. Sem drama, a coruja só fica decepcionada.</li>
+        <li><b>Estudou, despistou.</b> Cada dia sem estudar acende uma estrela de procurado. Use o celular do Duo para simular os dias.</li>
+      </ol>
+      <div class="pv-btns"><button class="btn btn-green" data-close type="button">ENTENDI</button></div>
+    </div>
+  </section>
+
+  <div class="legal" id="legal">Paródia/conceito de design, sem vínculo oficial com Duolingo, Rockstar Games ou Take-Two. Marcas pertencem aos titulares.</div>
+  <div id="curtain"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/lesson.js"></script>
+<script src="js/art.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="js/world3d.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

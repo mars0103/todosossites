@@ -1,0 +1,27 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport:{ width:1440, height:900 } });
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://localhost:5173/barbearia/', { waitUntil:'networkidle' });
+await p.waitForTimeout(4000);
+await p.evaluate(()=>{const el=document.querySelector('#bk'); window.scrollTo(0, el.getBoundingClientRect().top+scrollY-120)});
+await p.waitForTimeout(1800);
+await p.click('.opts[data-key=svc] button:nth-child(3)'); await p.click('#bkNext'); await p.waitForTimeout(900);
+await p.click('.opts[data-key=bar] button:nth-child(2)'); await p.click('#bkNext'); await p.waitForTimeout(900);
+await p.click('#days button:nth-child(2)'); await p.waitForTimeout(400);
+await p.locator('#times button:not([disabled])').nth(4).click(); await p.waitForTimeout(300);
+await p.screenshot({path:'D:/sites/_tools/out/bk-3.png'});
+await p.click('#bkNext'); await p.waitForTimeout(900);
+await p.click('#bkNext'); await p.waitForTimeout(300);
+console.log('err msg:', await p.textContent('#bkErr'));
+await p.fill('#fName','Matheus Silva'); await p.fill('#fTel','11988887777');
+await p.screenshot({path:'D:/sites/_tools/out/bk-4.png'});
+await p.click('#bkNext'); await p.waitForTimeout(1200);
+await p.screenshot({path:'D:/sites/_tools/out/bk-5.png'});
+// hover gallery
+await p.evaluate(()=>{const el=document.querySelector('.masonry'); window.scrollTo(0, el.getBoundingClientRect().top+scrollY-60)});
+await p.waitForTimeout(2500);
+await p.hover('.g-b'); await p.waitForTimeout(450);
+await p.screenshot({path:'D:/sites/_tools/out/gal-hover.png'});
+console.log('errs',JSON.stringify(errs));
+await b.close();

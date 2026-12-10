@@ -1,0 +1,22 @@
+import { chromium } from 'playwright';
+import fs from 'fs'; fs.mkdirSync('out',{recursive:true});
+const W=+process.argv[2]||1440,H=W===1920?1080:900; const id=process.argv[3]||'seal5'; const dur=+process.argv[4]||12;
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-gpu'] });
+const p = await (await b.newContext({viewport:{width:W,height:H}})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.type()+' '+m.text())});
+await p.goto('http://localhost:5174/byd/?nosplash=1'); await p.waitForFunction('window.__byd&&window.__byd.ready',null,{timeout:60000});
+console.log('gl', await p.evaluate(()=>{const c=document.createElement('canvas').getContext('webgl');const e=c.getExtension('WEBGL_debug_renderer_info');return c.getParameter(e.UNMASKED_RENDERER_WEBGL)}));
+await p.evaluate(id=>window.__byd.select(id),id); await p.waitForTimeout(2500);
+await p.evaluate(()=>window.__byd.go('drive')); await p.waitForTimeout(800);
+await p.screenshot({path:`out/byd-drive-${id}-0-${W}.png`});
+await p.evaluate(()=>window.__byd.sim({throttle:1,steer:0}));
+await p.waitForTimeout(5000); await p.screenshot({path:`out/byd-drive-${id}-1-${W}.png`});
+await p.evaluate(()=>{window.__byd.ft.length=0; window.__byd.sim({throttle:1,steer:.35})}); await p.waitForTimeout(1800);
+await p.screenshot({path:`out/byd-drive-${id}-2-${W}.png`});
+// medição: zigue-zague
+await p.evaluate(()=>{window.__byd.ft.length=0; let t0=performance.now(); window.__zz=setInterval(()=>{const t=(performance.now()-t0)/1000; window.__byd.sim({throttle:.8,steer:Math.sin(t*.9)*.7})},50)});
+await p.waitForTimeout(dur*1000);
+const r = await p.evaluate(()=>{const f=window.__byd.ft; const d=[]; for(let i=1;i<f.length;i++)d.push(f[i]-f[i-1]); d.sort((a,b)=>a-b); const q=x=>d[Math.floor(d.length*x)]; return {n:d.length,avg:d.reduce((a,b)=>a+b,0)/d.length,p50:q(.5),p95:q(.95),p99:q(.99),max:d[d.length-1], spd:window.__byd.drive.hud.speed, x:window.__byd.drive.S.x, z:window.__byd.drive.S.z}});
+console.log(W+'x'+H, id, JSON.stringify(r,(k,v)=>typeof v==='number'?+v.toFixed(2):v));
+await p.screenshot({path:`out/byd-drive-${id}-3-${W}.png`});
+console.log(errs.join('\n')||'sem erros'); await b.close();

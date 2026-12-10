@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({ viewport:{ width:1440, height:900 } })).newPage();
+await p.goto('http://localhost:5174/bloomfi/',{waitUntil:'domcontentloaded'});
+await p.waitForFunction('window.__ready',{timeout:60000}); await p.waitForTimeout(3000);
+await p.evaluate(()=>{ const c=window.__3d.coin; const o=Object.getOwnPropertyDescriptor; window.__log=[]; let h=c.S.hover; Object.defineProperty(c.S,'hover',{get(){return h},set(v){window.__log.push([v,new Error().stack.split('\n')[2]]);h=v}}); });
+await p.mouse.move(720,885);
+await p.evaluate(()=>{const s=window.__coinST; window.__lenis.scrollTo(s.start+(s.end-s.start)*.95,{immediate:true})}); await p.waitForTimeout(4000);
+console.log(JSON.stringify(await p.evaluate(()=>window.__log)));
+await b.close();

@@ -1,0 +1,162 @@
+/* Conceito Coca-Cola: geladeira de boteco. Cena fixa em unidades de vh. */
+:root{
+  --verm:#E61D2B; --verm-d:#B3121E; --papel:#FBF6E9; --tinta:#2B1B16;
+  --ct:28vh;            /* altura do balcao */
+  --ease:cubic-bezier(.2,.8,.2,1); --pop:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#20100c;font-family:'Poppins',system-ui,sans-serif;color:#fff}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+[hidden]{display:none!important}
+
+/* ---------- logo (mascara do SVG) ---------- */
+.sp-logo,.top-logo,.fr-logo,.l-logo{background:currentColor;-webkit-mask:url(img/logo-coca.svg) center/contain no-repeat;mask:url(img/logo-coca.svg) center/contain no-repeat}
+
+/* ---------- topo ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:30;height:7vh;min-height:48px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 22px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.top-logo{width:clamp(110px,10vw,150px);height:min(44px,5vh);color:#fff}
+.top-t{margin:0;font-family:'Bebas Neue',sans-serif;font-size:clamp(20px,2.6vh,28px);letter-spacing:.12em;color:#fff;opacity:.9}
+.top-r{justify-self:end;font-size:12px;font-weight:600;opacity:.8}
+
+/* ---------- cena ---------- */
+.scene{position:fixed;inset:0;overflow:hidden}
+.wall{position:absolute;inset:0;background:#2a1710 url(img/boteco.webp) center/cover;filter:saturate(1.05) brightness(.72)}
+.wall::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 30%,rgba(10,2,0,.65) 100%),linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%)}
+
+/* ---------- geladeira ---------- */
+.fridge{position:absolute;left:5vw;bottom:var(--ct);width:36vh;height:66vh;z-index:3;margin-bottom:-1.5vh}
+.fr-sign{position:relative;height:7.5vh;border-radius:1.2vh 1.2vh 0 0;background:linear-gradient(180deg,#F23846,#C4121F);display:flex;align-items:center;justify-content:center;gap:1.2vh;box-shadow:0 0 2.4vh rgba(255,60,60,.5),inset 0 -.4vh 0 rgba(0,0,0,.2)}
+.fr-logo{width:13vh;height:4.6vh;color:#fff}
+.fr-sign span{font-family:'Bebas Neue',sans-serif;font-size:2.4vh;letter-spacing:.12em;color:#fff;opacity:.9;white-space:nowrap}
+.fr-body{position:relative;height:calc(100% - 9.5vh);perspective:1500px;background:linear-gradient(90deg,#B3121E,#E61D2B 30%,#CF1423 100%);padding:1.5vh;border-radius:0 0 .8vh .8vh;box-shadow:0 2vh 5vh rgba(0,0,0,.6)}
+.fr-cavity{position:relative;width:100%;height:100%;overflow:hidden;border-radius:.5vh;background:#cfe4ee url(img/geladeira.webp) center/cover;box-shadow:inset 0 0 2vh rgba(0,40,70,.5)}
+.fr-in{position:absolute;inset:0}
+.fr-light{position:absolute;left:0;right:0;top:0;height:10%;background:linear-gradient(180deg,rgba(255,255,255,.75),transparent);pointer-events:none}
+.fr-feet{position:absolute;left:1.5vh;right:1.5vh;bottom:-1vh;height:1.2vh;background:#161616;border-radius:0 0 1vh 1vh}
+
+/* prateleiras com garrafas */
+.shelves{position:absolute;inset:0}
+.shelf{position:absolute;left:10%;right:10%;height:9vh;display:flex;justify-content:space-between;align-items:flex-end}
+.sb{position:relative;width:2.7vh;height:8.6vh;flex:none;cursor:pointer;transition:transform .25s var(--pop),filter .2s;filter:drop-shadow(0 .4vh .5vh rgba(0,0,0,.35))}
+.sb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.sb::after{content:"";position:absolute;left:18%;right:18%;top:36%;height:14%;background:#fff;opacity:.85;border-radius:1px;-webkit-mask:url(img/logo-coca.svg) center/contain no-repeat;mask:url(img/logo-coca.svg) center/contain no-repeat}
+[data-state="aberta"] .sb:hover{transform:translateY(-1vh) scale(1.12);filter:drop-shadow(0 0 1vh #fff) drop-shadow(0 .6vh .8vh rgba(0,0,0,.4))}
+.sb.gone{visibility:hidden}
+
+/* porta de vidro */
+.fr-door{position:absolute;inset:1.5vh;transform-origin:0 50%;transform-style:preserve-3d;border-radius:.5vh;border:1.1vh solid #E61D2B;background:none;cursor:pointer;transition:none;box-shadow:.4vh .4vh 1.4vh rgba(0,0,0,.4)}
+.fr-door .glass{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,rgba(210,235,250,.58),rgba(170,205,230,.5))}
+.frost{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.55),transparent 45%),radial-gradient(ellipse at 75% 70%,rgba(255,255,255,.4),transparent 50%),repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 6px,transparent 6px 14px)}
+.drops{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 2px) 0 0/22px 31px,radial-gradient(circle,rgba(255,255,255,.7) 0 1.3px,transparent 2.4px) 11px 14px/27px 38px;opacity:.55}
+.fr-door .handle{position:absolute;right:-.9vh;top:30%;width:1.2vh;height:30%;border-radius:1vh;background:linear-gradient(90deg,#8a8a8a,#f1f1f1,#8a8a8a);box-shadow:0 .4vh .8vh rgba(0,0,0,.45)}
+.door-hint{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);padding:1.2vh 2vh;border-radius:99px;background:#fff;color:var(--verm);font-weight:800;font-size:1.9vh;white-space:nowrap;box-shadow:0 .5vh 0 rgba(0,0,0,.25);animation:dica 1.6s ease-in-out infinite}
+@keyframes dica{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+
+/* ar frio saindo */
+.mist{position:absolute;left:-10%;right:-10%;bottom:-3vh;height:30vh;pointer-events:none;opacity:0}
+.mist i{position:absolute;bottom:0;width:60%;height:100%;border-radius:50%;background:radial-gradient(ellipse,rgba(220,240,255,.55),rgba(220,240,255,0) 70%);filter:blur(10px);animation:neblina 4s ease-in-out infinite}
+.mist i:nth-child(1){left:-10%}.mist i:nth-child(2){left:30%;animation-delay:1s}.mist i:nth-child(3){left:60%;animation-delay:2s}.mist i:nth-child(4){left:10%;animation-delay:3s}
+@keyframes neblina{0%,100%{transform:translateY(0) scale(1);opacity:.6}50%{transform:translateY(-4vh) scale(1.2);opacity:1}}
+
+/* ---------- balcao ---------- */
+.counter{position:absolute;left:0;right:0;bottom:0;height:var(--ct);z-index:5;background:#3c2412 url(img/balcao.webp) center/100% 100%;box-shadow:0 -1.2vh 3vh rgba(0,0,0,.6)}
+.counter::before{content:"";position:absolute;left:0;right:0;top:0;height:3vh;background:linear-gradient(180deg,rgba(255,235,200,.25),transparent)}
+
+/* balde */
+.bucket{position:absolute;left:66vw;bottom:calc(var(--ct) - 7vh);height:17vh;z-index:4;transition:transform .2s}
+.bucket img{height:100%;width:auto;filter:drop-shadow(0 1.4vh 1.4vh rgba(0,0,0,.5))}
+.bk-tag{position:absolute;left:50%;top:-3.4vh;transform:translateX(-50%);white-space:nowrap;font-family:'Caveat',cursive;font-size:2.6vh;font-weight:700;color:#fff;text-shadow:0 .2vh .6vh rgba(0,0,0,.8)}
+.bucket.hit{animation:balde .5s var(--pop)}
+@keyframes balde{0%,100%{transform:scale(1)}40%{transform:scale(1.14,.9) rotate(2deg)}70%{transform:scale(.96,1.06) rotate(-2deg)}}
+
+/* ---------- garrafa no balcao ---------- */
+.bottle{position:absolute;left:44vw;bottom:calc(var(--ct) - 7vh);height:46vh;aspect-ratio:319/1100;z-index:6;transform-origin:50% 100%;cursor:grab;touch-action:none}
+.bottle img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1.6vh 1.6vh rgba(0,0,0,.5))}
+.bottle .b-open{opacity:0}
+.bottle.open .b-closed{opacity:0}.bottle.open .b-open{opacity:1}
+.bottle.grab{cursor:grabbing}
+.label{position:absolute;left:-3%;right:-3%;top:41%;height:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2vh;pointer-events:none;transform:rotate(-2deg)}
+.l-logo{display:block;width:92%;height:46%;color:#fff;opacity:.93;mix-blend-mode:screen}
+.label b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.6vh;letter-spacing:.1em;color:#fff;opacity:.95;text-transform:uppercase;white-space:nowrap;mix-blend-mode:screen;max-width:120%}
+.gauge{position:absolute;left:50%;top:-6vh;width:24vh;height:2.6vh;transform:translateX(-50%);border-radius:99px;background:rgba(0,0,0,.55);box-shadow:0 0 0 .3vh rgba(255,255,255,.55);overflow:hidden;pointer-events:none}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#FFD23F,#FF7A1A,#E61D2B)}
+.gauge span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.35vh;font-weight:700;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+
+/* mira e forca */
+.aim{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+.aim line{stroke:#fff;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;opacity:0}
+.aim circle{fill:#fff;opacity:0}
+.aim.on line,.aim.on circle{opacity:.95}
+.power{position:fixed;z-index:9;left:50%;width:22vh;height:2.4vh;transform:translateX(-50%);border-radius:99px;background:rgba(0,0,0,.6);box-shadow:0 0 0 .3vh #fff;overflow:hidden;pointer-events:none}
+.power i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#58CC02,#FFC800,#E61D2B)}
+.power span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.3vh;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.cap{position:fixed;left:0;top:0;width:2.8vh;height:2.8vh;z-index:12;pointer-events:none;margin:-1.4vh 0 0 -1.4vh;filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.5))}
+.cap svg{width:100%;height:100%;display:block}
+.fx{position:fixed;inset:0;width:100%;height:100%;z-index:11;pointer-events:none}
+.float{position:fixed;inset:0;z-index:13;pointer-events:none}
+.float b{position:absolute;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:5vh;letter-spacing:.06em;color:#fff;white-space:nowrap;text-shadow:0 .4vh 0 var(--verm-d),0 0 2vh rgba(0,0,0,.5)}
+.dica{position:fixed;left:50%;bottom:3.2vh;transform:translateX(-50%);z-index:20;margin:0;padding:1.2vh 2.4vh;border-radius:99px;background:rgba(0,0,0,.62);font-weight:600;font-size:max(14px,1.9vh);white-space:nowrap;pointer-events:none;box-shadow:0 0 0 .2vh rgba(255,255,255,.3)}
+
+/* ---------- comanda ---------- */
+.comanda{position:absolute;right:2.6vw;top:10vh;width:min(24vw,330px);min-width:250px;z-index:8;padding:3.4vh 2vh 2.2vh;background:var(--papel) repeating-linear-gradient(180deg,transparent 0 3.3vh,rgba(80,120,170,.16) 3.3vh 3.4vh);color:var(--tinta);border-radius:.6vh;box-shadow:0 1.6vh 4vh rgba(0,0,0,.55);transform:rotate(1.2deg)}
+.spiral{position:absolute;left:0;right:0;top:-1.2vh;height:2.4vh;background:radial-gradient(circle at 1.4vh 50%,#222 0 .55vh,transparent .6vh) 0 0/2.8vh 100%}
+.comanda h2{margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:4vh;letter-spacing:.1em;color:var(--verm)}
+.nome{display:flex;align-items:center;justify-content:space-between;gap:1vh;margin-top:.6vh;font-family:'Caveat',cursive;font-weight:700;font-size:2.6vh}
+.nome input{width:55%;border:0;border-bottom:.2vh dashed #8a6a50;background:none;font-family:'Caveat',cursive;font-weight:700;font-size:2.8vh;color:#1D3A9A;padding:0 .4vh;outline:0;text-transform:capitalize}
+.lista{list-style:none;margin:1.2vh 0 .6vh;padding:0;min-height:12vh;font-family:'Caveat',cursive;font-weight:700;font-size:2.7vh;line-height:3.4vh}
+.lista li{display:flex;justify-content:space-between;gap:1vh;color:#1D3A9A;animation:linha .4s var(--pop) both}
+.lista li.ok{color:#1c7a2e}.lista li.mal{color:var(--verm-d)}
+.lista li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes linha{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.linha-total{display:flex;justify-content:space-between;align-items:baseline;border-top:.25vh solid var(--tinta);padding-top:.8vh;font-family:'Bebas Neue',sans-serif;font-size:3.4vh;letter-spacing:.06em}
+.linha-total strong{font-weight:400;color:var(--verm);font-size:4.2vh}
+.status{margin:.6vh 0 0;font-size:1.5vh;font-weight:600;color:#6b5a4c}
+.btn-nota{margin-top:1.4vh;width:100%;height:5.4vh;border-radius:1vh;background:var(--verm);color:#fff;font-weight:800;font-size:1.9vh;box-shadow:0 .5vh 0 var(--verm-d);transition:transform .08s,box-shadow .08s}
+.btn-nota:active{transform:translateY(.5vh);box-shadow:none}
+
+/* ---------- splash ---------- */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#F5303E,#E61D2B 55%,#A50F1A);transition:transform .75s cubic-bezier(.77,0,.18,1)}
+.splash.sai{transform:translateY(-100%)}
+.sp-c{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);animation:respira 4s ease-in-out infinite}
+.sp-c1{width:80vmax;height:80vmax;left:-30vmax;top:-26vmax}.sp-c2{width:46vmax;height:46vmax;right:-18vmax;bottom:-14vmax;animation-delay:1s}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+.sp-logo{width:min(70vw,520px);height:min(23vw,170px);color:#fff;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25));animation:spLogo 1s var(--pop) both}
+@keyframes spLogo{0%{transform:translateY(-30vh) scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.sp-t{margin:0;font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,4vmin,40px);letter-spacing:.2em;color:#fff;animation:spUp .6s var(--ease) .6s both}
+.sp-bar{width:min(56vw,240px);height:8px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;animation:spUp .5s var(--ease) .8s both}
+.sp-bar i{display:block;height:100%;width:0;border-radius:99px;background:#fff;animation:spCarrega 1.8s cubic-bezier(.4,0,.2,1) .9s forwards}
+@keyframes spCarrega{to{width:100%}}
+@keyframes spUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.toast{position:fixed;left:50%;bottom:9vh;z-index:70;transform:translate(-50%,30px);padding:11px 20px;border-radius:99px;background:var(--verm);color:#fff;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--pop);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- retrato (celular) ---------- */
+@media (max-aspect-ratio:1/1){
+  :root{--ct:26vh}
+  .top-t,.top-r{display:none}
+  .top{grid-template-columns:1fr}
+  .fridge{left:50%;transform:translateX(-50%);width:30vh;height:52vh;bottom:calc(var(--ct) + 1vh)}
+  .fr-sign{height:6vh}.fr-logo{width:11vh;height:3.8vh}.fr-sign span{display:none}
+  .fr-body{height:calc(100% - 7.5vh)}
+  .sb{width:2.2vh;height:6.9vh}.shelf{height:7.2vh}
+  .bottle{left:50%;transform:translateX(-50%);height:34vh;bottom:calc(var(--ct) - 5vh)}
+  .bucket{left:auto;right:4vw;height:13vh;bottom:calc(var(--ct) - 5vh)}
+  .comanda{left:3vw;right:auto;top:9vh;width:34vw;min-width:0;padding:2.6vh 1.2vh 1.4vh;transform:rotate(-1deg)}
+  .comanda h2{font-size:2.8vh}.nome{font-size:2vh}.nome input{font-size:2.2vh}.lista{font-size:2vh;line-height:2.5vh;min-height:8vh}.linha-total{font-size:2.4vh}.linha-total strong{font-size:3vh}.status{display:none}
+  .gauge{width:30vw;top:-5vh}
+  [data-state="fechada"] .comanda,[data-state="aberta"] .comanda{opacity:.9}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+@media (max-aspect-ratio:1/1){
+  .dica{white-space:normal;width:min(92vw,420px);text-align:center;font-size:max(12.5px,1.7vh);padding:1vh 2vh;border-radius:2vh;bottom:2vh}
+  .fridge{left:3vw;transform:none;width:27vh;height:50vh;bottom:calc(var(--ct) + 1vh)}
+  .bottle{left:auto;right:30vw;transform:none;height:32vh}
+  .bucket{right:3vw;height:12vh}
+  .comanda{left:auto;right:3vw;top:8vh;width:42vw}
+  .bk-tag{font-size:2vh}
+}

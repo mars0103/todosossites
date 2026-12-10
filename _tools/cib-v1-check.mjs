@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+const errors = []; p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); p.on('pageerror', e => errors.push(String(e)));
+await p.goto('http://localhost:5174/chinainbox/', { waitUntil: 'load' });
+await p.waitForFunction(() => window.__loaderDone, null, { timeout: 8000 });
+console.log('v1 loaderDone', await p.evaluate(() => window.__loaderDone), await p.getAttribute('.nav__cta', 'href'));
+await p.click('.nav__cta'); await p.waitForFunction(() => window.__loaderDone, null, { timeout: 8000 });
+console.log('navigated to', p.url(), 'errors', JSON.stringify(errors));
+await b.close();

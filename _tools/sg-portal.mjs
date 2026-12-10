@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+fs.mkdirSync('out/sg',{recursive:true});
+const b = await chromium.launch({ channel:'chrome' });
+const p = await b.newPage({ viewport:{width:1440,height:900} });
+const reqs=[];
+p.on('response', r=>{ const u=r.url(); if(/api|json|graphql/i.test(u)) reqs.push(r.status()+' '+u); });
+await p.goto('https://files.suggar.com.br/',{waitUntil:'networkidle',timeout:60000}).catch(e=>console.log('err',e.message));
+await p.waitForTimeout(4000);
+await p.screenshot({path:'out/sg/portal.jpg',type:'jpeg',quality:70});
+console.log(await p.evaluate(()=>document.body.innerText.slice(0,3000)));
+console.log(reqs.slice(0,40).join('\n'));
+fs.writeFileSync('out/sg/portal.html', await p.content());
+await b.close();

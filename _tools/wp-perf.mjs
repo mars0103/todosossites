@@ -1,0 +1,33 @@
+// fps da wepink: node wp-perf.mjs 1440|1920
+import { chromium } from 'playwright';
+const W = +(process.argv[2] || 1920), H = W === 1920 ? 1080 : 900;
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu-rasterization', '--ignore-gpu-blocklist', '--enable-gpu'] });
+const p = await (await b.newContext({ viewport: { width: W, height: H } })).newPage();
+const errs = []; p.on('pageerror', e => errs.push('PE ' + e.message)); p.on('console', m => { if (['error', 'warning'].includes(m.type())) errs.push(m.type() + ' ' + m.text()); });
+await p.goto('http://localhost:5174/wepink/' + (process.argv[3] === 'nosplash' ? '?nosplash=1' : '')); await p.waitForFunction('window.__wp && window.__wp.ready && window.__splash.done', null, { timeout: 30000 }); await p.waitForTimeout(1500);
+console.log('gl', await p.evaluate(() => { const c = document.createElement('canvas').getContext('webgl'); const e = c.getExtension('WEBGL_debug_renderer_info'); return c.getParameter(e.UNMASKED_RENDERER_WEBGL) }), 'dpr', await p.evaluate(() => window.__wp.renderer.getPixelRatio()));
+const all = [];
+await p.evaluate(() => { window.__long = []; let l = performance.now(); const f = t => { if (t - l > 30) window.__long.push(`${(t - l) | 0}ms ${window.__wp.S.section} y=${scrollY | 0} cur=${window.__wp.S.cur}`); l = t; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+const rec = async (label, ms, during) => {
+  await p.evaluate(() => { window.__ft = []; let l = performance.now(); window.__run = true; const f = t => { window.__ft.push(t - l); l = t; if (window.__run) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  if (during) await during(); else await p.waitForTimeout(ms);
+  const ft = await p.evaluate(() => { window.__run = false; return window.__ft.slice(3); });
+  all.push(...ft); ft.sort((a, b) => a - b);
+  console.log(label.padEnd(24), `n=${ft.length} p50=${ft[ft.length >> 1].toFixed(1)} p95=${ft[Math.floor(ft.length * .95)].toFixed(1)} p99=${ft[Math.floor(ft.length * .99)].toFixed(1)} max=${ft[ft.length - 1].toFixed(1)}`);
+};
+const SEC = await p.evaluate(() => { window.__wp.measure(); return window.__wp.SEC; });
+const wheel = async (to, steps = 40) => { const y0 = await p.evaluate(() => scrollY); for (let i = 0; i < steps; i++) { await p.mouse.wheel(0, (to - y0) / steps); await p.waitForTimeout(32); } await p.waitForTimeout(900); };
+await p.mouse.move(W * .3, H * .5);
+await rec('hero idle', 4000);
+await rec('hero troca rotulos', 0, async () => { for (const id of ['bomb-one', 'vf', 'heaven-v', 'fatal-pink']) { await p.click(`#hero-chips .chip[data-id="${id}"]`); await p.waitForTimeout(1100); } });
+await rec('scroll rotulos', 0, async () => { await wheel(SEC.rotulos.top + (SEC.rotulos.h - H) * .7, 70); });
+await rec('scroll -> teste', 0, async () => { await wheel(SEC.teste.top, 30); });
+await rec('teste spray', 0, async () => { await p.evaluate(() => window.__wp.sprayOn()); await p.waitForTimeout(5000); await p.evaluate(() => window.__wp.sprayOff()); await p.waitForTimeout(800); });
+await rec('scroll -> virginia', 0, async () => { await wheel(SEC.virginia.top + 200, 30); });
+await rec('scroll -> kit', 0, async () => { await wheel(SEC.kit.top, 40); });
+await rec('kit add x4', 0, async () => { for (const [c, id] of [['bs', 'fatal-pink'], ['bc', 'bc-obsessed'], ['pf', 'pf-bomb-one'], ['bs', 'vf-golden']]) { await p.evaluate(([c, id]) => window.__wp.addToKit(c, id), [c, id]); await p.waitForTimeout(1300); } });
+await rec('kit idle', 3000);
+all.sort((a, b) => a - b);
+console.log('TOTAL'.padEnd(24), `n=${all.length} p50=${all[all.length >> 1].toFixed(1)} p95=${all[Math.floor(all.length * .95)].toFixed(1)} p99=${all[Math.floor(all.length * .99)].toFixed(1)} max=${all[all.length - 1].toFixed(1)}`);
+console.log((await p.evaluate(() => window.__long)).join(' | '));
+console.log(errs.join('\n') || 'no errors'); await b.close();

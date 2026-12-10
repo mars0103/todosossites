@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China in Box · Faça seu pedido · Bowls Colecionáveis (conceito)</title>
+<meta name="description" content="Conceito: simule um pedido no China in Box. Escolha uma opção pronta, veja o prato cair na caixinha, adicione um Bowl Colecionável da coleção Mistérios do Zodíaco e abra seu pedido.">
+<meta name="theme-color" content="#E1322A">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/clash-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/campanha.css">
+<link rel="stylesheet" href="css/pedido.css">
+</head>
+<body class="is-loading" data-step="menu">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cloud" viewBox="0 0 160 70">
+      <path fill="currentColor" d="M6 66h148a14 14 0 0 0-6-26 20 20 0 0 0-34-16 26 26 0 0 0-48 0 20 20 0 0 0-34 14A14 14 0 0 0 6 66Z"/>
+      <path fill="none" stroke="var(--cloud-line, rgba(0,0,0,.18))" stroke-width="3.2" stroke-linecap="round" d="M60 46a10 10 0 1 1 14 6M96 40a8 8 0 1 1 10 8M34 54a7 7 0 1 1 9 4M124 52a6 6 0 1 1 8 2"/>
+    </symbol>
+    <symbol id="lantern" viewBox="0 0 80 150">
+      <path d="M40 0v18" stroke="#2A1210" stroke-width="2"/>
+      <rect x="24" y="16" width="32" height="10" rx="3" fill="#F2B33B"/>
+      <ellipse cx="40" cy="66" rx="36" ry="42" fill="#E1322A"/>
+      <path d="M40 24c-14 10-14 74 0 84M40 24c14 10 14 74 0 84M40 24c-28 8-28 76 0 84M40 24c28 8 28 76 0 84" fill="none" stroke="#A61B14" stroke-width="2.2"/>
+      <ellipse cx="40" cy="66" rx="36" ry="42" fill="url(#lanternGlow)"/>
+      <rect x="24" y="104" width="32" height="10" rx="3" fill="#F2B33B"/>
+      <path d="M33 114v30M40 114v34M47 114v30" stroke="#F2B33B" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <radialGradient id="lanternGlow" cx=".42" cy=".42" r=".6">
+      <stop offset="0" stop-color="#FFD27A" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#FF8A3A" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#E1322A" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="spark" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20C12 18 18 12 20 0Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4M9.5 6.2a11.8 11.8 0 0 1 0 11.6M13 4.1a15.9 15.9 0 0 1 0 15.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 48 48"><path fill="currentColor" d="M4 22h40a20 20 0 0 1-12 18v3H16v-3A20 20 0 0 1 4 22Z"/><path d="M14 18c2-6 6-6 8-12M24 18c2-6 6-6 8-12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 48 48"><path fill="currentColor" d="M44 20c0-2-2-3-4-3H30L19 2h-5l5 15H9L5 11H1l3 13-3 13h4l4-6h10l-5 15h5l11-15h10c2 0 4-1 4-3Z" transform="rotate(0 24 24)"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="currentColor"/><circle cx="24" cy="24" r="15" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/><path d="M27 15h-5a2 2 0 0 0-2 2v4h-3a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h3v4a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-3h-6V18h6v-1a2 2 0 0 0-2-2Z" fill="rgba(0,0,0,.3)"/></symbol>
+    <symbol id="flor" viewBox="-50 -50 100 100"><g fill="currentColor"><ellipse cx="0" cy="-28" rx="9" ry="21" transform="rotate(0)"/><ellipse cx="0" cy="-28" rx="9" ry="21" transform="rotate(45)"/><ellipse cx="0" cy="-28" rx="9" ry="21" transform="rotate(90)"/><ellipse cx="0" cy="-28" rx="9" ry="21" transform="rotate(135)"/><ellipse cx="0" cy="-28" rx="9" ry="21" transform="rotate(180)"/><ellipse cx="0" cy="-28" rx="9" ry="21" transform="rotate(225)"/><ellipse cx="0" cy="-28" rx="9" ry="21" transform="rotate(270)"/><ellipse cx="0" cy="-28" rx="9" ry="21" transform="rotate(315)"/><circle cx="31.4" cy="13.0" r="3.4"/><circle cx="13.0" cy="31.4" r="3.4"/><circle cx="-13.0" cy="31.4" r="3.4"/><circle cx="-31.4" cy="13.0" r="3.4"/><circle cx="-31.4" cy="-13.0" r="3.4"/><circle cx="-13.0" cy="-31.4" r="3.4"/><circle cx="13.0" cy="-31.4" r="3.4"/><circle cx="31.4" cy="-13.0" r="3.4"/></g><circle r="13" style="fill:var(--miolo,#E5242C)"/><circle r="4.5" fill="currentColor"/></symbol>
+    <symbol id="labareda" viewBox="0 0 100 160"><path fill="currentColor" d="M52 0C40 34 78 50 84 82C88 62 82 52 80 42C102 66 104 100 90 126C78 148 62 160 46 160C18 158 0 136 2 108C3 82 20 70 22 48C32 60 34 70 34 82C54 62 30 34 52 0Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== Splash (3 s) ===== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__pattern"></div>
+  <div class="loader__inner">
+    <div class="loader__word"><!--svg:logo-h--></div>
+    <div class="loader__bar"><i></i></div>
+    <p class="loader__msg">Abrindo o balcão…</p>
+  </div>
+</div>
+
+<!-- ===== Topo ===== -->
+<header class="top">
+  <a class="top__logo" href="../" aria-label="China in Box, ver o site"><!--svg:logo-h--></a>
+  <ol class="steps" id="steps" aria-label="Etapas do pedido">
+    <li data-s="menu" class="is-on"><b>1</b><span>Escolha</span></li>
+    <li data-s="upsell"><b>2</b><span>Bowl</span></li>
+    <li data-s="pay"><b>3</b><span>Pagamento</span></li>
+    <li data-s="reveal"><b>4</b><span>Revelação</span></li>
+  </ol>
+  <div class="top__right">
+    <span class="top__sim">Simulação de pedido</span>
+    <a class="top__site" href="../">Ver o site <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</header>
+
+<main class="app" id="app">
+
+  <!-- ================= 1. ESCOLHA + CAIXINHA ================= -->
+  <section class="stage stage--menu is-on" id="sMenu" aria-label="Escolha sua opção e veja cair na caixinha">
+    <div class="scene">
+      <div class="scene__host" id="boxHost" role="img" aria-label="Sua caixinha na mesa"><img class="scene__fallback" id="boxFallback" alt="" hidden></div>
+      <p class="boxtoast" id="boxToast" role="status" aria-live="polite">Escolha um prato no cardápio</p>
+      <button class="scene__again" id="boxReplay" type="button" hidden>Ver cair de novo</button>
+      <p class="scene__legal">Montagem ilustrativa.</p>
+    </div>
+
+    <div class="panel">
+      <nav class="tabs" aria-label="Categorias">
+        <button class="tab is-on" data-go="chefe" type="button">Carro-chefe</button>
+        <button class="tab" data-go="festival" type="button">Festival Oriental</button>
+        <button class="tab" data-go="delicias" type="button">Delícias no bolso</button>
+      </nav>
+
+      <div class="menu" id="menu" tabindex="-1">
+        <section class="msec" id="m-chefe" data-sec="chefe">
+          <article class="dish dish--chefe" id="chefe" data-id="yakisoba" tabindex="0" role="button" aria-label="Colocar Yakisoba Bowl Clássico na caixinha">
+            <img class="dish__img" id="chefeBowl" src="../assets/img/yaki-bowl.webp" alt="Yakisoba Bowl Clássico visto de cima" width="745" height="745">
+            <div class="dish__body">
+              <p class="dish__k">O carro-chefe · 370 g aprox.</p>
+              <h2 class="dish__name">Yakisoba Bowl Clássico</h2>
+              <p class="dish__desc">O yakisoba mais pedido da casa no formato bowl: macarrão oriental, carne, frango, legumes frescos e cogumelos, com molho à base de shoyu.</p>
+              <p class="dish__price"><b class="js-preco-yaki">R$ 36,90</b><button class="dish__info" type="button" data-id="yakisoba">Detalhes</button></p>
+            </div>
+            <button class="dish__add" type="button" data-id="yakisoba" aria-label="Adicionar Yakisoba Bowl Clássico"><svg><use href="#i-plus"/></svg></button>
+            <span class="dish__qty">0</span>
+          </article>
+        </section>
+
+        <section class="msec" id="m-festival" data-sec="festival">
+          <header class="msec__h"><h2>Festival Oriental</h2><p>China, Coreia, Japão e Tailândia</p></header>
+          <div class="grid" id="gFest"></div>
+        </section>
+
+        <section class="msec" id="m-delicias" data-sec="delicias">
+          <header class="msec__h"><h2>Delícias que cabem no bolso</h2><p>De R$&nbsp;30,90 a R$&nbsp;38,90</p></header>
+          <div class="grid" id="gDel"></div>
+        </section>
+
+        <div class="club">
+          <div class="club__mc"><!--svg:logo-meuchina--></div>
+          <p>Peça e acompanhe tudo no seu extrato do programa fidelidade <b>Meu China</b>. Cupom <b>MATEUS20</b> vai junto no pagamento.</p>
+        </div>
+        <p class="menu__end">Preços conforme o site oficial na criação deste conceito. Itens marcados “a partir de” têm variações.</p>
+      </div>
+
+      <div class="order" id="bag" aria-label="Seu pedido">
+        <div class="order__list" id="bagList"></div>
+        <button class="btn btn--gold btn--xl btn--full" id="toUpsell" type="button" disabled><span id="ctaTxt">Escolha um prato</span><span class="btn__tag" id="ctaVal" hidden></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. BOWL COLECIONÁVEL ================= -->
+  <section class="stage stage--upsell" id="sUpsell" aria-label="Adicionar Bowl Colecionável">
+    <div class="kv" aria-hidden="true">
+      <svg class="kv__lines" viewBox="0 0 1440 800" preserveAspectRatio="none"><path d="M-10 110L190 206 62 290"/><path d="M1450 180L1240 128 1336 208 1160 218 1090 390"/><path d="M300 600L250 720 100 742"/><path d="M1240 620L1362 722 1450 716"/></svg>
+      <img class="kv__chama" src="../assets/img/bowls/chama.webp" alt="" width="380" height="660">
+      <img class="kv__nuvem-d" src="../assets/img/bowls/nuvem-d.webp" alt="" width="622" height="500">
+      <img class="kv__nuvem-e" src="../assets/img/bowls/nuvem-e.webp" alt="" width="590" height="530">
+    </div>
+    <div class="up__copy">
+      <img class="up__lettering" src="../assets/img/bowls/lettering.webp" alt="Bowls Colecionáveis · Mistérios do Zodíaco" width="580" height="350">
+      <h2 class="up__t">Adicione <span class="bw-price js-preco-b2">+ R$ 15,90</span> e leve um Bowl Colecionável</h2>
+      <p class="up__d">São quatro: Cabra, Paixão, Prosperidade e Criatividade. Nesta simulação você descobre qual veio quando abrir a caixinha.</p>
+    </div>
+    <div class="up__bowls" id="upBowls"></div>
+    <p class="up__peek" id="upPeek">Passe o mouse para ver cada bowl</p>
+    <div class="up__cta">
+      <button class="btn btn--cream btn--xl" id="upYes">Sim, quero meu bowl <span class="btn__tag js-preco-b2">+ R$ 15,90</span></button>
+      <button class="btn btn--ghost btn--xl" id="upNo">Não, obrigado</button>
+    </div>
+    <button class="back" id="backMenu"><svg><use href="#i-back"/></svg>Voltar à caixinha</button>
+  </section>
+
+  <!-- ================= 3. PAGAMENTO ================= -->
+  <section class="stage stage--pay" id="sPay" aria-label="Pagamento na maquininha">
+    <div class="pay__sum">
+      <p class="kicker kicker--red"><i class="kicker__dot"></i>Resumo do pedido</p>
+      <h2 class="pay__t">Confere aí</h2>
+      <ul class="pay__list" id="payList"></ul>
+      <div class="pay__cup"><span class="pay__cupTag">MATEUS20</span><span><b>Cupom MATEUS20 aplicado.</b><br>O benefício segue as regras do cupom no app.</span></div>
+      <div class="pay__tot"><span>Total</span><b id="payTotal">R$ 0,00</b></div>
+      <p class="pay__mc">Pedido registrado no seu extrato <b>Meu China</b>.</p>
+      <button class="back back--dark" id="backUp"><svg><use href="#i-back"/></svg>Voltar</button>
+    </div>
+
+    <div class="pay__pos">
+      <div class="pay__head"><p class="kicker"><i class="kicker__dot"></i>Pagamento simulado</p><h2>Pague na maquininha</h2></div>
+      <div class="ptdev" id="pt">
+        <div class="pt-receipt" id="receipt">
+          <div class="r-logo"><!--svg:logo-h--></div>
+          <p class="r-title">Comprovante · via cliente</p>
+          <p class="r-sim">SIMULAÇÃO · SEM VALOR FISCAL</p>
+          <ul class="r-items" id="rItems"></ul>
+          <div class="r-row r-tot"><span>Total</span><strong id="rAmt">R$ 0,00</strong></div>
+          <div class="r-row"><span>Cartão de teste</span><span>Crédito à vista</span></div>
+          <p class="r-ok">Aprovado</p>
+          <small id="rMeta"></small>
+        </div>
+        <div class="pt-side"></div>
+        <div class="pt-body">
+          <div class="pt-head"><i class="pt-slot"></i><i class="pt-led"></i></div>
+          <div class="pt-bezel"><i class="pt-cam"></i>
+            <div class="pt-screen" id="ptScreen">
+              <div class="v" data-v="amount">
+                <div class="v-status"><span id="clock1">12:30</span><span>●●●</span></div>
+                <div class="v-tabs"><span class="on">Valor</span><span>Pedido</span></div>
+                <div class="v-amount-val"><small>R$</small><b id="amtNum">0,00</b></div>
+                <div class="v-note">Valor do seu pedido</div>
+                <div class="v-pad" id="pad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="back" aria-label="Apagar"><svg><use href="#i-back"/></svg></button><button data-k="0">0</button><button data-k="ok">✓</button></div>
+                <button class="v-charge" id="btnCharge">Cobrar</button>
+              </div>
+              <div class="v" data-v="wait">
+                <div class="v-status"><span>12:30</span><span>●●●</span></div>
+                <div class="v-center"><div class="v-nfc"><i></i><i></i><i></i><svg><use href="#i-nfc"/></svg></div><div class="v-total" id="waitAmt">R$ 0,00</div><h4>Aproxime ou insira<br>o cartão</h4></div>
+                <button class="v-link" id="btnCancel">Cancelar</button>
+              </div>
+              <div class="v" data-v="pin">
+                <div class="v-status"><span>12:30</span><span>●●●</span></div>
+                <div class="v-center"><h4>Senha</h4><div class="v-dots" id="pinDots"><i></i><i></i><i></i><i></i></div><div class="v-sub">Simulação: a senha se digita sozinha.<br>Nada é pedido nem guardado.</div></div>
+              </div>
+              <div class="v" data-v="proc">
+                <div class="v-status"><span>12:30</span><span>●●●</span></div>
+                <div class="v-center"><div class="v-spin"></div><h4>Processando…</h4><div class="v-sub">Não retire o cartão</div></div>
+              </div>
+              <div class="v" data-v="ok">
+                <div class="v-status"><span>12:30</span><span>●●●</span></div>
+                <div class="v-center"><svg class="v-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg><h4>Aprovado</h4><div class="v-total" id="okAmt">R$ 0,00</div><div class="v-sub">Retire o comprovante</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-chin"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pay__tray">
+      <p class="tray-hint" id="trayHint">Toque em <b>Cobrar</b><br>na maquininha</p>
+      <div class="dragcard" id="dragcard" aria-label="Cartão de teste: arraste até a maquininha">
+        <div class="dragcard-in" id="dragcardIn">
+          <div class="gcard">
+            <span class="gcard__clouds"></span>
+            <span class="gcard__swirl"><!--svg:logo-swirl--></span>
+            <span class="gcard__chip"></span>
+            <svg class="gcard__nfc"><use href="#i-nfc"/></svg>
+            <span class="gcard__lbl">Cartão de teste</span>
+            <span class="gcard__num">•••• •••• •••• 0000</span>
+            <span class="gcard__name">SIMULAÇÃO</span>
+          </div>
+        </div>
+      </div>
+      <p class="tray-note">Simulação: nenhum dado de cartão é pedido, lido ou guardado. Nenhum valor é cobrado.</p>
+      <button class="btn btn--gold" id="toReveal" hidden>Receber meu pedido <svg><use href="#i-arrow"/></svg></button>
+      <div class="pt-toast" id="ptToast" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. REVELAÇÃO ================= -->
+  <section class="stage stage--reveal" id="sReveal" aria-label="Seu pedido chegou">
+    <!-- ===== mundos dos bowls (aparecem na revelação) ===== -->
+    <div class="worlds" id="worlds" aria-hidden="true">
+
+      <!-- PAIXÃO · dragão e fogo -->
+      <div class="w w--paixao" data-w="paixao">
+        <div class="w__sky"></div>
+        <div class="w__l" data-d="0.2"><img class="wi wi-chama-l w-anim" src="../assets/img/bowls/chama.webp" alt=""><img class="wi wi-chama-r w-anim" src="../assets/img/bowls/chama.webp" alt=""><svg class="w-star" style="left:8%;top:12%;width:22px;height:22px;color:#F29383;animation-delay:-0s"><use href="#spark"/></svg><svg class="w-star" style="left:44%;top:8%;width:16px;height:16px;color:#FBEBE2;animation-delay:-1.1s"><use href="#spark"/></svg><svg class="w-star" style="left:53%;top:18%;width:26px;height:26px;color:#F29383;animation-delay:-0.5s"><use href="#spark"/></svg><svg class="w-star" style="left:92%;top:12%;width:20px;height:20px;color:#FBEBE2;animation-delay:-1.6s"><use href="#spark"/></svg><svg class="w-star" style="left:6%;top:62%;width:14px;height:14px;color:#FBEBE2;animation-delay:-0.8s"><use href="#spark"/></svg></div>
+        <div class="w__l" data-d="0.55"><svg class="w__svg w-dragon w-anim" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="dScales" width="40" height="20" patternUnits="userSpaceOnUse">
+              <rect width="40" height="20" fill="#E5242C"/>
+              <path d="M0 20A20 20 0 0 1 40 20M-20 10A20 20 0 0 1 20 10M20 10A20 20 0 0 1 60 10" fill="none" stroke="#9E1818" stroke-width="3"/>
+            </pattern>
+            <path id="dBody" d="M215 262C150 380 230 560 400 640C560 715 760 650 760 500C760 380 700 262 840 190C980 120 1120 200 1260 170C1400 140 1470 70 1640 40"/>
+          </defs>
+          <use href="#dBody" fill="none" stroke="#FBEBE2" stroke-width="100" stroke-dasharray="5 21"/>
+          <use href="#dBody" fill="none" stroke="#161513" stroke-width="80" stroke-linecap="round"/>
+          <use href="#dBody" fill="none" stroke="url(#dScales)" stroke-width="70" stroke-linecap="round"/>
+          <use href="#dBody" fill="none" stroke="#F29383" stroke-width="20" stroke-dasharray="18 6"/>
+          <!-- patas -->
+          <g fill="#E5242C" stroke="#161513" stroke-width="5" stroke-linejoin="round">
+            <path d="M330 610l-60 60 18 8-6 26 22-16 12 26 8-30 26 12-6-34Z"/>
+            <path d="M745 560l70 30-4 18 26 4-18 18 26 12-30 6 6 26-30-18Z"/>
+          </g>
+          <!-- cabeça -->
+          <g transform="translate(205 238) rotate(-20)">
+            <path d="M-10 30L-80 12-34-6-92-44-24-38-58-92 8-52 18-104 46-46 40 30Z" fill="#FBEBE2" stroke="#EB5545" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M14-46C4-92-26-112-62-124M-18-96C-14-112-4-122 12-128" fill="none" stroke="#EB5545" stroke-width="13" stroke-linecap="round" transform="translate(16 -4)"/>
+            <path d="M14-46C4-92-26-112-62-124M-18-96C-14-112-4-122 12-128" fill="none" stroke="#FBEBE2" stroke-width="13" stroke-linecap="round"/>
+            <path d="M20 35C70 62 140 72 196 46C176 78 112 98 50 84C30 76 20 56 20 35Z" fill="#B21D22" stroke="#161513" stroke-width="5"/>
+            <path d="M60 52l8 16 8-14 8 16 8-14 8 14 8-12" fill="none" stroke="#F6F1EA" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M-20-40C30-72 110-62 152-30L202-25C228-22 234 0 216 13L160 22C150 42 120 56 80 56C30 56-20 42-30 10C-35-10-30-30-20-40Z" fill="#E5242C" stroke="#161513" stroke-width="5"/>
+            <path d="M40-46C90-56 140-42 176-28" fill="none" stroke="#F29383" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="62" cy="-20" rx="19" ry="13" fill="#F6F1EA"/><circle cx="68" cy="-20" r="7.5" fill="#1D1A1A"/>
+            <path d="M34-40C60-54 86-50 98-36" fill="none" stroke="#161513" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="203" cy="-8" r="5" fill="#161513"/>
+            <path d="M205 4C262 20 302-22 282-62C266-92 230-82 240-56M192 30C252 72 232 132 172 142C132 146 122 112 146 102" fill="none" stroke="#FBEBE2" stroke-width="6" stroke-linecap="round"/>
+            <path d="M40 80l-6 34 20-18 6 28 14-30 14 22 2-34Z" fill="#FBEBE2"/>
+          </g>
+          <!-- cauda -->
+          <path d="M1600 46C1640 0 1700 10 1720-30C1700 20 1740 40 1750 30C1720 60 1680 70 1600 46Z" fill="#FBEBE2"/>
+        </svg></div>
+        <div class="w__pearl"></div>
+        <div class="w__l" data-d="0.9"><svg class="w__svg w-flames w-anim" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" overflow="visible"><use href="#labareda" x="-60" y="700" width="144" height="230" style="color:#9E1818"/><use href="#labareda" x="70" y="764" width="104" height="166" style="color:#9E1818"/><use href="#labareda" x="200" y="700" width="144" height="230" style="color:#9E1818"/><use href="#labareda" x="330" y="764" width="104" height="166" style="color:#9E1818"/><use href="#labareda" x="460" y="700" width="144" height="230" style="color:#9E1818"/><use href="#labareda" x="590" y="764" width="104" height="166" style="color:#9E1818"/><use href="#labareda" x="720" y="700" width="144" height="230" style="color:#9E1818"/><use href="#labareda" x="850" y="764" width="104" height="166" style="color:#9E1818"/><use href="#labareda" x="980" y="700" width="144" height="230" style="color:#9E1818"/><use href="#labareda" x="1110" y="764" width="104" height="166" style="color:#9E1818"/><use href="#labareda" x="1240" y="700" width="144" height="230" style="color:#9E1818"/><use href="#labareda" x="1370" y="764" width="104" height="166" style="color:#9E1818"/><use href="#labareda" x="1500" y="700" width="144" height="230" style="color:#9E1818"/><use href="#labareda" x="1630" y="764" width="104" height="166" style="color:#9E1818"/><use href="#labareda" x="0" y="760" width="106" height="170" style="color:#E5242C"/><use href="#labareda" x="150" y="808" width="76" height="122" style="color:#E5242C"/><use href="#labareda" x="300" y="760" width="106" height="170" style="color:#E5242C"/><use href="#labareda" x="450" y="808" width="76" height="122" style="color:#E5242C"/><use href="#labareda" x="600" y="760" width="106" height="170" style="color:#E5242C"/><use href="#labareda" x="750" y="808" width="76" height="122" style="color:#E5242C"/><use href="#labareda" x="900" y="760" width="106" height="170" style="color:#E5242C"/><use href="#labareda" x="1050" y="808" width="76" height="122" style="color:#E5242C"/><use href="#labareda" x="1200" y="760" width="106" height="170" style="color:#E5242C"/><use href="#labareda" x="1350" y="808" width="76" height="122" style="color:#E5242C"/><use href="#labareda" x="1500" y="760" width="106" height="170" style="color:#E5242C"/><use href="#labareda" x="1650" y="808" width="76" height="122" style="color:#E5242C"/><use href="#labareda" x="-40" y="830" width="62" height="100" style="color:#F29383"/><use href="#labareda" x="150" y="858" width="45" height="72" style="color:#F29383"/><use href="#labareda" x="340" y="830" width="62" height="100" style="color:#F29383"/><use href="#labareda" x="530" y="858" width="45" height="72" style="color:#F29383"/><use href="#labareda" x="720" y="830" width="62" height="100" style="color:#F29383"/><use href="#labareda" x="910" y="858" width="45" height="72" style="color:#F29383"/><use href="#labareda" x="1100" y="830" width="62" height="100" style="color:#F29383"/><use href="#labareda" x="1290" y="858" width="45" height="72" style="color:#F29383"/><use href="#labareda" x="1480" y="830" width="62" height="100" style="color:#F29383"/></svg></div>
+        <div class="w__embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="w__scrim"></div>
+      </div>
+
+      <!-- CABRA · nuvens e flores -->
+      <div class="w w--cabra" data-w="cabra">
+        <div class="w__sky"></div>
+        <div class="w__l" data-d="0.2"><svg class="w__svg w-spirals w-anim" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#FBEBE2" stroke-width="2.5" stroke-linecap="round" opacity=".6"><path d="M496 300C340 90 80 110 90 330C98 480 300 500 322 372C336 290 230 262 210 330C200 372 244 392 266 370"/><path d="M496 300C652 90 912 110 902 330C894 480 692 500 670 372C656 290 762 262 782 330C792 372 748 392 726 370"/></g></svg></div>
+        <div class="w__l" data-d="0.45"><svg class="w__svg w-cl-far w-anim" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#cloud" x="300" y="40" width="300" height="131" style="color:#FCDCD2;opacity:.75;--cloud-line:rgba(158,24,24,.35)"/><use href="#cloud" x="880" y="150" width="240" height="105" style="color:#FCDCD2;opacity:.6;--cloud-line:rgba(158,24,24,.35)"/><use href="#cloud" x="40" y="250" width="220" height="96" style="color:#FCDCD2;opacity:.6;--cloud-line:rgba(158,24,24,.35)"/></svg></div>
+        <div class="w__l" data-d="0.65"><svg class="w-flor" viewBox="-50 -50 100 100" style="left:7%;top:14%;width:84px;height:84px;color:#FBEBE2;--miolo:#E5242C"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:49%;top:10%;width:52px;height:52px;color:#FBEBE2;--miolo:#E5242C"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:12%;top:50%;width:46px;height:46px;color:#161513;--miolo:#FBEBE2"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:47%;top:55%;width:70px;height:70px;color:#FBEBE2;--miolo:#E5242C"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:92%;top:18%;width:60px;height:60px;color:#FBEBE2;--miolo:#E5242C"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:55%;top:84%;width:40px;height:40px;color:#161513;--miolo:#FBEBE2"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg></div>
+        <div class="w__l" data-d="0.9"><img class="wi wi-nv-l w-anim" src="../assets/img/bowls/nuvem-e.webp" alt=""><img class="wi wi-nv-r w-anim" src="../assets/img/bowls/nuvem-d.webp" alt=""><svg class="w__svg w-cl-near w-anim" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" overflow="visible"><use href="#cloud" x="240" y="710" width="520" height="228" style="color:#FBEBE2;--cloud-line:rgba(158,24,24,.45)"/><use href="#cloud" x="640" y="760" width="480" height="210" style="color:#FCDCD2;--cloud-line:rgba(158,24,24,.45)"/><use href="#cloud" x="960" y="720" width="440" height="193" style="color:#FBEBE2;--cloud-line:rgba(158,24,24,.45)"/></svg></div>
+        <div class="w__scrim"></div>
+      </div>
+
+      <!-- PROSPERIDADE · roda do zodíaco -->
+      <div class="w w--prosperidade" data-w="prosperidade">
+        <div class="w__sky"></div>
+        <div class="w__l" data-d="0.3"><div class="w-center"><div class="w-wheel w-anim"><svg viewBox="-500 -500 1000 1000"><path d="M289.8 -77.6L436.6 -117.0A452 452 0 0 1 436.6 117.0L289.8 77.6A300 300 0 0 0 289.8 -77.6Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M212.1 212.1L319.6 319.6A452 452 0 0 1 117.0 436.6L77.6 289.8A300 300 0 0 0 212.1 212.1Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M-77.6 289.8L-117.0 436.6A452 452 0 0 1 -319.6 319.6L-212.1 212.1A300 300 0 0 0 -77.6 289.8Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M-289.8 77.6L-436.6 117.0A452 452 0 0 1 -436.6 -117.0L-289.8 -77.6A300 300 0 0 0 -289.8 77.6Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M-212.1 -212.1L-319.6 -319.6A452 452 0 0 1 -117.0 -436.6L-77.6 -289.8A300 300 0 0 0 -212.1 -212.1Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M77.6 -289.8L117.0 -436.6A452 452 0 0 1 319.6 -319.6L212.1 -212.1A300 300 0 0 0 77.6 -289.8Z" fill="#FBEBE2" fill-opacity=".1"/><g fill="none" stroke="#FBEBE2" stroke-opacity=".55" stroke-width="2.5"><circle r="482"/><circle r="452"/><circle r="300"/><circle r="284"/><path d="M289.8 77.6L436.6 117.0"/><path d="M212.1 212.1L319.6 319.6"/><path d="M77.6 289.8L117.0 436.6"/><path d="M-77.6 289.8L-117.0 436.6"/><path d="M-212.1 212.1L-319.6 319.6"/><path d="M-289.8 77.6L-436.6 117.0"/><path d="M-289.8 -77.6L-436.6 -117.0"/><path d="M-212.1 -212.1L-319.6 -319.6"/><path d="M-77.6 -289.8L-117.0 -436.6"/><path d="M77.6 -289.8L117.0 -436.6"/><path d="M212.1 -212.1L319.6 -319.6"/><path d="M289.8 -77.6L436.6 -117.0"/></g><circle cx="376.0" cy="0.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="352.0" y="-24.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="325.6" cy="188.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="301.6" y="164.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="188.0" cy="325.6" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="164.0" y="301.6" width="48" height="48" style="color:#FBEBE2"/><circle cx="0.0" cy="376.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-24.0" y="352.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="-188.0" cy="325.6" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-212.0" y="301.6" width="48" height="48" style="color:#FBEBE2"/><circle cx="-325.6" cy="188.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-349.6" y="164.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="-376.0" cy="0.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-400.0" y="-24.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="-325.6" cy="-188.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-349.6" y="-212.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="-188.0" cy="-325.6" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-212.0" y="-349.6" width="48" height="48" style="color:#FBEBE2"/><circle cx="-0.0" cy="-376.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-24.0" y="-400.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="188.0" cy="-325.6" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="164.0" y="-349.6" width="48" height="48" style="color:#FBEBE2"/><circle cx="325.6" cy="-188.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="301.6" y="-212.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="465.2" cy="40.7" r="4" fill="#F29383"/><circle cx="451.1" cy="120.9" r="4" fill="#F29383"/><circle cx="423.2" cy="197.4" r="4" fill="#F29383"/><circle cx="382.5" cy="267.9" r="4" fill="#F29383"/><circle cx="330.2" cy="330.2" r="4" fill="#F29383"/><circle cx="267.9" cy="382.5" r="4" fill="#F29383"/><circle cx="197.4" cy="423.2" r="4" fill="#F29383"/><circle cx="120.9" cy="451.1" r="4" fill="#F29383"/><circle cx="40.7" cy="465.2" r="4" fill="#F29383"/><circle cx="-40.7" cy="465.2" r="4" fill="#F29383"/><circle cx="-120.9" cy="451.1" r="4" fill="#F29383"/><circle cx="-197.4" cy="423.2" r="4" fill="#F29383"/><circle cx="-267.9" cy="382.5" r="4" fill="#F29383"/><circle cx="-330.2" cy="330.2" r="4" fill="#F29383"/><circle cx="-382.5" cy="267.9" r="4" fill="#F29383"/><circle cx="-423.2" cy="197.4" r="4" fill="#F29383"/><circle cx="-451.1" cy="120.9" r="4" fill="#F29383"/><circle cx="-465.2" cy="40.7" r="4" fill="#F29383"/><circle cx="-465.2" cy="-40.7" r="4" fill="#F29383"/><circle cx="-451.1" cy="-120.9" r="4" fill="#F29383"/><circle cx="-423.2" cy="-197.4" r="4" fill="#F29383"/><circle cx="-382.5" cy="-267.9" r="4" fill="#F29383"/><circle cx="-330.2" cy="-330.2" r="4" fill="#F29383"/><circle cx="-267.9" cy="-382.5" r="4" fill="#F29383"/><circle cx="-197.4" cy="-423.2" r="4" fill="#F29383"/><circle cx="-120.9" cy="-451.1" r="4" fill="#F29383"/><circle cx="-40.7" cy="-465.2" r="4" fill="#F29383"/><circle cx="40.7" cy="-465.2" r="4" fill="#F29383"/><circle cx="120.9" cy="-451.1" r="4" fill="#F29383"/><circle cx="197.4" cy="-423.2" r="4" fill="#F29383"/><circle cx="267.9" cy="-382.5" r="4" fill="#F29383"/><circle cx="330.2" cy="-330.2" r="4" fill="#F29383"/><circle cx="382.5" cy="-267.9" r="4" fill="#F29383"/><circle cx="423.2" cy="-197.4" r="4" fill="#F29383"/><circle cx="451.1" cy="-120.9" r="4" fill="#F29383"/><circle cx="465.2" cy="-40.7" r="4" fill="#F29383"/></svg></div></div></div>
+        <div class="w__l" data-d="0.55"><div class="w-center w-center--in"><div class="w-wheel2 w-anim"><svg viewBox="-500 -500 1000 1000"><path d="M289.8 -77.6L436.6 -117.0A452 452 0 0 1 436.6 117.0L289.8 77.6A300 300 0 0 0 289.8 -77.6Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M212.1 212.1L319.6 319.6A452 452 0 0 1 117.0 436.6L77.6 289.8A300 300 0 0 0 212.1 212.1Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M-77.6 289.8L-117.0 436.6A452 452 0 0 1 -319.6 319.6L-212.1 212.1A300 300 0 0 0 -77.6 289.8Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M-289.8 77.6L-436.6 117.0A452 452 0 0 1 -436.6 -117.0L-289.8 -77.6A300 300 0 0 0 -289.8 77.6Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M-212.1 -212.1L-319.6 -319.6A452 452 0 0 1 -117.0 -436.6L-77.6 -289.8A300 300 0 0 0 -212.1 -212.1Z" fill="#FBEBE2" fill-opacity=".1"/><path d="M77.6 -289.8L117.0 -436.6A452 452 0 0 1 319.6 -319.6L212.1 -212.1A300 300 0 0 0 77.6 -289.8Z" fill="#FBEBE2" fill-opacity=".1"/><g fill="none" stroke="#FBEBE2" stroke-opacity=".55" stroke-width="2.5"><circle r="482"/><circle r="452"/><circle r="300"/><circle r="284"/><path d="M289.8 77.6L436.6 117.0"/><path d="M212.1 212.1L319.6 319.6"/><path d="M77.6 289.8L117.0 436.6"/><path d="M-77.6 289.8L-117.0 436.6"/><path d="M-212.1 212.1L-319.6 319.6"/><path d="M-289.8 77.6L-436.6 117.0"/><path d="M-289.8 -77.6L-436.6 -117.0"/><path d="M-212.1 -212.1L-319.6 -319.6"/><path d="M-77.6 -289.8L-117.0 -436.6"/><path d="M77.6 -289.8L117.0 -436.6"/><path d="M212.1 -212.1L319.6 -319.6"/><path d="M289.8 -77.6L436.6 -117.0"/></g><circle cx="376.0" cy="0.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="352.0" y="-24.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="325.6" cy="188.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="301.6" y="164.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="188.0" cy="325.6" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="164.0" y="301.6" width="48" height="48" style="color:#FBEBE2"/><circle cx="0.0" cy="376.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-24.0" y="352.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="-188.0" cy="325.6" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-212.0" y="301.6" width="48" height="48" style="color:#FBEBE2"/><circle cx="-325.6" cy="188.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-349.6" y="164.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="-376.0" cy="0.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-400.0" y="-24.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="-325.6" cy="-188.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-349.6" y="-212.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="-188.0" cy="-325.6" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-212.0" y="-349.6" width="48" height="48" style="color:#FBEBE2"/><circle cx="-0.0" cy="-376.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="-24.0" y="-400.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="188.0" cy="-325.6" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="164.0" y="-349.6" width="48" height="48" style="color:#FBEBE2"/><circle cx="325.6" cy="-188.0" r="46" fill="#161513" stroke="#E5242C" stroke-width="7"/><use href="#spark" x="301.6" y="-212.0" width="48" height="48" style="color:#FBEBE2"/><circle cx="465.2" cy="40.7" r="4" fill="#F29383"/><circle cx="451.1" cy="120.9" r="4" fill="#F29383"/><circle cx="423.2" cy="197.4" r="4" fill="#F29383"/><circle cx="382.5" cy="267.9" r="4" fill="#F29383"/><circle cx="330.2" cy="330.2" r="4" fill="#F29383"/><circle cx="267.9" cy="382.5" r="4" fill="#F29383"/><circle cx="197.4" cy="423.2" r="4" fill="#F29383"/><circle cx="120.9" cy="451.1" r="4" fill="#F29383"/><circle cx="40.7" cy="465.2" r="4" fill="#F29383"/><circle cx="-40.7" cy="465.2" r="4" fill="#F29383"/><circle cx="-120.9" cy="451.1" r="4" fill="#F29383"/><circle cx="-197.4" cy="423.2" r="4" fill="#F29383"/><circle cx="-267.9" cy="382.5" r="4" fill="#F29383"/><circle cx="-330.2" cy="330.2" r="4" fill="#F29383"/><circle cx="-382.5" cy="267.9" r="4" fill="#F29383"/><circle cx="-423.2" cy="197.4" r="4" fill="#F29383"/><circle cx="-451.1" cy="120.9" r="4" fill="#F29383"/><circle cx="-465.2" cy="40.7" r="4" fill="#F29383"/><circle cx="-465.2" cy="-40.7" r="4" fill="#F29383"/><circle cx="-451.1" cy="-120.9" r="4" fill="#F29383"/><circle cx="-423.2" cy="-197.4" r="4" fill="#F29383"/><circle cx="-382.5" cy="-267.9" r="4" fill="#F29383"/><circle cx="-330.2" cy="-330.2" r="4" fill="#F29383"/><circle cx="-267.9" cy="-382.5" r="4" fill="#F29383"/><circle cx="-197.4" cy="-423.2" r="4" fill="#F29383"/><circle cx="-120.9" cy="-451.1" r="4" fill="#F29383"/><circle cx="-40.7" cy="-465.2" r="4" fill="#F29383"/><circle cx="40.7" cy="-465.2" r="4" fill="#F29383"/><circle cx="120.9" cy="-451.1" r="4" fill="#F29383"/><circle cx="197.4" cy="-423.2" r="4" fill="#F29383"/><circle cx="267.9" cy="-382.5" r="4" fill="#F29383"/><circle cx="330.2" cy="-330.2" r="4" fill="#F29383"/><circle cx="382.5" cy="-267.9" r="4" fill="#F29383"/><circle cx="423.2" cy="-197.4" r="4" fill="#F29383"/><circle cx="451.1" cy="-120.9" r="4" fill="#F29383"/><circle cx="465.2" cy="-40.7" r="4" fill="#F29383"/></svg></div></div></div>
+        <div class="w__l" data-d="0.9"><svg class="w-star" style="left:6%;top:12%;width:38px;height:38px;color:#FBEBE2;animation-delay:-0s"><use href="#spark"/></svg><svg class="w-star" style="left:13%;top:34%;width:18px;height:18px;color:#F29383;animation-delay:-0.7s"><use href="#spark"/></svg><svg class="w-star" style="left:4%;top:72%;width:28px;height:28px;color:#FBEBE2;animation-delay:-1.3s"><use href="#spark"/></svg><svg class="w-star" style="left:21%;top:86%;width:16px;height:16px;color:#FBEBE2;animation-delay:-0.4s"><use href="#spark"/></svg><svg class="w-star" style="left:49%;top:10%;width:22px;height:22px;color:#F29383;animation-delay:-1.9s"><use href="#spark"/></svg><svg class="w-star" style="left:56%;top:26%;width:14px;height:14px;color:#FBEBE2;animation-delay:-1s"><use href="#spark"/></svg><svg class="w-star" style="left:52%;top:78%;width:34px;height:34px;color:#FBEBE2;animation-delay:-1.5s"><use href="#spark"/></svg><svg class="w-star" style="left:90%;top:10%;width:28px;height:28px;color:#FBEBE2;animation-delay:-0.2s"><use href="#spark"/></svg><svg class="w-star" style="left:95%;top:48%;width:16px;height:16px;color:#F29383;animation-delay:-1.2s"><use href="#spark"/></svg><svg class="w-star" style="left:88%;top:86%;width:24px;height:24px;color:#FBEBE2;animation-delay:-0.9s"><use href="#spark"/></svg><svg class="w-star" style="left:46%;top:92%;width:14px;height:14px;color:#F29383;animation-delay:-0.3s"><use href="#spark"/></svg><svg class="w-star" style="left:72%;top:7%;width:14px;height:14px;color:#FBEBE2;animation-delay:-1.7s"><use href="#spark"/></svg></div>
+        <div class="w__scrim"></div>
+      </div>
+
+      <!-- CRIATIVIDADE · flor que se abre -->
+      <div class="w w--criatividade" data-w="criatividade">
+        <div class="w__sky"></div>
+        <div class="w__l" data-d="0.3"><div class="w-center"><div class="w-petals w-petals--1 w-anim"><svg viewBox="-460 -460 920 920"><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(0.0)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(25.7)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(51.4)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(77.1)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(102.9)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(128.6)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(154.3)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(180.0)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(205.7)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(231.4)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(257.1)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(282.9)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(308.6)"/><path d="M0 0C-92 -135 -97 -324 0 -450C97 -324 92 -135 0 0Z" fill="#FBEBE2" fill-opacity="1" transform="rotate(334.3)"/></svg></div><div class="w-petals w-petals--2 w-anim"><svg viewBox="-460 -460 920 920"><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(15.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(45.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(75.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(105.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(135.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(165.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(195.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(225.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(255.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(285.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(315.0)"/><path d="M0 0C-98 -114 -103 -274 0 -380C103 -274 98 -114 0 0Z" fill="#EB5545" fill-opacity="1" transform="rotate(345.0)"/></svg></div><div class="w-petals w-petals--3 w-anim"><svg viewBox="-460 -460 920 920"><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(0.0)"/><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(36.0)"/><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(72.0)"/><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(108.0)"/><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(144.0)"/><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(180.0)"/><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(216.0)"/><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(252.0)"/><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(288.0)"/><path d="M0 0C-92 -90 -97 -216 0 -300C97 -216 92 -90 0 0Z" fill="#9E1818" fill-opacity="1" transform="rotate(324.0)"/></svg></div><div class="w-petals w-petals--4 w-anim"><svg viewBox="-460 -460 920 920"><path d="M0 0C-74 -67 -78 -160 0 -222C78 -160 74 -67 0 0Z" fill="#F29383" fill-opacity="1" transform="rotate(22.0)"/><path d="M0 0C-74 -67 -78 -160 0 -222C78 -160 74 -67 0 0Z" fill="#F29383" fill-opacity="1" transform="rotate(67.0)"/><path d="M0 0C-74 -67 -78 -160 0 -222C78 -160 74 -67 0 0Z" fill="#F29383" fill-opacity="1" transform="rotate(112.0)"/><path d="M0 0C-74 -67 -78 -160 0 -222C78 -160 74 -67 0 0Z" fill="#F29383" fill-opacity="1" transform="rotate(157.0)"/><path d="M0 0C-74 -67 -78 -160 0 -222C78 -160 74 -67 0 0Z" fill="#F29383" fill-opacity="1" transform="rotate(202.0)"/><path d="M0 0C-74 -67 -78 -160 0 -222C78 -160 74 -67 0 0Z" fill="#F29383" fill-opacity="1" transform="rotate(247.0)"/><path d="M0 0C-74 -67 -78 -160 0 -222C78 -160 74 -67 0 0Z" fill="#F29383" fill-opacity="1" transform="rotate(292.0)"/><path d="M0 0C-74 -67 -78 -160 0 -222C78 -160 74 -67 0 0Z" fill="#F29383" fill-opacity="1" transform="rotate(337.0)"/></svg></div></div></div>
+        <div class="w__l" data-d="0.8"><svg class="w-flor" viewBox="-50 -50 100 100" style="left:5%;top:10%;width:96px;height:96px;color:#FBEBE2;--miolo:#E5242C"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:50%;top:8%;width:54px;height:54px;color:#9E1818;--miolo:#FBEBE2"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:4%;top:74%;width:66px;height:66px;color:#9E1818;--miolo:#FBEBE2"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:52%;top:80%;width:100px;height:100px;color:#FBEBE2;--miolo:#E5242C"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:93%;top:12%;width:62px;height:62px;color:#FBEBE2;--miolo:#E5242C"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg><svg class="w-flor" viewBox="-50 -50 100 100" style="left:91%;top:82%;width:80px;height:80px;color:#9E1818;--miolo:#FBEBE2"><use href="#flor" x="-50" y="-50" width="100" height="100"/></svg></div>
+        <div class="w__fall"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="w__scrim"></div>
+      </div>
+
+      <div class="w-burst" id="wBurst"></div>
+    </div>
+    <div class="rv__rays" id="rvRays" aria-hidden="true"></div>
+    <div class="rv__conf" id="rvConf" aria-hidden="true"></div>
+    <div class="rv__copy" id="rvCopy">
+      <p class="kicker"><i class="kicker__dot"></i><span id="rvOrder">Pedido #0000</span></p>
+      <h2 class="rv__t" id="rvTitle">Seu pedido chegou!</h2>
+      <p class="rv__d" id="rvDesc">Toque na caixa para abrir.</p>
+    </div>
+    <button class="obox" id="obox" aria-label="Abrir a caixa do pedido">
+      <span class="obox__shadow"></span>
+      <span class="tb__handle"><svg viewBox="0 0 300 160"><path d="M38 158C30 20 270 20 262 158" fill="none" stroke="#C9C2B8" stroke-width="7" stroke-linecap="round"/></svg></span>
+      <span class="tb__back"></span>
+      <span class="obox__pop" id="oboxPop">
+        <img data-id="food" id="oboxFood" src="../assets/img/yaki-bowl.webp" alt="" width="745" height="745">
+      </span>
+      <span class="tb__flap tb__flap--l"></span>
+      <span class="tb__flap tb__flap--r"></span>
+      <span class="obox__stripe"></span>
+      <span class="obox__seal">?</span>
+      <span class="tb__front"><span class="tb__logo"><!--svg:logo-stack--></span></span>
+      <span class="obox__hint" id="oboxHint">toque pra abrir</span>
+    </button>
+    <div class="rv__win" id="rvWin" aria-live="polite">
+      <p class="rv__k" id="rvK">Você ganhou</p>
+      <p class="rv__name" id="rvName"></p>
+      <p class="rv__trait" id="rvTrait"></p>
+      <ul class="rv__items" id="rvItems"></ul>
+      <div class="rv__col">
+        <p>Sua coleção <b id="rvCount">0/4</b></p>
+        <div class="rv__slots" id="rvSlots"></div>
+      </div>
+      <div class="rv__cta">
+        <button class="btn btn--gold" id="again">Fazer outro pedido</button>
+        <a class="btn btn--line btn--line-cream" href="../">Ver o site</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- detalhe do prato -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden>
+    <div class="sheet__bg" id="sheetBg"></div>
+    <div class="sheet__card" id="sheetCard">
+      <div class="sheet__img"><img id="shImg" src="" alt=""><span class="sheet__stamp" id="shStamp"></span><span class="sheet__legal" id="shLegal"></span></div>
+      <div class="sheet__copy">
+        <button class="sheet__x" id="shX" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+        <p class="kicker kicker--red" id="shK"></p>
+        <h3 class="sheet__name" id="shName"></h3>
+        <p class="sheet__desc" id="shDesc"></p>
+        <p class="sheet__from" id="shFrom"></p>
+        <p class="sheet__price" id="shPrice"></p>
+        <div class="sheet__row">
+          <div class="qty qty--lg"><button id="shMinus" aria-label="Menos"><svg><use href="#i-minus"/></svg></button><b id="shQty">1</b><button id="shPlus" aria-label="Mais"><svg><use href="#i-plus"/></svg></button></div>
+          <button class="btn btn--gold btn--grow" id="shAdd">Adicionar · <span id="shTot">R$ 0,00</span></button>
+        </div>
+        <p class="sheet__g">Na compra de um bowl ou box, por mais <b class="js-preco-b3">R$ 15,90</b>, leve um Bowl Colecionável.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wipe" id="wipe" aria-hidden="true"><svg class="wipe__c wipe__c--1"><use href="#cloud"/></svg><svg class="wipe__c wipe__c--2"><use href="#cloud"/></svg><svg class="wipe__c wipe__c--3"><use href="#cloud"/></svg></div>
+</main>
+
+<footer class="legal">
+  <p>Conceito de design, sem vínculo oficial com o China in Box. Marcas e imagens pertencem aos titulares.</p>
+  <p class="legal__sim">Pedido e pagamento simulados · nada é cobrado</p>
+</footer>
+
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/pratos.js"></script>
+<script src="../js/montagem.js"></script>
+<script src="../js/bowl3d.js"></script>
+<script src="js/pedido.js"></script>
+</body>
+</html>

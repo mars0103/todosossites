@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggar · Monte seu cenário</title>
+<meta name="description" content="Conceito de design: monte sua cozinha e sua área de serviço com fogões, depuradores, fornos e tanquinhos Suggar. A câmera vai até cada espaço e o produto entra no carrinho.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/showcase.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.js">
+</head>
+<body class="is-splash">
+<script>window.__t0 = performance.now();</script>
+
+<div id="splash" aria-hidden="true">
+  <img class="sp-letters" src="assets/brand/letters-cover.svg" alt="">
+  <div class="sp-in">
+    <p class="sp-tag">Se tem história, tem <img src="assets/brand/logo-bb-white.svg" alt="Suggar"></p>
+    <div class="sp-bar"><i id="spBar"></i></div>
+    <div class="sp-row"><span>Preparando a sua casa</span><b id="spNum">000</b></div>
+  </div>
+</div>
+
+<canvas id="gl" aria-label="Cena da cozinha e da área de serviço"></canvas>
+<div id="shade"></div>
+<div id="hot" aria-hidden="false"></div>
+
+<header id="top">
+  <a class="brand" href="#" id="home" aria-label="Voltar à visão geral">
+    <img src="assets/brand/logo-bb-white.svg" alt="Suggar" width="132" height="21">
+    <span class="sep"></span>
+    <span class="brand-t">Monte seu cenário</span>
+  </a>
+  <div class="top-r">
+    <button class="btn-ghost" id="btnShow">Destaques</button>
+    <button class="btn-ghost" id="btnSummary" disabled>Ver meu cenário</button>
+    <button class="cart-btn" id="btnCart" aria-label="Abrir carrinho">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2.2l2.3 11.1a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 8H6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.3" fill="currentColor"/><circle cx="17.5" cy="20" r="1.3" fill="currentColor"/></svg>
+      <span class="cart-n" id="cartN">0</span>
+      <span class="cart-t" id="cartT">R$ 0,00</span>
+    </button>
+  </div>
+</header>
+
+<section id="intro">
+  <span class="kick">Conceito interativo · Cozinha e área de serviço</span>
+  <h1>Monte a sua casa <em>com Suggar.</em></h1>
+  <p>Escolha um espaço vazio. A câmera vai até ele, você escolhe o produto e ele entra no lugar. Cada peça vai direto para o carrinho.</p>
+  <button class="btn" id="btnStart"><span>Começar pelo fogão</span><i class="arr"></i></button>
+</section>
+
+<nav id="dock" aria-label="Espaços do cenário"></nav>
+
+<section id="show" aria-label="Produtos em destaque" aria-roledescription="carrossel"></section>
+
+<aside id="panel" aria-live="polite"></aside>
+
+<section id="timer" aria-label="Timer de Dupla Função">
+  <button class="x" id="timerClose" aria-label="Fechar">×</button>
+  <span class="kick">Só a Suggar tem</span>
+  <h3>Timer de <em>Dupla Função</em></h3>
+  <p class="t-sub">Um único botão: lavagem <b class="c-cy">com molho</b> para sujeira pesada ou <b class="c-rd">sem molho</b> para a correria do dia a dia. Gire o botão.</p>
+  <div class="t-main">
+    <div class="dial-wrap">
+      <svg id="dial" viewBox="-160 -160 320 320" aria-label="Botão do timer, arraste para girar" role="slider" tabindex="0"></svg>
+    </div>
+    <div class="t-read">
+      <span class="t-mode" id="tMode">Desligado</span>
+      <b class="t-big" id="tBig">Gire o botão</b>
+      <span class="t-desc" id="tDesc">Com molho: até 21 minutos, para sujeira leve, média, pesada ou intensa. Sem molho: até 8 minutos, ciclo direto.</span>
+      <canvas id="drum" width="300" height="300" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="t-phases" id="tPhases"></div>
+  <div class="t-act">
+    <button class="btn" id="tRun" disabled><span>Simular lavagem</span><i class="arr"></i></button>
+    <span class="t-note">Demonstração acelerada. Tempos reais conforme o manual.</span>
+  </div>
+</section>
+
+<aside id="cart" aria-label="Carrinho">
+  <div class="c-head"><h3>Seu <em>carrinho</em></h3><button class="x" id="cartClose" aria-label="Fechar carrinho">×</button></div>
+  <ul id="cartList"></ul>
+  <div class="c-empty" id="cartEmpty">Nada por aqui ainda. Escolha um espaço no cenário e encaixe o primeiro produto.</div>
+  <div class="c-foot">
+    <div class="c-total"><span>Total</span><b id="cartTotal">R$ 0,00</b></div>
+    <span class="c-pix" id="cartPix"></span>
+    <button class="btn wide" id="cartGo" disabled><span>Ver meu cenário Suggar</span><i class="arr"></i></button>
+    <p class="c-note">Preços de referência da loja oficial suggar.com.br, consultados em <span class="pdate"></span>. Podem mudar.</p>
+  </div>
+</aside>
+
+<section id="summary" aria-label="Seu cenário Suggar">
+  <div class="s-card">
+    <span class="kick">Pronto</span>
+    <h2>Seu cenário <em>Suggar.</em></h2>
+    <ul id="sumList"></ul>
+    <div class="s-total"><span>Total do cenário</span><b id="sumTotal"></b></div>
+    <span class="s-pix" id="sumPix"></span>
+    <div class="s-act">
+      <button class="btn" id="btnExport"><span>Baixar imagem do cenário</span><i class="arr dl"></i></button>
+      <button class="btn-ghost" id="btnBack">Continuar montando</button>
+      <button class="btn-link" id="btnReset">Recomeçar do zero</button>
+    </div>
+    <p class="c-note">Preços de referência da loja oficial em <span class="pdate"></span>.</p>
+  </div>
+</section>
+
+<div id="toast" role="status"></div>
+<footer id="legal">Conceito de design, sem vínculo oficial com a Suggar. Marcas e imagens pertencem aos titulares.</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

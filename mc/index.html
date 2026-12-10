@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McDonald's | Partiu Méqui (conceito)</title>
+<meta name="description" content="Conceito não oficial de site para o McDonald's Brasil: McFritas, casquinha, os clássicos do Méqui e um montador de lanche.">
+<meta name="theme-color" content="#DB0007">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/bigmac.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <img class="pre-logo" src="img/arches.svg" alt="" width="190" height="166">
+    <div class="pre-count"><span id="pre-n">0</span><i>%</i></div>
+    <p class="pre-note">Conceito não oficial para apresentação. McDonald's é marca de seus titulares.</p>
+  </div>
+</div>
+
+<canvas id="cv-hero" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#topo" data-go aria-label="McDonald's, início"><img src="img/mark.svg" alt="McDonald's" width="46" height="46"></a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#cardapio" data-go>Cardápio</a>
+    <a href="#monte" data-go>Monte o seu</a>
+    <a href="#ofertas" data-go>Ofertas</a>
+    <a href="#restaurantes" data-go>Restaurantes</a>
+  </nav>
+  <a class="btn btn-red nav-cta" href="#monte" data-go data-mag>Pedir</a>
+</header>
+
+<main id="topo">
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hf hf-l"><img class="sway" src="img/fritas.webp" alt="" width="1200" height="1261"></div>
+    <div class="hf hf-r"><img class="sway" src="img/coca.webp" alt="" width="700" height="1259"></div>
+    <img class="float fl-1" src="img/un_picles.webp" alt="">
+    <img class="float fl-2" src="img/frita5.webp" alt="">
+    <img class="float fl-3" src="img/un_tomate.webp" alt="">
+    <img class="float fl-4" src="img/frita2.webp" alt="">
+    <img class="float fl-5" src="img/un_picles.webp" alt="">
+  </div>
+  <div class="hero-in">
+    <h1 class="hero-h">
+      <span class="ln"><span class="ln-i">Bateu aquela fome?</span></span>
+      <span class="ln ln-big"><span class="ln-i">Partiu <em>Méqui!</em></span></span>
+    </h1>
+    <div class="hero-cta">
+      <a class="btn btn-gold btn-lg" href="#monte" data-go data-mag>Monte o seu</a>
+      <a class="btn btn-line-l btn-lg" href="#cardapio" data-go data-mag>Ver cardápio</a>
+    </div>
+  </div>
+  <div class="hero-burger">
+    <img id="hero-bigmac" src="img/bigmac.webp" alt="Big Mac com dois hambúrgueres, alface, queijo, molho especial, picles e pão com gergelim" width="1300" height="1142" fetchpriority="high">
+  </div>
+  <div class="hero-sticker" aria-hidden="true">
+    <svg viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="79" fill="#FFBC0D"/>
+      <defs><path id="ring" d="M80 80 m-60 0 a60 60 0 1 1 120 0 a60 60 0 1 1 -120 0"/></defs>
+      <g class="st-spin"><text><textPath href="#ring" textLength="372" lengthAdjust="spacing">amo muito tudo isso • amo muito tudo isso •</textPath></text></g>
+      <circle cx="80" cy="80" r="45" fill="#DB0007"/>
+    </svg>
+    <img src="img/arches.svg" alt="">
+  </div>
+</section>
+
+<div class="marq marq-gold" aria-hidden="true">
+  <div class="marq-t"><span>Big Mac</span><img src="img/bigmac.webp" alt=""><span>McFritas</span><img src="img/fritas.webp" alt=""><span>McFlurry</span><img src="img/mcflurry.webp" alt=""><span>amo muito tudo isso</span><img src="img/mark.svg" alt=""></div>
+</div>
+
+<!-- 2. NARRATIVA PINADA -->
+<section class="story" id="story">
+  <div class="story-pin">
+    <img class="story-logo" src="img/mark.svg" alt="" width="110" height="110">
+    <div class="story-stage">
+      <p class="st st-1"><span class="red">Tem coisa na vida...</span></p>
+      <p class="st st-2"><span>que a gente só curte</span><img src="img/emo_sorriso.webp" alt="" width="200" height="200"></p>
+      <p class="st st-3"><span>e tem o que a gente <b>AMA muito!</b></span><img src="img/emo_amo.webp" alt="" width="200" height="200"></p>
+    </div>
+    <p class="story-hint">role</p>
+  </div>
+</section>
+
+<!-- 3. BATATA -->
+<section class="sec sec-batata" id="batata">
+  <div class="sf sf-l fries-fan" aria-hidden="true"></div>
+  <div class="sf sf-r fries-fan" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="sec-logo" src="img/mark.svg" alt="" width="84" height="84">
+    <h2 class="h2 h2-batata"><span class="rv">a batata mais <em>famosa</em></span><br><span class="rv">do mundo</span></h2>
+    <div class="batata-stage">
+      <img class="fries" src="img/fritas.webp" alt="McFritas na caixa vermelha do McDonald's" width="1200" height="1261" loading="lazy">
+    </div>
+    <div class="batata-row">
+      <p class="lead rv-b">Batatas selecionadas, fritas, crocantes por fora, macias por dentro e douradas. É a McFritas, do jeito que o cardápio oficial descreve: irresistível.</p>
+      <ul class="chips rv-b">
+        <li>Crocante</li><li>Macia por dentro</li><li>Douradinha</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CASQUINHA -->
+<section class="sec sec-sorv" id="casquinha">
+  <div class="wrap sorv-grid">
+    <div class="sorv-txt">
+      <img class="sec-logo" src="img/mark.svg" alt="" width="84" height="84">
+      <h2 class="h2 h2-sorv"><span class="rv">a casquinha que o <em>Brasil</em> adora</span></h2>
+      <p class="lead rv-b">Casquinha supercrocante e aquela espiral cremosa que vai bem a qualquer hora. Fecha o lanche e ainda sobra assunto.</p>
+      <a class="btn btn-cream" href="#monte" data-go data-mag>Depois do lanche</a>
+      <p class="nota">Fotos do catálogo global do McDonald's. A aparência pode variar no Brasil.</p>
+    </div>
+    <div class="sorv-art">
+      <div class="sorv-blob"></div>
+      <img class="sorv-img" src="img/casquinha.webp" alt="Casquinha de baunilha do McDonald's" width="999" height="1454" loading="lazy">
+      <img class="float sf-1" src="img/mcflurry.webp" alt="McFlurry com M&amp;M's" width="700" height="674" loading="lazy">
+      <img class="float sf-2" src="img/sundae.webp" alt="Sundae com cobertura de chocolate" width="600" height="813" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 5. CARDAPIO -->
+<section class="sec sec-menu" id="cardapio">
+  <div class="wrap">
+    <img class="sec-logo" src="img/mark.svg" alt="" width="84" height="84">
+    <h2 class="h2"><span class="rv">os clássicos do <em>Méqui</em></span></h2>
+  </div>
+  <div class="car" id="car">
+    <div class="car-track" id="car-track" tabindex="0" aria-label="Sanduíches do cardápio"></div>
+  </div>
+  <div class="wrap car-info">
+    <button class="car-btn" id="car-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="car-txt" aria-live="polite">
+      <h3 id="car-nome">Big Mac</h3>
+      <p id="car-desc"></p>
+      <p class="car-kcal" id="car-kcal"></p>
+    </div>
+    <button class="car-btn" id="car-next" aria-label="Próximo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="wrap"><a class="btn btn-red btn-lg car-go" href="#monte" data-go data-mag>Bora pra chapa</a>
+  <p class="nota nota-c">Descrições e calorias do cardápio oficial McDonald's Brasil (registro de 2025 e 2026). Preços e disponibilidade: consulte o app.</p></div>
+</section>
+
+<!-- 6. MONTE O SEU -->
+<section class="monte" id="monte">
+  <div class="monte-bg" aria-hidden="true">
+    <img class="float mf-1" src="img/l/queijo.webp" alt="">
+    <img class="float mf-2" src="img/un_tomate.webp" alt="">
+    <img class="float mf-3" src="img/l/alface.webp" alt="">
+    <img class="float mf-4" src="img/un_picles.webp" alt="">
+  </div>
+
+  <div class="monte-intro" id="m-intro">
+    <div class="panel">
+      <div class="brk"><i></i><i></i><i></i><i></i></div>
+      <img class="panel-logo" src="img/mark.svg" alt="" width="90" height="90">
+      <h2 class="h2 h2-monte">monte o <em>seu!</em></h2>
+      <p class="lead">Escolha cada camada, empilhe do seu jeito e veja o preço ilustrativo na hora.</p>
+      <button class="btn btn-red btn-xl" id="m-go" data-mag><span>BORA PRA CHAPA</span></button>
+      <p class="panel-note"><i></i>Montador conceitual, não é um produto do cardápio</p>
+    </div>
+  </div>
+
+  <div class="builder" id="builder" hidden>
+    <div class="b-top">
+      <h2 class="h2 h2-b">sua <em>chapa</em></h2>
+      <p class="b-sub"><i></i>Pão com gergelim por baixo, do seu jeito no meio</p>
+    </div>
+    <div class="b-grid">
+      <div class="b-stage" id="b-stage">
+        <div class="b-ring" aria-hidden="true"></div>
+        <div class="b-burger" id="b-burger"></div>
+        <div class="b-ped" aria-hidden="true"></div>
+        <p class="b-hint" id="b-hint">Toque em um ingrediente para empilhar</p>
+      </div>
+      <div class="b-side">
+        <div class="b-box">
+          <p class="b-lab">Prontos para começar</p>
+          <div class="b-pron" id="b-pron"></div>
+        </div>
+        <div class="b-box">
+          <p class="b-lab">Ingredientes</p>
+          <div class="b-ing" id="b-ing"></div>
+        </div>
+        <div class="b-box b-sum">
+          <div class="b-name"><span class="b-lab">Seu lanche</span><strong id="r-nome">Seu Méqui</strong></div>
+          <div class="b-nums">
+            <div><span class="b-lab">Preço ilustrativo</span><strong id="r-price">R$ 8,00</strong></div>
+            <div><span class="b-lab">Camadas</span><strong id="r-count">0</strong></div>
+          </div>
+          <ol class="b-list" id="b-list" aria-label="Camadas do lanche"></ol>
+          <div class="b-act">
+            <button class="btn btn-line" id="b-undo">Desfazer</button>
+            <button class="btn btn-line" id="b-clear">Limpar</button>
+            <button class="btn btn-gold" id="b-close">Fechar o lanche</button>
+            <button class="btn btn-red" id="b-order">Pedir</button>
+          </div>
+          <p class="nota">Preços fictícios, só para demonstrar o fluxo. Imagens das camadas geradas por IA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. OFERTAS -->
+<section class="sec sec-of" id="ofertas">
+  <div class="wrap">
+    <img class="sec-logo" src="img/mark.svg" alt="" width="84" height="84">
+    <h2 class="h2"><span class="rv">pra todo mundo da <em>mesa</em></span></h2>
+    <div class="of-grid">
+      <article class="card c-red rv-c"><div class="card-art"><img class="art-combo" src="img/combo.webp" alt="McOferta com Big Mac, McFritas e Coca-Cola" loading="lazy"></div><h3>McOferta</h3><p>Seu sanduíche com acompanhamento e bebida. Valores e cupons ficam no app do Méqui.</p><a href="#monte" data-go class="btn btn-cream">Montar o meu</a></article>
+      <article class="card c-gold rv-c"><div class="card-art"><img class="art-box" src="img/mequibox.webp" alt="Caixa Méqui Box" loading="lazy"></div><h3>Méqui Box</h3><p>Para dividir. A Family Box para 2 leva 1 McLanche Feliz e 1 McOferta média.</p><a href="#cardapio" data-go class="btn btn-dark">Ver os clássicos</a></article>
+      <article class="card c-dark rv-c"><div class="card-art"><img class="art-feliz" src="img/lanchefeliz.webp" alt="Caixa do McLanche Feliz" loading="lazy"></div><h3>McLanche Feliz</h3><p>Um menu infantil muito divertido, com brinquedo e caixinha sorridente.</p><a href="#restaurantes" data-go class="btn btn-cream">Ver restaurantes</a></article>
+    </div>
+    <p class="nota nota-c">Vitrine conceitual. Ofertas, composições e preços reais: app e site oficial.</p>
+  </div>
+</section>
+
+<!-- 8. RESTAURANTES / FINAL -->
+<section class="final" id="restaurantes">
+  <div class="final-big" aria-hidden="true"><div class="final-t"><span>AMO MUITO TUDO ISSO</span><span>AMO MUITO TUDO ISSO</span></div></div>
+  <div class="ff ff-1 fries-fan" aria-hidden="true"></div>
+  <div class="ff ff-2 fries-fan" aria-hidden="true"></div>
+  <div class="wrap final-in">
+    <img class="sec-logo" src="img/mark.svg" alt="" width="110" height="110">
+    <h2 class="h2 h2-final">o Méqui tá <em>pertinho de você</em></h2>
+    <p class="lead">Ache um restaurante e peça pelo app. Neste conceito, o botão leva ao site oficial.</p>
+    <a class="btn btn-red btn-lg" href="https://www.mcdonalds.com.br/restaurantes" target="_blank" rel="noopener" data-mag>Achar um restaurante</a>
+  </div>
+</section>
+</main>
+
+<!-- transição em tela cheia (fora das seções) -->
+<div class="grill" id="grill" aria-hidden="true">
+    <div class="grill-wave"></div>
+    <div class="grill-fries"></div>
+    <div class="grill-txt"><span>PARTIU MÉQUI</span></div>
+  </div>
+<canvas id="cv-grill" aria-hidden="true"></canvas>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="img/arches.svg" alt="McDonald's" width="70" height="61">
+    <p><strong>Conceito de design, sem vínculo oficial com o McDonald's ou a Arcos Dorados. Marcas e imagens pertencem aos titulares.</strong> Este site não vende nada e não coleta dados.</p>
+  </div>
+</footer>
+
+<dialog id="order" class="order">
+  <form method="dialog">
+    <h3>Pedido simulado</h3>
+    <p class="order-name" id="o-nome"></p>
+    <ul id="o-list" data-lenis-prevent></ul>
+    <div class="order-tot"><span>Total ilustrativo</span><strong id="o-price"></strong></div>
+    <p class="nota">Nada foi enviado nem cobrado. É só uma demonstração do fluxo.</p>
+    <button class="btn btn-red btn-lg">Fechar</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

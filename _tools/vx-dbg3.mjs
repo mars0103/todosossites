@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+await p.goto('http://localhost:5174/vonixx/',{waitUntil:'load'}); await p.waitForTimeout(4500);
+await p.click('#btnEnter'); await p.waitForTimeout(800);
+await p.evaluate(()=>{__vx.tap('vfloc');}); await p.waitForTimeout(2500);
+await p.mouse.move(700,300); await p.waitForTimeout(300);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('.it')].slice(0,4).map(e=>{const n=e.querySelector('.nm').getBoundingClientRect();const r=e.getBoundingClientRect();return e.className+' it.top='+r.top.toFixed(0)+' nm.top='+n.top.toFixed(0)+' cs='+getComputedStyle(e).transform}).join('\n')));
+await p.screenshot({path:'D:/sites/out/vx/dbg3.png',clip:{x:0,y:690,width:700,height:210}});
+await b.close();

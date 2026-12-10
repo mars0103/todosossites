@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const [,, o='natural', out='dress'] = process.argv;
+const b = await chromium.launch({ channel:'chrome' });
+const p = await b.newPage({ viewport:{ width:1280, height:900 } });
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://127.0.0.1:5174/duo/dress-test.html?o='+o,{waitUntil:'networkidle'});
+await p.waitForTimeout(800);
+await p.screenshot({path:`out/${out}.png`, fullPage:true});
+console.log(JSON.stringify(errs));
+await b.close();

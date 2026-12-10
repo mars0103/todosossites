@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome' });
+const p = await b.newPage({ viewport:{ width:1440, height:900 } });
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())});
+await p.goto('http://127.0.0.1:5174/govbr/',{waitUntil:'networkidle'});
+await p.evaluate(()=>{window.__fr=[];let l=performance.now();window.__run=true;const t=n=>{__fr.push(n-l);l=n;if(__run)requestAnimationFrame(t)};requestAnimationFrame(t)});
+await p.keyboard.press('g'); await p.fill('#gv-input','como me protejo de golpe'); await p.keyboard.press('Enter'); await p.waitForTimeout(7000);
+await p.fill('#gv-input','perdi o emprego'); await p.keyboard.press('Enter'); await p.waitForTimeout(6000);
+await p.click('#gv-chips button >> text=Sim'); await p.waitForTimeout(3000);
+const r = await p.evaluate(()=>{__run=false;const s=__fr.slice(3).sort((a,b)=>a-b);return {frames:s.length,avg:(s.reduce((a,b)=>a+b,0)/s.length).toFixed(1),p95:s[Math.floor(s.length*.95)].toFixed(1),p99:s[Math.floor(s.length*.99)].toFixed(1),max:s[s.length-1].toFixed(1),over33:s.filter(x=>x>33).length}});
+console.log('fps durante chat/stream/animações',JSON.stringify(r),'erros',JSON.stringify(errs));
+await b.close();

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<title>By You | Monte o seu tênis — conceito</title>
+<meta name="description" content="Site conceito: monte o seu tênis em 3D, parte por parte. Cores, materiais e nome bordado, girando 360°.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff5a12'/%3E%3Cpath d='M4 12c8 10 16 12 24-4-8 5-16 3-24 4z' fill='%230b0b0b'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Barlow-BC700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body class="loading" data-stage="laranja">
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="sp-top"><span>By You</span><span>Conceito</span></div>
+  <div class="sp-big"><b id="spNum">00</b><i>%</i></div>
+  <div class="sp-bar"><u id="spBar"></u></div>
+  <p class="sp-txt">Preparando o seu ateliê</p>
+</div>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="By You — início"><span class="lg-by">BY</span><span class="lg-you">YOU</span><small>conceito</small></a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#montar">Montar</a><a href="#resumo">Resumo</a><a href="#como">Como funciona</a>
+  </nav>
+  <a class="btn btn-solid bar-cta" href="#resumo" id="barCta">Ver resumo <span aria-hidden="true">→</span></a>
+</header>
+
+<main id="top">
+<section class="builder" id="montar">
+  <div class="stage" id="stage">
+    <div class="bgword" aria-hidden="true"><span>BY</span><span>YOU</span></div>
+    <canvas id="gl" role="img" aria-label="Tênis em 3D. Arraste para girar 360 graus, toque nas etiquetas para escolher a parte a pintar."></canvas>
+    <div class="tags" id="tags" aria-label="Partes do tênis"></div>
+
+    <div class="st-title">
+      <span class="st-kicker" id="stKicker">Modelo-base conceito</span>
+      <h1 class="st-h"><span id="stModel">Runner 01</span></h1>
+      <p class="st-sub">Pinte cada parte. Gire o tênis. Assine com o seu nome.</p>
+    </div>
+
+    <div class="hud hud-views" id="views" role="group" aria-label="Vistas do tênis"></div>
+    <div class="hud hud-tools">
+      <button class="hb" id="btnSpin" type="button" aria-label="Girar 360 graus"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7M12 5l-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>360°</span></button>
+      <button class="hb hb-sq" id="btnZi" type="button" aria-label="Aproximar">+</button>
+      <button class="hb hb-sq" id="btnZo" type="button" aria-label="Afastar">−</button>
+    </div>
+    <div class="hud hud-stage" id="stagePick" role="group" aria-label="Cor do palco"></div>
+    <div class="hint" id="hint"><span class="hint-ic" aria-hidden="true">⟷</span> Arraste para girar</div>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Personalização">
+    <div class="pn-head">
+      <div class="pn-step"><b id="pnIdx">01</b><span>/ 08</span></div>
+      <div class="pn-nav">
+        <button class="hb hb-sq" id="pnPrev" type="button" aria-label="Parte anterior">←</button>
+        <button class="hb hb-sq" id="pnNext" type="button" aria-label="Próxima parte">→</button>
+      </div>
+    </div>
+    <h2 class="pn-title" id="pnTitle">Cabedal</h2>
+    <p class="pn-desc" id="pnDesc"></p>
+    <div class="pn-parts" id="pnParts" role="tablist" aria-label="Partes"></div>
+
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="tab on" data-tab="cor" role="tab" type="button">Cor</button>
+      <button class="tab" data-tab="mat" role="tab" type="button">Material</button>
+      <button class="tab" data-tab="nome" role="tab" type="button">Nome</button>
+      <button class="tab" data-tab="estilo" role="tab" type="button">Estilos</button>
+    </div>
+
+    <div class="pane on" id="pane-cor">
+      <div class="cur"><span class="cur-dot" id="curDot"></span><div><small>Cor atual</small><b id="curName">—</b></div></div>
+      <div class="sw-grid" id="swGrid" role="listbox" aria-label="Cores"></div>
+      <label class="custom"><span>Outra cor</span><input type="color" id="customColor" value="#ff5a12" aria-label="Escolher cor personalizada"></label>
+    </div>
+
+    <div class="pane" id="pane-mat">
+      <div class="mat-list" id="matList"></div>
+      <p class="pn-note" id="matNote"></p>
+    </div>
+
+    <div class="pane" id="pane-nome">
+      <label class="fld"><span>Seu nome ou número <em id="txtCount">0/12</em></span>
+        <input id="txtInput" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="EX.: MATHEUS 10" aria-label="Texto bordado"></label>
+      <div class="fld"><span>Onde bordar</span>
+        <div class="seg" id="segPlace" role="radiogroup">
+          <button type="button" data-v="calcanhar" class="on" role="radio">Calcanhar</button>
+          <button type="button" data-v="lingua" role="radio">Língua</button>
+          <button type="button" data-v="ambos" role="radio">Ambos</button>
+        </div></div>
+      <div class="fld"><span>Letra</span>
+        <div class="seg" id="segFont" role="radiogroup">
+          <button type="button" data-v="bloco" class="on f-bloco" role="radio">Bloco</button>
+          <button type="button" data-v="esporte" class="on-no f-esporte" role="radio">Esportiva</button>
+        </div></div>
+      <div class="fld"><span>Cor da linha</span><div class="sw-grid sw-small" id="swThread" role="listbox"></div></div>
+    </div>
+
+    <div class="pane" id="pane-estilo">
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <div class="pn-foot">
+      <button class="btn btn-ghost" id="btnRandom" type="button">Surpreenda-me</button>
+      <button class="btn btn-ghost" id="btnReset" type="button">Recomeçar</button>
+      <a class="btn btn-solid" href="#resumo">Resumo <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+</section>
+
+<section class="sum" id="resumo">
+  <div class="sum-in">
+    <div class="sum-poster" id="posterWrap">
+      <img id="poster" alt="Pôster do seu tênis personalizado" width="1400" height="900">
+      <div class="poster-cap"><b id="pcName">Runner 01</b><span>Edição única · By You</span></div>
+    </div>
+    <div class="sum-body">
+      <p class="eyebrow">O seu par</p>
+      <h2 class="sum-h">Resumo da<br>configuração</h2>
+      <ul class="spec" id="spec"></ul>
+      <p class="sum-price" id="sumPrice">Valor informado no atendimento.</p>
+      <div class="sum-cta">
+        <a class="btn btn-solid btn-lg" id="btnOrder" target="_blank" rel="noopener">Pedir pelo WhatsApp <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line btn-lg" id="btnTalk" target="_blank" rel="noopener">Falar com um especialista</a>
+      </div>
+      <div class="sum-mini">
+        <button class="lnk" id="btnCopy" type="button">Copiar link do design</button>
+        <button class="lnk" id="btnPng" type="button">Baixar imagem</button>
+        <a class="lnk" href="#montar">Voltar e editar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="how-in">
+    <p class="eyebrow eb-dark">Como funciona</p>
+    <h2 class="how-h">Três passos.<br>Um par só seu.</h2>
+    <ol class="steps">
+      <li><b>01</b><h3>Pinte as partes</h3><p>Oito partes independentes: cabedal, overlay, swoosh, forro, cadarço, entressola, sola e detalhes. Toque na etiqueta sobre o tênis ou escolha na lista.</p></li>
+      <li><b>02</b><h3>Escolha o material</h3><p>Mesh, couro, camurça ou envernizado. Cada material muda o brilho e a textura que você enxerga ao girar.</p></li>
+      <li><b>03</b><h3>Assine e peça</h3><p>Borde seu nome ou número no calcanhar ou na língua, confira o resumo e envie o pedido pelo WhatsApp.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><span class="lg-by">BY</span><span class="lg-you">YOU</span></div>
+    <p class="foot-disc">Conceito de design, sem vínculo oficial com a Nike. Marcas e imagens pertencem aos titulares.</p>
+    <p class="foot-credit">Modelo 3D: “Materials Variants Shoe”, © 2021 Shopify, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, via Khronos glTF Sample Assets. Modificado: recolorido por partes, com decalques e materiais adicionados. Fontes: Anton e Barlow (SIL OFL).</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

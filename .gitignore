@@ -1,0 +1,31 @@
+﻿# fora do repo: rascunhos, prints, originais pesados e builds protegidos
+_raw/
+out/
+_deploy/
+_src/
+**/_src/
+**/prints/
+**/_lab*
+**/node_modules/
+**/.vercel/
+.claude/
+*.zip
+*.pdf
+*.log
+**/__pycache__/
+# modelos originais muito grandes (versoes otimizadas ficam)
+neymar/camisa_titular_do_botafogo_-_temporada_2024-25.glb
+**/fusca-original.glb
+# perfis do Chrome, caches e traces dos testes (podem ter cookies e dados pessoais)
+_tools/*
+!_tools/*.mjs
+!_tools/*.py
+**/chrome-prof*/
+**/prof*/
+**/Cache/
+**/models/raw/
+**/*.trace
+**/*trace*.json
+
+# logs de rede de sites de terceiros
+**/_work/

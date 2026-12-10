@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AgentAI — Seu time de sprint de IA sob demanda</title>
+<meta name="description" content="AgentAI é uma agência fictícia orientada por IA. Conceito de design com uma água-viva 3D procedural interativa.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="pre" aria-hidden="true">
+  <div class="pre-logo"><svg viewBox="0 0 32 24" width="46" height="34"><path fill="#ff2d1a" d="M1 12C1 5 6 1 12 1c3 0 5 1 6 3-2 1-3.500 4-3.500 8s1.500 7 3.500 8c-1 2-3 3-6 3C6 23 1 19 1 12Z"/><path fill="#ff2d1a" opacity=".85" d="M31 12c0 7-5 11-11 11-1.500 0-3-.3-4-.9 2.500-1.500 4-5 4-10.100s-1.500-8.600-4-10.100C17 1.300 18.500 1 20 1c6 0 11 4 11 11Z"/></svg><span>AgentAI</span></div>
+  <div class="pre-count"><span id="preN">0</span><small>%</small></div>
+  <div class="pre-bar"><i id="preBar"></i></div>
+  <p class="pre-note">Acordando a água-viva…</p>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><b></b></i></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#home" class="logo" data-cursor aria-label="AgentAI início">
+    <svg viewBox="0 0 32 24" width="26" height="20" aria-hidden="true"><path fill="#ff2d1a" d="M1 12C1 5 6 1 12 1c3 0 5 1 6 3-2 1-3.500 4-3.500 8s1.500 7 3.500 8c-1 2-3 3-6 3C6 23 1 19 1 12Z"/><path fill="#ff2d1a" opacity=".85" d="M31 12c0 7-5 11-11 11-1.500 0-3-.3-4-.9 2.500-1.500 4-5 4-10.100s-1.500-8.600-4-10.100C17 1.300 18.500 1 20 1c6 0 11 4 11 11Z"/></svg>
+    <span>AgentAI</span>
+  </a>
+  <nav class="pill" aria-label="Principal">
+    <a href="#home" class="on">Início</a>
+    <a href="#services">Serviços</a>
+    <a href="#works">Projetos</a>
+    <a href="#about">Sobre</a>
+    <a href="#contact">Contato</a>
+  </nav>
+  <button class="btn red sm magnetic" id="menuBtn" aria-expanded="false" aria-controls="menu"><span>Menu</span><i class="dots"></i></button>
+</header>
+
+<div id="menu" aria-hidden="true">
+  <nav>
+    <a href="#home"><small>01</small>Início</a>
+    <a href="#services"><small>02</small>Serviços</a>
+    <a href="#anatomy"><small>03</small>Anatomia</a>
+    <a href="#works"><small>04</small>Projetos</a>
+    <a href="#pricing"><small>05</small>Planos</a>
+    <a href="#contact"><small>06</small>Contato</a>
+  </nav>
+  <p class="menu-foot">hello@agentai.example · Montréal, Canadá</p>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-meta" aria-hidden="true"><small>Foco</small><b>Branding</b><b class="w">Direção de arte</b><b>Motion</b></div>
+  <div class="hero-in">
+    <div class="tag" data-in><svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 12 12 4M5 4h7v7" stroke="#ff2d1a" stroke-width="1.600" fill="none" stroke-linecap="round"/></svg>Agência orientada por IA</div>
+    <div class="h-wrap">
+      <h1 class="h-xl">
+        <span class="ln"><span>Seu time</span></span>
+        <span class="ln"><span>de sprint IA</span></span>
+        <span class="ln"><span>sob <em class="grad">demanda</em></span></span>
+      </h1>
+      <p class="from" data-in>Da ideia<br>ao lançamento</p>
+    </div>
+    <p class="lead" data-in>Da descoberta à implantação, entramos na sua stack para prototipar, validar e lançar experiências de IA que seus usuários realmente amam.</p>
+    <div class="btns" data-in>
+      <a href="#services" class="btn ghost magnetic"><span>Explorar serviços</span></a>
+      <a href="#pricing" class="btn red magnetic"><span>Ver planos</span></a>
+    </div>
+    <div class="stats">
+      <div class="glass stat" data-in><small>Pessoas felizes</small><div class="row"><b><span data-count="3" data-suf="M+">0</span></b><span class="avs"><i></i><i></i><i></i></span></div></div>
+      <div class="glass stat" data-in><small>Melhoria de ROI</small><div class="row"><b><span data-count="95" data-suf="%">0</span></b><em>Clientes relatam retorno mais rápido</em></div></div>
+      <div class="glass stat" data-in><small>Retenção de clientes</small><div class="row"><b><span data-count="88" data-suf="%">0</span></b><em>Média dos projetos ativos</em></div></div>
+    </div>
+  </div>
+
+  <aside class="hero-side">
+    <div class="glass card-a" data-in>
+      <div class="ca-top"><span>AgentAI</span><span>01/04</span></div>
+      <div class="ca-art">
+        <svg viewBox="0 0 200 150" aria-hidden="true">
+          <defs><radialGradient id="mg" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#ff6a4a"/><stop offset=".55" stop-color="#e8321e" stop-opacity=".75"/><stop offset="1" stop-color="#6a0803" stop-opacity=".15"/></radialGradient><filter id="mb"><feGaussianBlur stdDeviation="1.400"/></filter></defs>
+          <g filter="url(#mb)"><path d="M52 66C52 22 148 22 148 66C138 76 62 76 52 66Z" fill="url(#mg)"/></g>
+          <g class="mj-t" fill="none" stroke="#ff3a22" stroke-linecap="round"><path d="M64 72C54 96 76 114 62 144" stroke-width="1.200"/><path d="M82 76C76 104 94 122 84 148" stroke-width="1"/><path d="M104 76C108 104 92 124 102 148" stroke-width="1.200"/><path d="M124 74C136 98 116 118 130 144" stroke-width="1"/><path d="M140 70C152 92 138 108 146 130" stroke-width=".8"/></g>
+        </svg>
+      </div>
+      <div class="ca-n"><b><span data-count="230" data-suf="+">0</span></b><small>Projetos lançados com sucesso no mundo todo</small></div>
+    </div>
+    <div class="glass card-b" data-in>
+      <b class="big"><span data-count="400" data-suf="+">0</span></b><small>Parceiros de confiança</small>
+      <div class="mini-logos"><span>Verdant</span><span>Lumora</span><span>⌁ Pulse</span><span>Orbitly</span><span>Kairo</span><span>Mercury</span></div>
+      <a href="#contact" class="btn red block magnetic"><span>Agendar uma call</span></a>
+    </div>
+  </aside>
+
+  <div class="social" data-in><span>Presença<br>social</span>
+    <a href="#" aria-label="Facebook" data-cursor><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M14 8V6.500c0-.7.200-1.100 1.200-1.100H17V2.200C16.600 2.100 15.500 2 14.300 2 11.700 2 10 3.500 10 6.200V8H7v3.500h3V22h4V11.500h2.800L17.300 8H14Z"/></svg></a>
+    <a href="#" aria-label="Instagram" data-cursor><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="#" aria-label="X" data-cursor><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M17.800 3h3L14.200 10.500 22 21h-6.100l-4.800-6.300L5.600 21h-3l7.100-8L2.200 3h6.200l4.300 5.800L17.800 3Zm-1.100 16.200h1.700L7.400 4.700H5.600l11.100 14.500Z"/></svg></a>
+  </div>
+  <div class="scroll-ind" aria-hidden="true"><i></i><span>Role para baixo</span></div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement" id="about">
+  <div class="tag small"><i class="d"></i>Sobre nós</div>
+  <p class="big" id="stmt">Nós <span class="k">projetamos</span> e implantamos <span class="k">soluções de IA</span> com pessoas no centro, garantindo que cada <span class="k">sistema melhore</span> a experiência real dos usuários.</p>
+</section>
+
+<!-- EXPLODED VIEW -->
+<section class="explode" id="anatomy" aria-label="Anatomia interativa de um agente de IA">
+  <div class="ex-head">
+    <div class="tag small"><i class="d"></i>Anatomia de um agente</div>
+    <h2 class="h-lg">Role para desmontar o <em class="grad">sistema</em>.</h2>
+    <p class="lead sm">Cada projeto da AgentAI é um organismo vivo: cinco partes, um só pulso. Passe o mouse para inspecionar, clique para focar, arraste para girar.</p>
+  </div>
+  <svg class="ex-svg" id="exSvg" aria-hidden="true"></svg>
+  <div class="ex-labels" id="exLabels"></div>
+  <div class="glass ex-card" id="exCard" aria-live="polite">
+    <button class="x" id="exX" aria-label="Fechar">×</button>
+    <small id="cK">Camada 01</small>
+    <h3 id="cT">Orchestrator</h3>
+    <p id="cD"></p>
+    <div class="mets"><div><b id="cM1">—</b><span id="cL1"></span></div><div><b id="cM2">—</b><span id="cL2"></span></div></div>
+  </div>
+  <div class="ex-ui">
+    <button class="btn red magnetic" id="exToggle"><span>Desmontar</span></button>
+    <div class="ex-prog"><span>Montado</span><div class="bar"><i id="exBar"></i></div><span id="exPct">0%</span></div>
+  </div>
+  <div class="ex-hint" aria-hidden="true">Arraste para girar · Passe o mouse para inspecionar · Clique para focar</div>
+</section>
+
+<!-- BENTO -->
+<section class="bento-sec" id="works">
+  <div class="bento">
+    <article class="glass b-big" data-rv>
+      <div class="avail"><i></i>Disponível para projetos no mundo todo</div>
+      <h3>Sediados em <span class="k">Montréal, Canadá</span></h3>
+      <a href="#contact" class="btn dark magnetic"><span>Iniciar um projeto</span></a>
+      <div class="b-scene" aria-hidden="true">
+        <i class="neon n1"></i><i class="neon n2"></i><i class="neon n3"></i>
+        <div class="frames"><b></b><b></b><b></b><b></b></div>
+        <div class="figure f1"></div><div class="figure f2"></div>
+        <div class="b-clock"><small>MTL · hora local</small><b id="clock">--:--</b></div>
+      </div>
+    </article>
+    <article class="glass b-num" data-rv>
+      <p>Mais de 120 clientes em 4 setores confiam na gente — levando IA da ideia à produção em 8–10 semanas.</p>
+      <div class="n-row"><span class="stars" aria-label="5 estrelas">★★★★★</span><b class="xxl"><span data-count="120" data-suf="+">0</span></b></div>
+    </article>
+    <article class="glass b-quote" data-rv>
+      <div class="avatar" aria-hidden="true"><i class="hair"></i><i class="face"></i><i class="body"></i></div>
+      <div><span class="qm">“</span><p>Boa IA parece óbvia — porque o trabalho duro fica escondido.</p><small><b>Ava Collins</b> | Líder de Design da AgentAI</small></div>
+    </article>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="logos" aria-label="Marcas que confiam">
+  <p>Mais de 100 marcas<br>de ponta confiam</p>
+  <div class="marq"><div class="track" id="track">
+    <span class="lg l1"><svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.500"/><circle cx="14" cy="14" r="4" fill="currentColor"/></svg>Lumora</span>
+    <span class="lg l2"><svg viewBox="0 0 28 28" width="24" height="24"><path d="M3 22 14 4l11 18Z" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg>NOVAKORE</span>
+    <span class="lg l3">orbitly<svg viewBox="0 0 28 28" width="20" height="20"><circle cx="14" cy="14" r="5" fill="currentColor"/><ellipse cx="14" cy="14" rx="12" ry="5" fill="none" stroke="currentColor" stroke-width="1.800" transform="rotate(-30 14 14)"/></svg></span>
+    <span class="lg l4"><svg viewBox="0 0 28 28" width="24" height="24"><rect x="3" y="3" width="10" height="10" rx="2" fill="currentColor"/><rect x="15" y="15" width="10" height="10" rx="2" fill="currentColor"/><rect x="15" y="3" width="10" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Vantix</span>
+    <span class="lg l5">STRATA<sup>/ai</sup></span>
+    <span class="lg l6"><svg viewBox="0 0 28 28" width="24" height="24"><path d="M4 14c3-8 8-8 10 0s7 8 10 0" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>Halcyon</span>
+  </div></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="svc-wrap">
+    <div class="svc-left">
+      <div class="tag light"><i class="d"></i>Serviços</div>
+      <h2 class="h-lg" data-split>Serviços de IA de ponta a ponta</h2>
+      <p class="lead sm">Transformamos ideias vagas de IA em funcionalidades de produção em que os usuários confiam — combinando estratégia, design, engenharia e avaliação rigorosa.</p>
+      <a href="#contact" class="btn red magnetic"><span>Falar com um especialista</span></a>
+    </div>
+    <div class="svc-list">
+      <article class="glass svc" style="--i:0">
+        <span class="no">(01)</span><h3>Estratégia<br>e Mapeamento de IA</h3>
+        <p>Identificamos casos de uso de alto ROI e definimos um roadmap de IA realista e mensurável.</p>
+        <ul class="tags"><li>Descoberta com stakeholders</li><li>Modelo de valor e KPIs</li><li>Prontidão dos dados</li></ul>
+      </article>
+      <article class="glass svc" style="--i:1">
+        <span class="no">(02)</span><h3>Design e Engenharia<br>de Agentes</h3>
+        <p>Fluxos multiagente com ferramentas, memória e orquestração construídos na sua stack real.</p>
+        <ul class="tags"><li>Tool e function calling</li><li>RAG e camadas de memória</li><li>Arquitetura de prompts e fluxos</li></ul>
+      </article>
+      <article class="glass svc" style="--i:2">
+        <span class="no">(03)</span><h3>Avaliação<br>e Guardrails</h3>
+        <p>Evals automatizados, red-teaming e camadas de políticas que mantêm cada ação segura e alinhada à marca.</p>
+        <ul class="tags"><li>Evals e benchmarks</li><li>Revisão humana no loop</li><li>Trilhas de auditoria</li></ul>
+      </article>
+      <article class="glass svc" style="--i:3">
+        <span class="no">(04)</span><h3>Implantação<br>e Operações</h3>
+        <p>Colocamos em produção com observabilidade, controle de custos e um time de plantão.</p>
+        <ul class="tags"><li>CI/CD para prompts</li><li>Monitoramento de latência e custo</li><li>Melhoria contínua</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="sec-head"><div class="tag small"><i class="d"></i>Processo</div><h2 class="h-lg" data-split>Quatro sprints da ideia ao lançamento.</h2></div>
+  <div class="steps">
+    <i class="line"><b id="procLine"></b></i>
+    <div class="step glass" data-rv><span>01</span><h4>Descobrir</h4><p>Workshops, auditoria de dados e uma lista priorizada de oportunidades na primeira semana.</p><em>Semana 1</em></div>
+    <div class="step glass" data-rv><span>02</span><h4>Prototipar</h4><p>Um agente funcionando com seus dados, testado com usuários reais em poucos dias.</p><em>Semanas 2–3</em></div>
+    <div class="step glass" data-rv><span>03</span><h4>Validar</h4><p>Evals, guardrails e revisão de segurança até a qualidade ser mensurável.</p><em>Semanas 4–6</em></div>
+    <div class="step glass" data-rv><span>04</span><h4>Lançar</h4><p>Rollout em produção, observabilidade e uma entrega que seu time pode assumir.</p><em>Semanas 7–10</em></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="sec-head center"><div class="tag small"><i class="d"></i>Planos</div><h2 class="h-lg" data-split>Planos que crescem com a sua ambição.</h2></div>
+  <div class="plans">
+    <article class="glass plan" data-rv>
+      <h4>Spark</h4><p class="pd">Uma sprint focada para validar um único caso de uso de IA.</p>
+      <div class="price"><b>$4.9k</b><span>/ sprint</span></div>
+      <ul><li>1 caso de uso, 2 semanas</li><li>Protótipo funcional</li><li>Relatório de avaliação</li><li>Suporte assíncrono</li></ul>
+      <a href="#contact" class="btn ghost block magnetic"><span>Começar com Spark</span></a>
+    </article>
+    <article class="glass plan hot" data-rv>
+      <span class="badge">Mais popular</span>
+      <h4>Squad</h4><p class="pd">Um time de sprint de IA dedicado, integrado ao seu.</p>
+      <div class="price"><b>$12.5k</b><span>/ mês</span></div>
+      <ul><li>Estrategista + 2 engenheiros + designer</li><li>Implantação em produção</li><li>Guardrails e evals</li><li>Demos semanais, Slack compartilhado</li></ul>
+      <a href="#contact" class="btn red block magnetic"><span>Montar meu squad</span></a>
+    </article>
+    <article class="glass plan" data-rv>
+      <h4>Enterprise</h4><p class="pd">Programas multi-time com compliance e SLAs sob medida.</p>
+      <div class="price"><b>Sob medida</b><span>/ programa</span></div>
+      <ul><li>Vários squads em paralelo</li><li>SSO, VPC e logs de auditoria</li><li>Líder de sucesso dedicado</li><li>Plantão 24/7</li></ul>
+      <a href="#contact" class="btn ghost block magnetic"><span>Falar com vendas</span></a>
+    </article>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-wrap">
+    <div class="sec-head"><div class="tag small"><i class="d"></i>FAQ</div><h2 class="h-lg" data-split>Perguntas respondidas.</h2><p class="lead sm">Ainda com dúvidas? Escreva para hello@agentai.example e uma pessoa responde em até um dia.</p></div>
+    <div class="acc" id="acc">
+      <div class="it open"><button aria-expanded="true"><span>Em quanto tempo podemos começar?</span><i></i></button><div class="pn"><div><p>A maioria dos times começa em até 5 dias úteis. Fazemos uma call de descoberta de 60 minutos, fechamos um escopo enxuto e iniciamos a primeira sprint na hora.</p></div></div></div>
+      <div class="it"><button aria-expanded="false"><span>Vocês trabalham com a nossa stack atual?</span><i></i></button><div class="pn"><div><p>Sim. Nos conectamos à sua nuvem, data warehouse e ferramentas, sem exigir migração. Se você ainda não tem uma stack, ajudamos a escolher.</p></div></div></div>
+      <div class="it"><button aria-expanded="false"><span>Como vocês mantêm as respostas da IA seguras e confiáveis?</span><i></i></button><div class="pn"><div><p>Todo agente sai com evals automatizados, guardrails de políticas, checkpoints com revisão humana e trilha de auditoria completa de cada decisão.</p></div></div></div>
+      <div class="it"><button aria-expanded="false"><span>Quem é dono do código e dos modelos?</span><i></i></button><div class="pn"><div><p>Você. Todo o código, prompts, datasets e pesos ajustados são transferidos para a sua organização na entrega.</p></div></div></div>
+      <div class="it"><button aria-expanded="false"><span>Podemos pausar ou escalar o time?</span><i></i></button><div class="pn"><div><p>Os planos são mensais, sem fidelidade. Inclua engenheiros para um pico de lançamento ou pause entre sprints com uma semana de aviso.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="tag small"><i class="d"></i>Vamos conversar</div>
+  <h2 class="h-cta" data-split>Pronto para ativar seu time de sprint de IA?</h2>
+  <p class="lead">Conte o que você quer automatizar. Respondemos em 24 horas com plano, prazo e preço.</p>
+  <div class="btns c"><a href="mailto:hello@agentai.example" class="btn red lg magnetic"><span>Agendar uma call</span></a><a href="mailto:hello@agentai.example" class="btn ghost lg magnetic"><span>hello@agentai.example</span></a></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div><a href="#home" class="logo"><svg viewBox="0 0 32 24" width="26" height="20"><path fill="#ff2d1a" d="M1 12C1 5 6 1 12 1c3 0 5 1 6 3-2 1-3.500 4-3.500 8s1.500 7 3.500 8c-1 2-3 3-6 3C6 23 1 19 1 12Z"/><path fill="#ff2d1a" opacity=".85" d="M31 12c0 7-5 11-11 11-1.500 0-3-.3-4-.9 2.500-1.500 4-5 4-10.100s-1.500-8.600-4-10.100C17 1.300 18.500 1 20 1c6 0 11 4 11 11Z"/></svg><span>AgentAI</span></a><p>Uma agência orientada por IA que cria agentes, copilots e automações que parecem óbvios.</p></div>
+    <div><h5>Explorar</h5><a href="#services">Serviços</a><a href="#anatomy">Anatomia</a><a href="#works">Projetos</a><a href="#pricing">Planos</a></div>
+    <div><h5>Empresa</h5><a href="#about">Sobre</a><a href="#process">Processo</a><a href="#faq">FAQ</a><a href="#contact">Contato</a></div>
+    <div><h5>Fale com a gente</h5><a href="mailto:hello@agentai.example">hello@agentai.example</a><span>Montréal, Canadá</span></div>
+  </div>
+  <div class="foot-word" aria-hidden="true">AgentAI</div>
+  <div class="foot-bot"><span>© 2026 AgentAI</span><span class="disc">Conceito de design, marca fictícia.</span><a href="#home" data-cursor>Voltar ao topo ↑</a></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

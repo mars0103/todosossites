@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1.5})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://localhost:5174/milkymoo/',{waitUntil:'networkidle'}); await p.waitForTimeout(4000);
+await p.evaluate(()=>window.scrollTo(0,document.querySelector('#montar').offsetTop-72)); await p.waitForTimeout(800);
+const shot=async(n)=>{const r=await p.evaluate(()=>{const a=document.querySelector('#anchor-build').getBoundingClientRect();return {x:a.left,y:a.top,w:a.width,h:a.height}}); await p.screenshot({path:`D:/sites/_tools/out/mm-det-${n}.png`,clip:{x:r.x-80,y:r.y,width:r.w+160,height:r.h}});};
+await p.evaluate(()=>window.__mm.pickFlavor('holandesa',false)); await p.waitForTimeout(1800);
+await p.evaluate(()=>window.__mm.applyRecipe(window.__mm.S.flavor)); await p.waitForTimeout(6500);
+await shot('holandesa');
+await p.evaluate(()=>{const m=window.__mm; m.setStep(2); m.setTop('wafer',2); m.setTop('bolinhas',1); m.setTop('castanha',1); m.setTop('cacaupo',2)}); await p.waitForTimeout(3000);
+await shot('tops2');
+await p.evaluate(()=>{const m=window.__mm; m.pickFlavor('lolita',false)}); await p.waitForTimeout(500);
+await p.evaluate(()=>{const m=window.__mm; m.applyRecipe({calda:'morango',tops:{}}); }); await p.waitForTimeout(4500);
+await shot('lolita');
+console.log(JSON.stringify(errs));
+await b.close();

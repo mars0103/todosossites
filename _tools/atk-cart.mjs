@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://localhost:5173/atacadao/',{waitUntil:'networkidle'});
+await p.waitForFunction(()=>!document.querySelector('#enterBtn').disabled,null,{timeout:60000});
+await p.click('#enterBtn'); await p.waitForTimeout(2500);
+await p.evaluate(()=>window.__atacadao.fill(['arroz','cafe','refri','fralda','leite','cerveja','cerveja','chocolate','sabao','shampoo','detergente','papel','suco','biscoito']));
+await p.evaluate(()=>window.__atacadao.aimAt('arroz')); await p.waitForTimeout(1200);
+await p.screenshot({path:'out/atacadao-c1.png'});
+await p.evaluate(()=>window.__atacadao.aimAt('shampoo')); await p.waitForTimeout(1000);
+await p.screenshot({path:'out/atacadao-c2.png'});
+console.log(JSON.stringify(errs)); await b.close();

@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const mode=process.argv[2]||'d'; const [W,H]= mode==='m'?[390,844]:[1440,900];
+const b = await chromium.launch({ channel:'chrome', args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:mode==='m'?2:1,isMobile:mode==='m',hasTouch:mode==='m'})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:5174/pilao/'); await p.waitForTimeout(4500);
+const go=async(y,n)=>{await p.evaluate(y=>window.__pl.lenis.scrollTo(y,{immediate:true,force:true}),y);await p.waitForTimeout(1600);await p.screenshot({path:`out/pilao-${mode}-${n}.png`});};
+const top=await p.evaluate(()=>document.querySelector('.band').getBoundingClientRect().top+scrollY);
+await go(top-H*0.3,'band');
+const pt=await p.evaluate(()=>document.querySelector('.grid').getBoundingClientRect().top+scrollY);
+await go(pt-120,'prod'); await go(pt+H*0.7,'prod2');
+await go(1e6,'end');
+console.log('hscroll',await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth), errs.join('|')||'ok'); await b.close();

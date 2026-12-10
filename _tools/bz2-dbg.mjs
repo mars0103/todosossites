@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.on('pageerror', e => console.log('PE', e.message));
+await p.goto('http://localhost:5174/bauducco/'); await p.waitForTimeout(3500);
+await p.evaluate(()=>window.__bz.build.goStep(5));
+await p.waitForTimeout(500);
+await p.fill('#in-name','Matheus'); await p.waitForTimeout(500);
+await p.locator('#stage-pan').screenshot({path:'D:/sites/_tools/out/bz2-dbg.png'});console.log(await p.evaluate(()=>{const t=document.querySelector('#stage-pan .tag');return [t.getAttribute('style'),t.getAttribute('transform'),t.getBoundingClientRect().toJSON()]}));console.log(await p.evaluate(()=>[document.querySelectorAll('#stage-pan .tag').length, document.querySelector('#stage-pan .L-pkfront').innerHTML.length, document.querySelector('#in-name').value]));
+await b.close();

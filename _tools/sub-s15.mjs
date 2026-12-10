@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const M=process.argv[2]==='m';
+const b = await chromium.launch({ channel:'chrome' });
+const p = await (await b.newContext({viewport:M?{width:390,height:844}:{width:1440,height:900},deviceScaleFactor:M?2:1,hasTouch:M,isMobile:M})).newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://localhost:5174/subway/',{waitUntil:'networkidle'}); await p.evaluate(()=>localStorage.clear()); await p.reload({waitUntil:'networkidle'}); await p.waitForTimeout(1500);
+await p.evaluate(async()=>{ __sw.fast(6); const w=async(id)=>{await __sw.choose(id); while(__sw.busy) await new Promise(r=>setTimeout(r,50)); await new Promise(r=>setTimeout(r,500));};
+ await w('sub15'); document.querySelector('#b-toast').click(); await w('alho'); await w('pernil'); await w('cheddar'); await w('alface'); await w('tomate'); });
+await p.waitForTimeout(1500); await p.screenshot({path:`D:/sites/_tools/out/sub-${M?'m':'d'}-s15.png`});
+await b.close();

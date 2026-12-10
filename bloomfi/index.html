@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloomFi — Onde o dinheiro floresce</title>
+<meta name="description" content="USD Bloom: uma stablecoin com rendimento que faz seu capital crescer sem sair da paridade com o dólar. Conceito de design.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2326224A' d='M16 2c1 8 5 13 14 14-9 1-13 6-14 14-1-8-5-13-14-14 9-1 13-6 14-14z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body class="is-loading">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 32 32"><path d="M16 1c1.2 8.6 5.4 13.8 15 15-9.6 1.2-13.8 6.4-15 15-1.2-8.6-5.4-13.8-15-15C10.6 14.8 14.8 9.6 16 1z" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- PRELOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-coin"><span class="ld-face"></span><span class="ld-edge"></span><span class="ld-face b"></span><svg class="ld-star"><use href="#star"/></svg></div>
+  <div class="ld-count"><b id="ldNum">0</b><span>%</span></div>
+  <p>Plantando seu primeiro dólar…</p>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" aria-hidden="true"><i class="c-dot"></i><b class="c-ring"><span></span></b></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="BloomFi"><svg><use href="#star"/></svg><span>BloomFi</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#what">USD Bloom</a>
+    <a href="#coin">Anatomia</a>
+    <a href="#usecases">Negócios</a>
+    <a href="#yield">Tesouraria</a>
+    <a href="#usecases" data-tab="developers">Devs</a>
+    <a href="#join">Participe</a>
+  </nav>
+  <a class="btn btn-dark mag" href="#join"><span>Abrir BETA</span></a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-card" id="heroCard">
+    <canvas id="heroCanvas" aria-label="Colina 3D interativa de flores de lavanda com duas moedas gigantes" data-cursor="Arraste"></canvas>
+    <div class="hero-ui">
+      <svg class="hero-star"><use href="#star"/></svg>
+      <h1 data-split class="hero-title">Onde o dinheiro floresce</h1>
+      <p class="hero-p" data-fade>Um token estável programável, focado em utilidade, criado para acumular valor de forma nativa e se integrar sem atrito ao DeFi.</p>
+      <a class="btn btn-black mag" data-fade href="#join"><span>Experimente agora</span></a>
+    </div>
+    <div class="hero-hint" data-fade><i></i> Arraste uma moeda · mova o mouse</div>
+    <div class="hero-stats" data-fade>
+      <div><b data-count="8.4" data-dec="1" data-suf="%">0</b><span>APY médio</span></div>
+      <div><b data-count="1.2" data-dec="1" data-pre="$" data-suf="B">0</b><span>em reservas on-chain</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="what" id="what">
+  <div class="what-l">
+    <h2 data-split>O que é o USD Bloom?</h2>
+    <a class="btn btn-night mag" href="#coin"><span>Explorar agora</span></a>
+  </div>
+  <p class="what-p" data-split>O USD Bloom é uma stablecoin com rendimento que faz seu capital crescer sem sair da paridade com o dólar americano.</p>
+</section>
+
+<!-- 3 CARDS -->
+<section class="cards">
+  <article class="card card-light tilt" data-reveal>
+    <h3>Capital que cresce</h3>
+    <div class="flower-art" aria-hidden="true">
+      <svg viewBox="0 0 320 300" class="flower-svg">
+        <defs>
+          <radialGradient id="cg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#d9d6ff"/><stop offset=".55" stop-color="#8c8fd8"/><stop offset="1" stop-color="#4f509f"/></radialGradient>
+          <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98cf0"/><stop offset="1" stop-color="#6a49c8"/></linearGradient>
+        </defs>
+        <g class="hill"><ellipse cx="190" cy="318" rx="190" ry="54" fill="#4a3d92"/><ellipse cx="80" cy="304" rx="90" ry="30" fill="#6050b0"/><ellipse cx="300" cy="306" rx="70" ry="26" fill="#6a58bd"/></g>
+        <g class="coin-s"><ellipse cx="116" cy="256" rx="46" ry="30" fill="#3a3a85"/><ellipse cx="112" cy="250" rx="46" ry="30" fill="url(#cg)"/><ellipse cx="112" cy="250" rx="36" ry="22" fill="none" stroke="#e6e3ff" stroke-opacity=".5"/></g>
+        <g class="stem-g"><path d="M232 290 C 236 240, 228 190, 236 132" fill="none" stroke="#3c3a7a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M234 235 C 214 228, 206 214, 204 204 C 222 206, 232 218, 234 235z" fill="#4b4795"/>
+          <g class="bloom" transform="translate(236 128)">
+            <g fill="url(#pg)"><ellipse rx="9" ry="30" transform="rotate(-80) translate(0 -26)"/><ellipse rx="9" ry="30" transform="rotate(-55) translate(0 -26)"/><ellipse rx="9" ry="30" transform="rotate(-30) translate(0 -26)"/><ellipse rx="9" ry="30" transform="rotate(-5) translate(0 -26)"/><ellipse rx="9" ry="30" transform="rotate(20) translate(0 -26)"/><ellipse rx="9" ry="30" transform="rotate(45) translate(0 -26)"/><ellipse rx="9" ry="30" transform="rotate(70) translate(0 -26)"/></g>
+            <circle r="15" fill="#6b3a2c"/><circle r="15" fill="#c9824f" opacity=".5" cx="-3" cy="-3"/>
+          </g></g>
+      </svg>
+    </div>
+    <div class="card-foot">
+      <p>Ganhe renda passiva enquanto suas stablecoins são aplicadas em protocolos DeFi de alto desempenho.</p>
+      <div class="chip"><b data-count="8.4" data-dec="1" data-suf="%">0</b> APY</div>
+    </div>
+  </article>
+
+  <article class="card card-night tilt" data-reveal>
+    <h3>Sempre líquido,<br>sempre estável</h3>
+    <div class="liq">
+      <div class="liq-row"><span>Resgatar</span><b id="liqAmt">$12,400</b></div>
+      <button class="liq-btn mag" id="liqBtn" type="button"><span>Resgate instantâneo</span><svg><use href="#arrow"/></svg></button>
+      <div class="liq-bar"><i id="liqFill"></i></div>
+      <div class="liq-note" id="liqNote">Pronto · sem carência</div>
+    </div>
+    <div class="card-foot"><p>Mantenha a paridade total com o dólar e acesso instantâneo aos seus fundos, sem carência nem espera.</p></div>
+  </article>
+
+  <article class="card card-night tilt" data-reveal>
+    <h3>100%<br>no piloto automático</h3>
+    <ul class="auto">
+      <li><span>Rebalanceamento</span><i class="sw"></i></li>
+      <li><span>Colheita de recompensas</span><i class="sw"></i></li>
+      <li><span>Juros compostos automáticos</span><i class="sw"></i></li>
+      <li><span>Gas e resgates</span><i class="sw"></i></li>
+    </ul>
+    <div class="card-foot"><p>Sem gerenciar estratégias manualmente. O USD Bloom trabalha por você em segundo plano.</p></div>
+  </article>
+</section>
+
+<!-- BACKED BY -->
+<section class="backed">
+  <p>Apoiado pelas melhores empresas<br>e anjos visionários.</p>
+  <div class="marquee"><div class="mq-track">
+    <span class="lg lg1"><b>◆</b> Fundamental Labs</span><span class="lg lg2">KUMO<i>CAP</i></span><span class="lg lg3">|||NORTHGATE</span><span class="lg lg4">NxVale</span><span class="lg lg5">Matterform<small>labs</small></span><span class="lg lg6">▲ Halcyon</span><span class="lg lg7">orbitly</span><span class="lg lg8">STELLAR<i>GROVE</i></span>
+    <span class="lg lg1"><b>◆</b> Fundamental Labs</span><span class="lg lg2">KUMO<i>CAP</i></span><span class="lg lg3">|||NORTHGATE</span><span class="lg lg4">NxVale</span><span class="lg lg5">Matterform<small>labs</small></span><span class="lg lg6">▲ Halcyon</span><span class="lg lg7">orbitly</span><span class="lg lg8">STELLAR<i>GROVE</i></span>
+  </div></div>
+</section>
+
+<!-- ANATOMY (3D exploded coin, pinned) -->
+<section class="coin-sec" id="coin">
+  <div class="coin-wrap" id="coinWrap">
+    <canvas id="coinCanvas" aria-label="Vista explodida interativa da moeda USD Bloom" data-cursor="Arraste"></canvas>
+    <div class="coin-labels"></div>
+    <div class="coin-head">
+      <span class="eyebrow">Anatomia de uma moeda</span>
+      <h2>Cinco camadas.<br>Zero esforço.</h2>
+      <p>Role para desmontar a moeda. Passe o mouse numa camada para inspecionar, clique para aproximar, arraste para girar.</p>
+    </div>
+    <aside class="coin-card" aria-live="polite">
+      <span class="idx">01 / 05</span>
+      <h4>Passe o mouse numa camada</h4>
+      <p>Cada camada do USD Bloom cumpre uma função. Explore uma a uma.</p>
+      <div class="m"><b>—</b><span>métrica</span></div>
+    </aside>
+    <div class="coin-ctl">
+      <button class="btn btn-glass mag" id="coinToggle" type="button"><span id="coinToggleTx">Desmontar</span></button>
+      <div class="coin-prog"><i id="coinProg"></i></div>
+    </div>
+    <div class="coin-hint"><i></i> role · arraste · clique</div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="uc" id="usecases">
+  <div class="uc-l">
+    <span class="eyebrow dark">USD Bloom em ação</span>
+    <h2 data-split>Casos de uso</h2>
+    <p data-fade>O USD Bloom atende desenvolvedores, empresas e tesourarias que buscam integrações de stablecoin seguras e rentáveis.</p>
+    <div class="uc-tabs" role="tablist">
+      <button role="tab" class="on" data-tab="business"><i>01</i>Negócios<svg><use href="#arrow"/></svg></button>
+      <button role="tab" data-tab="developers"><i>02</i>Desenvolvedores<svg><use href="#arrow"/></svg></button>
+      <button role="tab" data-tab="treasuries"><i>03</i>Tesourarias<svg><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+  <div class="uc-card" id="ucCard" data-cursor="Explore">
+    <div class="uc-text" id="ucText">
+      <h3 id="ucTitle">Negócios</h3>
+      <p id="ucDesc">Aumente o engajamento oferecendo o USD Bloom, uma stablecoin segura lastreada em moeda fiduciária e com alto rendimento, para seus clientes ganharem sem esforço na sua plataforma.</p>
+      <ul class="uc-metrics" id="ucMetrics"></ul>
+      <a class="more mag" href="#join"><i><svg><use href="#arrow"/></svg></i><span>Saiba mais</span></a>
+    </div>
+    <pre class="uc-code" id="ucCode" aria-hidden="true"></pre>
+    <canvas id="templeCanvas" aria-label="Templo grego lavanda em 3D"></canvas>
+  </div>
+</section>
+
+<!-- YIELD CALCULATOR -->
+<section class="yield" id="yield">
+  <div class="yield-card">
+    <div class="y-l">
+      <span class="eyebrow">Jardim de rendimento</span>
+      <h2 data-split>Veja seu capital florescer.</h2>
+      <div class="ctl">
+        <label><span>Valor</span><output id="outAmt">$10,000</output></label>
+        <input type="range" id="inAmt" min="500" max="250000" step="500" value="10000">
+      </div>
+      <div class="ctl">
+        <label><span>Prazo</span><output id="outTerm">2 anos</output></label>
+        <input type="range" id="inTerm" min="1" max="60" step="1" value="24">
+      </div>
+      <div class="y-out">
+        <div><span>Saldo projetado</span><b id="rBal">$0</b></div>
+        <div><span>Rendimento obtido</span><b id="rEarn">$0</b></div>
+        <div><span>Poupança bancária (0,4%)</span><b id="rBank" class="mute">$0</b></div>
+      </div>
+      <p class="fine">Projeção ilustrativa com APY constante de 8,4%, capitalizado mensalmente. Não é garantia.</p>
+    </div>
+    <div class="y-r"><canvas id="yChart" aria-label="Gráfico de crescimento em forma de planta"></canvas><div class="y-tag" id="yTag">Mês 24</div></div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="road" id="roadmap">
+  <div class="road-h"><span class="eyebrow dark">Roadmap</span><h2 data-split>Da semente à copa.</h2></div>
+  <div class="tl" id="tl">
+    <div class="tl-line"><i id="tlFill"></i></div>
+    <div class="tl-item done"><span class="tl-d"></span><em>T4 2025</em><h4>Gênese</h4><p>Testnet, primeiras auditorias e o motor de paridade validado em mercados simulados.</p></div>
+    <div class="tl-item done"><span class="tl-d"></span><em>T1 2026</em><h4>Beta privado</h4><p>1.200 primeiros jardineiros, custodiantes homologados e as primeiras estratégias de rendimento.</p></div>
+    <div class="tl-item done"><span class="tl-d"></span><em>T2 2026</em><h4>Mainnet</h4><p>Lançamento público, prova de reservas on-chain e resgates instantâneos.</p></div>
+    <div class="tl-item now"><span class="tl-d"></span><em>T4 2026 · agora</em><h4>Multi-chain</h4><p>USD Bloom nativo em 5 redes com um cofre de liquidez unificado.</p></div>
+    <div class="tl-item"><span class="tl-d"></span><em>2027</em><h4>Bloom DAO</h4><p>Estratégias governadas pela comunidade, cofres de tesouraria e programa de bolsas para devs.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-l"><span class="eyebrow dark">Perguntas frequentes</span><h2 data-split>Boas perguntas.</h2><p data-fade>Não achou o que procurava? Escreva para <a href="#join">hello@bloomfi.example</a></p></div>
+  <div class="acc" id="acc">
+    <div class="acc-i open"><button><span>Como o USD Bloom mantém a paridade?</span><i></i></button><div class="acc-b"><div><p>Cada token é lastreado 1 para 1 em dinheiro e títulos curtos do Tesouro americano mantidos em custodiantes regulados. As reservas são atestadas on-chain e qualquer pessoa pode resgatar ao par.</p></div></div></div>
+    <div class="acc-i"><button><span>De onde vem o rendimento?</span><i></i></button><div class="acc-b"><div><p>O motor de rendimento aloca parte das reservas em estratégias auditadas de empréstimo e liquidez DeFi, colhe as recompensas e as reinveste automaticamente no seu saldo.</p></div></div></div>
+    <div class="acc-i"><button><span>Posso resgatar a qualquer momento?</span><i></i></button><div class="acc-b"><div><p>Sim. Um cofre de liquidez com reservas ociosas mantém os resgates instantâneos, sem carência, sem fila e sem valor mínimo.</p></div></div></div>
+    <div class="acc-i"><button><span>Preciso gerenciar alguma coisa?</span><i></i></button><div class="acc-b"><div><p>Não. Rebalanceamento, resgate de recompensas e juros compostos acontecem em segundo plano. Você guarda o token e o saldo cresce.</p></div></div></div>
+    <div class="acc-i"><button><span>Está disponível no meu país?</span><i></i></button><div class="acc-b"><div><p>Este é um conceito de design com marca fictícia, então nada aqui está disponível em lugar nenhum. Se estivesse, a disponibilidade seguiria a regulação local.</p></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="join">
+  <div class="cta-card" id="ctaCard">
+    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+    <svg class="cta-star"><use href="#star"/></svg>
+    <h2 data-split>Plante seu primeiro dólar.</h2>
+    <p>Entre na lista de espera do beta e seja o primeiro a ver seu dinheiro crescer.</p>
+    <form class="mail" id="mailForm" novalidate>
+      <input type="email" id="mailIn" placeholder="voce@email.com" aria-label="E-mail" required>
+      <button class="btn btn-lav mag" type="submit"><span>Entrar na lista</span></button>
+    </form>
+    <p class="mail-msg" id="mailMsg" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="logo" href="#top"><svg><use href="#star"/></svg><span>BloomFi</span></a>
+    <div class="foot-cols">
+      <div><h5>Produto</h5><a href="#what">USD Bloom</a><a href="#coin">Anatomia</a><a href="#yield">Calculadora</a></div>
+      <div><h5>Casos de uso</h5><a href="#usecases">Negócios</a><a href="#usecases">Desenvolvedores</a><a href="#usecases">Tesourarias</a></div>
+      <div><h5>Empresa</h5><a href="#roadmap">Roadmap</a><a href="#faq">Perguntas</a><a href="#join">Participe</a></div>
+    </div>
+  </div>
+  <p class="disc">Conceito de design, marca fictícia; não é oferta financeira.</p>
+  <div class="foot-bot"><span>© 2026 BloomFi (conceito)</span><span>Feito com Three.js</span></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

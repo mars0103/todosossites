@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monte o seu panettone em 3D · Site conceito Bauducco</title>
+<meta name="description" content="Site conceito: monte a sua mesa de Natal com produtos reais da Bauducco, do panettone ao wafer. Sem vínculo oficial com a Bauducco.">
+<meta name="theme-color" content="#DB1016">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23DB1016'/%3E%3Cpath d='M16 7c5 0 8 4 8 9v7H8v-7c0-5 3-9 8-9z' fill='%23F9B81C'/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/fonts/Manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style3d.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+
+<div id="pre" aria-hidden="true">
+  <div class="pre-in"><img class="logo-w" src="assets/bauducco-logo.svg" alt="" width="240" height="84"><span class="pre-bar"><i id="pre-i"></i></span><span class="pre-count"><b id="pre-n">0</b></span></div>
+</div>
+
+<a class="skip" href="#montar">Pular para o montador</a>
+
+<header id="top">
+  <a class="brand" href="#hero" aria-label="Bauducco, site conceito, início"><img src="assets/bauducco-logo.svg" alt="Bauducco" width="138" height="48"></a>
+  <nav aria-label="Principal">
+    <a href="#montar">Monte o seu</a>
+    <a href="#classicos">Clássicos</a>
+    <a href="#mesa">Minha mesa</a>
+    <a href="#historia">História</a>
+  </nav>
+  <a class="bag" href="#mesa" aria-label="Ver a minha mesa"><span>Minha mesa</span><b id="bag-n">0</b></a>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="hero" aria-label="Início">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="eyebrow">Natal Bauducco · novembro, época de panettone</p>
+      <h1><span class="ln"><i>Monte o seu</i></span><span class="ln"><i>panettone.</i></span></h1>
+      <p class="hero-p">Massa, recheio, cobertura, toque final e caixa com a arte da Bauducco. Gire em 3D, corte ao meio e veja o miolo, com o total em tempo real.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#montar">Começar a montar</a>
+        <button type="button" class="btn btn-ghost" id="hero-surprise">Surpreenda-me</button>
+      </div>
+    </div>
+    <div class="hero-stage" id="hero-stage" aria-hidden="true">
+      <div class="hero-glow"></div>
+      <div class="hero-floor"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-t">
+  <span>Fermentação natural</span><em>✦</em><span>Panettone</span><em>✦</em><span>Chocottone</span><em>✦</em><span>Pandoro</span><em>✦</em><span>Wafer</span><em>✦</em><span>Cookies</span><em>✦</em>
+  <span>Fermentação natural</span><em>✦</em><span>Panettone</span><em>✦</em><span>Chocottone</span><em>✦</em><span>Pandoro</span><em>✦</em><span>Wafer</span><em>✦</em><span>Cookies</span><em>✦</em>
+</div></div>
+
+<!-- MONTADOR 3D -->
+<section id="montar" aria-labelledby="mt-h">
+  <div class="wrap">
+    <header class="b-head">
+      <p class="eyebrow dark">Monte o seu panettone</p>
+      <h2 id="mt-h">Do seu jeito, em 3D.</h2>
+    </header>
+    <div class="presets" id="presets" role="group" aria-label="Clássicos Bauducco"></div>
+    <div class="b-grid">
+      <div class="b-stage" id="b-stage">
+        <div class="stage3d" id="stage3d">
+          <div class="s3-bg" aria-hidden="true"></div>
+          <div class="s3-canvas" id="s3-canvas"></div>
+          <div class="s3-load" id="s3-load"><i></i><span>Preparando o forno</span></div>
+          <img class="s3-fallback" id="s3-fb" src="img/1147.webp" alt="Panettone Bauducco" hidden>
+          <div class="chip chip-p" id="chip-p"><small>Total</small><b id="chip-price">R$ 0,00</b></div>
+          <div class="chip chip-n" id="chip-name"><small>Seu panettone</small><b id="chip-t">Tradicional</b></div>
+          <p class="s3-hint" id="s3-hint">Arraste para girar</p>
+        </div>
+        <div class="stage-tools">
+          <button type="button" class="tbtn" id="btn-cut" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M7 7a2.5 2.5 0 1 0 0 .01M17 17a2.5 2.5 0 1 0 0 .01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cortar</span></button>
+          <button type="button" class="tbtn" id="btn-box" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-4 8 4v9l-8 3-8-3zM4 9l8 4 8-4M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Fechar a caixa</span></button>
+          <button type="button" class="tbtn" id="btn-surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.5l-4.3 3.8L17 19l-5-3-5 3 1.3-5.7L4 9.5l5.8-.9z" fill="currentColor"/></svg><span>Surpreenda-me</span></button>
+        </div>
+      </div>
+
+      <div class="b-panel" id="panel">
+        <ol class="b-steps" id="b-steps" aria-label="Passos"></ol>
+        <div class="b-body" id="b-body"></div>
+        <div class="b-nav" id="b-nav">
+          <button type="button" class="btn btn-line" id="b-back">Voltar</button>
+          <button type="button" class="btn btn-red" id="b-next">Seguir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSICOS -->
+<section id="classicos" aria-labelledby="cl-h">
+  <div class="wrap">
+    <header class="b-head row">
+      <div><p class="eyebrow">Atalho</p><h2 id="cl-h">Os clássicos de Natal.</h2><p class="lead">Embalagens reais da Bauducco, direto da vitrine. Coloque na mesa ou use como ponto de partida.</p></div>
+      <div class="car-ctl"><button type="button" id="car-prev" aria-label="Anterior">&lsaquo;</button><button type="button" id="car-next" aria-label="Próximo">&rsaquo;</button></div>
+    </header>
+  </div>
+  <div class="car" id="car" tabindex="0" aria-label="Clássicos de Natal, role para o lado"></div>
+</section>
+
+<!-- MINHA MESA -->
+<section id="mesa" aria-labelledby="ms-h">
+  <div class="wrap">
+    <header class="b-head">
+      <p class="eyebrow dark">Minha mesa</p>
+      <h2 id="ms-h">Tudo junto, na mesa de Natal.</h2>
+    </header>
+    <div class="b-grid">
+      <div class="b-stage">
+        <div class="scene" id="scene">
+          <div class="scene-bg" aria-hidden="true"></div>
+          <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+          <div class="scene-table" aria-hidden="true"></div>
+          <div class="scene-items" id="scene-items"></div>
+          <div class="scene-empty" id="scene-empty"><b>Sua mesa está vazia</b><span>Monte um panettone ou coloque um clássico na mesa.</span></div>
+          <div class="chip chip-n" id="chip-n"><small>Itens</small><b>0</b></div>
+          <div class="chip chip-p" id="chip-p2"><small>Total</small><b id="chip-price2">R$ 0,00</b></div>
+          <div class="scene-note" id="scene-note" hidden></div>
+        </div>
+        <div class="stage-tools"><button type="button" class="tbtn" id="btn-clear" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Limpar mesa</button></div>
+      </div>
+      <div class="b-panel mesa-panel" id="mesa-panel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia" aria-labelledby="his-h">
+  <div class="wrap">
+    <p class="eyebrow">História</p>
+    <h2 id="his-h">Uma doceria no Brás, um país inteiro à mesa.</h2>
+    <ol class="tl">
+      <li class="tl-i"><span class="yr" aria-hidden="true">1952</span><div><h3>A primeira doceria</h3><p>O imigrante italiano Carlo Bauducco abre uma pequena doceria no bairro do Brás, em São Paulo.</p></div></li>
+      <li class="tl-i"><span class="yr" aria-hidden="true">1962</span><div><h3>Cerca de dez anos depois</h3><p>A fábrica de Guarulhos começa a produzir panettone em escala industrial, e o doce de Natal chega a mais mesas.</p></div></li>
+      <li class="tl-i"><span class="yr" aria-hidden="true">Hoje</span><div><h3>Mais de cem produtos</h3><p>Panettones, wafers, biscoitos e bolinhos, com fábricas em Guarulhos e em Extrema, e exportação para vários países.</p></div></li>
+    </ol>
+    <p class="src">Fatos conforme a Wikipédia (verbete Bauducco). Texto de conceito, sem validação da empresa.</p>
+  </div>
+</section>
+</main>
+
+<footer id="foot">
+  <div class="wrap foot-in">
+    <div><img class="logo-w" src="assets/bauducco-logo.svg" alt="Bauducco" width="190" height="66"><p>Site conceito, sem vínculo oficial com a Bauducco.</p></div>
+    <div class="foot-r"><a href="#hero">Voltar ao topo</a><button type="button" id="cred-b" class="lnk">Créditos</button></div>
+  </div>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mod-h" hidden>
+  <div class="mod-bd" data-close></div>
+  <div class="mod-card" tabindex="-1">
+    <button type="button" class="mod-x" data-close aria-label="Fechar créditos">Fechar</button>
+    <h2 id="mod-h">Créditos</h2>
+    <p>Projeto conceitual pessoal, sem fins comerciais e sem vínculo oficial com a Bauducco. Nenhum pedido real é feito.</p>
+    <h3>Logo e fotos de produtos</h3>
+    <p>O logotipo e as fotos das embalagens vêm do site oficial <a href="https://www.bauducco.com.br" target="_blank" rel="noopener">bauducco.com.br</a> e pertencem à Bauducco. Foram recortadas e redimensionadas apenas para este conceito, com uso autorizado pelo autor do projeto para fins de demonstração.</p>
+    <h3>Produtos e preços</h3>
+    <p>Nomes, pesos e preços foram lidos do catálogo público da loja em 11/11/2026 e podem mudar. Descrições curtas escritas para este conceito.</p>
+    <h3>História</h3>
+    <p>Fatos do verbete Bauducco da Wikipédia, conferidos apenas nessa fonte.</p>
+    <h3>Panettone 3D</h3>
+    <p>Modelo 3D feito para este projeto em Three.js. As texturas da casca, do papel-forma e do miolo, os ingredientes e a arte da caixa derivam de fotos reais publicadas em bauducco.com.br (propriedade da Bauducco). Não há modelo 3D de terceiros.</p>
+    <h3>Tipografia e código</h3>
+    <p>Manrope (SIL Open Font License). GSAP, Lenis e Three.js (licenças livres).</p>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

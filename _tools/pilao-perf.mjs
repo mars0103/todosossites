@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const mode=process.argv[2]||'d'; const [W,H]= mode==='m'?[390,844]:[1440,900];
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-gpu'] });
+const p = await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:mode==='m'?2:1})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:5174/pilao/?fps=1'); await p.waitForTimeout(5000);
+console.log('gl', await p.evaluate(()=>{const c=document.createElement('canvas').getContext('webgl');const e=c.getExtension('WEBGL_debug_renderer_info');return c.getParameter(e.UNMASKED_RENDERER_WEBGL)}));
+const cdp = await p.context().newCDPSession(p); await cdp.send('Performance.enable');
+const m0 = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
+await p.evaluate(()=>{ window.__ft=[]; let l=performance.now(); const f=t=>{window.__ft.push(t-l); l=t; requestAnimationFrame(f)}; requestAnimationFrame(f);
+  const st=window.__pl.tl.scrollTrigger; window.__pl.lenis.scrollTo(st.end,{duration:24,easing:t=>t,lock:false}); });
+await p.waitForTimeout(24800);
+const ft = await p.evaluate(()=>window.__ft.slice(5));
+const m1 = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
+ft.sort((a,b)=>a-b); const avg=ft.reduce((a,b)=>a+b,0)/ft.length;
+console.log(mode,`frames=${ft.length} avg=${avg.toFixed(1)} p50=${ft[ft.length>>1].toFixed(1)} p95=${ft[Math.floor(ft.length*.95)].toFixed(1)} p99=${ft[Math.floor(ft.length*.99)].toFixed(1)} max=${ft[ft.length-1].toFixed(1)} >20ms=${ft.filter(x=>x>20).length}`);
+console.log('layouts',m1.LayoutCount-m0.LayoutCount,'recalcs',m1.RecalcStyleCount-m0.RecalcStyleCount,'dpr',await p.evaluate(()=>window.__pl.stage.dpr),errs);
+await b.close();

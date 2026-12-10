@@ -1,0 +1,422 @@
+/* Gov.br Fácil (conceito). Vanilla JS. Sem coleta de dados: só localStorage de preferências/checklists. */
+(function () {
+  const G = window.GOV, S = window.GOVSEARCH;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const main = $('#main');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- storage seguro ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('govc:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('govc:' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+  };
+
+  /* ---------- ícones ---------- */
+  const P = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>',
+    check: '<path d="M5 12.5l5 5 9-10.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M14.6 9.3c-.6-.8-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1 1.7 2.7 2c1.7.3 2.7.9 2.7 2.1s-1.1 2-2.7 2c-1.2 0-2.2-.5-2.8-1.4M12 6v2M12 16v2"/>',
+    pin: '<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    file: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    building: '<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',
+    bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+    route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+    plane: '<path d="M3 11l18-8-8 18-2-8z"/><path d="M11 13l10-10"/>',
+    car: '<path d="M5 16V12l2-5h10l2 5v4M3 16h18M7 16v2M17 16v2"/><circle cx="8" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/>',
+    briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+    umbrella: '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+    coins: '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3M3 12v5c0 1.7 2.7 3 6 3 3.3 0 6-1.3 6-3M21 12c0 1.7-2.7 3-6 3s-6-1.3-6-3 2.7-3 6-3 6 1.3 6 3z"/>',
+    id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M15 10h3M15 14h3"/>',
+    store: '<path d="M4 9l1-5h14l1 5a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 9zM5 12v8h14v-8"/>',
+    heart: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+    scroll: '<path d="M7 3h10a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-1h3"/><path d="M5 17V5a2 2 0 0 1 2-2M10 8h6M10 12h6"/>',
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'
+  };
+  const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.file}</svg>`;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- ilustrações (SVG próprio, sem pessoas) ---------- */
+  const ART = {
+    baby: `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Berço com estrelas"><rect width="320" height="200" fill="#DBE8FB"/><circle cx="262" cy="52" r="26" fill="#FFCD07"/><circle cx="272" cy="46" r="22" fill="#DBE8FB"/><path d="M52 40l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z" fill="#FFCD07"/><path d="M118 28l2.5 5.5 6 .6-4.6 4 1.5 6-5.4-3.2-5.4 3.2 1.500-6-4.600-4 6-.6z" fill="#1351B4"/><rect x="54" y="150" width="212" height="10" rx="5" fill="#071D41"/><rect x="72" y="150" width="8" height="26" rx="4" fill="#071D41"/><rect x="240" y="150" width="8" height="26" rx="4" fill="#071D41"/><rect x="62" y="82" width="196" height="12" rx="6" fill="#1351B4"/><g fill="#1351B4"><rect x="76" y="90" width="7" height="62" rx="3"/><rect x="104" y="90" width="7" height="62" rx="3"/><rect x="132" y="90" width="7" height="62" rx="3"/><rect x="160" y="90" width="7" height="62" rx="3"/><rect x="188" y="90" width="7" height="62" rx="3"/><rect x="216" y="90" width="7" height="62" rx="3"/><rect x="244" y="90" width="7" height="62" rx="3"/></g><path d="M62 128h196v22H62z" fill="#FFCD07"/><path d="M62 128q24 -14 48 0t48 0 48 0 48 0" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/><circle cx="160" cy="118" r="20" fill="#F6C9A0"/><path d="M148 114q4-4 8 0M164 114q4-4 8 0" stroke="#071D41" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M154 124q6 5 12 0" stroke="#071D41" stroke-width="2.500" fill="none" stroke-linecap="round"/></svg>`,
+    work: `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Pasta de trabalho"><rect width="320" height="200" fill="#E3F5E1"/><circle cx="52" cy="48" r="30" fill="#FFCD07"/><rect x="216" y="30" width="64" height="72" rx="8" fill="#fff"/><rect x="216" y="30" width="64" height="18" rx="8" fill="#1351B4"/><g fill="#C5CBD6"><rect x="226" y="58" width="12" height="10" rx="2"/><rect x="244" y="58" width="12" height="10" rx="2"/><rect x="262" y="58" width="12" height="10" rx="2"/><rect x="226" y="76" width="12" height="10" rx="2"/></g><rect x="244" y="76" width="12" height="10" rx="2" fill="#168821"/><path d="M130 76V58a8 8 0 0 1 8-8h44a8 8 0 0 1 8 8v18" fill="none" stroke="#071D41" stroke-width="10" stroke-linecap="round"/><rect x="74" y="72" width="172" height="104" rx="16" fill="#168821"/><rect x="74" y="72" width="172" height="46" rx="16" fill="#0C4F13"/><rect x="74" y="104" width="172" height="14" fill="#0C4F13"/><rect x="144" y="104" width="32" height="26" rx="6" fill="#FFCD07"/><rect x="154" y="112" width="12" height="10" rx="3" fill="#071D41"/></svg>`,
+    docs: `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Documento e lupa"><rect width="320" height="200" fill="#FDE0DB"/><rect x="62" y="38" width="164" height="112" rx="14" fill="#fff" transform="rotate(-6 144 94)"/><rect x="80" y="52" width="164" height="112" rx="14" fill="#fff"/><rect x="80" y="52" width="164" height="30" rx="14" fill="#1351B4"/><rect x="80" y="68" width="164" height="14" fill="#1351B4"/><circle cx="116" cy="112" r="16" fill="#DBE8FB"/><path d="M96 144c3-14 37-14 40 0z" fill="#1351B4"/><g fill="#C5CBD6"><rect x="150" y="98" width="68" height="8" rx="4"/><rect x="150" y="116" width="52" height="8" rx="4"/><rect x="150" y="134" width="60" height="8" rx="4"/></g><circle cx="232" cy="136" r="30" fill="none" stroke="#071D41" stroke-width="9"/><path d="M254 158l28 26" stroke="#071D41" stroke-width="11" stroke-linecap="round"/><path d="M220 130q6-10 18-8" stroke="#FFCD07" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+    shop: `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Loja com toldo"><rect width="320" height="200" fill="#FFF3BF"/><circle cx="268" cy="44" r="22" fill="#FFCD07"/><rect x="48" y="86" width="224" height="92" fill="#fff"/><rect x="48" y="172" width="224" height="10" fill="#071D41"/><path d="M36 50h248l16 36H20z" fill="#1351B4"/><g fill="#fff"><path d="M60 50h28l-4 36H52z"/><path d="M116 50h28l-1 36h-28z"/><path d="M172 50h28l2 36h-28z"/><path d="M228 50h28l6 36h-28z"/></g><path d="M20 86q20 20 40 0t40 0 40 0 40 0 40 0 40 0" fill="#1351B4"/><rect x="72" y="106" width="80" height="56" rx="6" fill="#DBE8FB"/><path d="M82 150l22-22 16 14 24-28" stroke="#1351B4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="106" width="64" height="76" rx="6" fill="#168821"/><circle cx="196" cy="146" r="4" fill="#FFCD07"/><rect x="206" y="62" width="0" height="0"/></svg>`,
+    retire: `<svg class="art" viewBox="0 0 320 200" role="img" aria-label="Poltrona sob o sol"><rect width="320" height="200" fill="#DBE8FB"/><circle cx="244" cy="62" r="34" fill="#FFCD07"/><g stroke="#FFCD07" stroke-width="6" stroke-linecap="round"><path d="M244 12v10M244 102v10M194 62h10M284 62h10M208 26l7 7M273 91l7 7M280 26l-7 7"/></g><path d="M0 168q80-30 160-8t160-10v50H0z" fill="#168821"/><path d="M0 184q80-22 160-4t160-8v28H0z" fill="#0C4F13"/><path d="M74 90q4-30 38-30h8q26 0 30 32v54H74z" fill="#071D41"/><rect x="66" y="108" width="100" height="34" rx="12" fill="#1351B4"/><rect x="60" y="86" width="22" height="64" rx="11" fill="#0C326F"/><rect x="150" y="96" width="22" height="54" rx="11" fill="#0C326F"/><rect x="76" y="96" width="76" height="28" rx="10" fill="#2F6FD6"/><rect x="74" y="150" width="8" height="18" rx="3" fill="#071D41"/><rect x="152" y="150" width="8" height="18" rx="3" fill="#071D41"/><path d="M208 138c4-10 14-10 18 0v28h-18z" fill="#fff"/><path d="M200 138h34l-6-14h-22z" fill="#E52207"/></svg>`
+  };
+
+  /* ---------- utilidades ---------- */
+  const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2400); };
+  const svc = (id) => S.svcById(id), sit = (id) => S.sitById(id);
+  const domain = (u) => { try { return new URL(u).hostname; } catch (e) { return u; } };
+  const isEx = (h) => /^https?:/.test(h);
+
+  /* ---------- BUSCA (componente) ---------- */
+  function createSearch(host, opts = {}) {
+    const uid = 'sb' + Math.random().toString(36).slice(2, 7);
+    host.innerHTML = `
+      <div class="search">
+        <div class="sbox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P.search}</svg>
+          <input id="${uid}-in" type="text" role="combobox" aria-expanded="false" aria-controls="${uid}-ls" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="O que você precisa resolver?" placeholder="Ex.: perdi minha CNH, quero me aposentar…">
+          <kbd aria-hidden="true">/</kbd>
+          <button class="sbtn" type="button" aria-label="Buscar">Buscar ${ic('arrow')}</button>
+        </div>
+        <div class="panel" id="${uid}-ls" role="listbox" aria-label="Resultados" hidden></div>
+        <p class="sr" id="${uid}-live" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>
+      </div>`;
+    const input = $('input', host), panel = $('.panel', host), live = $('.sr', host);
+    let items = [], idx = -1;
+
+    function optHTML(it, i) {
+      return `<a class="opt" id="${uid}-o${i}" role="option" aria-selected="false" href="${esc(it.href)}" ${it.ext ? 'target="_blank" rel="noopener noreferrer"' : 'data-vt'} data-i="${i}">
+        <span class="oi">${ic(it.icon)}</span><span><b>${esc(it.title)}</b><small>${esc(it.sub || '')}</small></span><span class="go">${ic(it.ext ? 'external' : 'chev')}</span></a>`;
+    }
+    function render(q) {
+      items = []; let html = '';
+      const grp = (label, arr) => { if (!arr.length) return; html += `<div class="grp" role="group" aria-label="${label}"><h4>${label}</h4>`; arr.forEach((it) => { html += optHTML(it, items.length); items.push(it); }); html += '</div>'; };
+      if (!q.trim()) {
+        const pop = G.POPULARES.slice(0, 5).map((id) => { const s = svc(id); return { title: s.nome, sub: `${s.custo} · ${s.demora}`, href: `#/servico/${id}`, icon: s.icon }; });
+        const sits = G.SITUACOES.map((s) => ({ title: s.nome, sub: s.intro, href: `#/situacao/${s.id}`, icon: 'route' }));
+        grp('Mais procurados', pop); grp('Momentos de vida', sits);
+        live.textContent = '';
+      } else {
+        const r = S.search(q);
+        grp('Resolver agora', r.groups.agora); grp('Entender', r.groups.entender); grp('Documentos', r.groups.docs); grp('Onde ir', r.groups.onde);
+        if (!items.length) {
+          html = `<div class="empty"><b>Não achei “${esc(q)}”.</b><br>Tente falar do seu problema com outras palavras (ex.: “perdi minha carteira de motorista”) ou use uma sigla (CNH, INSS, MEI, CPF).</div>`;
+          const sug = G.SITUACOES.map((s) => ({ title: s.nome, sub: 'Ver o plano passo a passo', href: `#/situacao/${s.id}`, icon: 'route' }));
+          grp('Ou comece por uma situação', sug);
+        }
+        live.textContent = items.length ? `${items.length} resultados` : 'Nenhum resultado';
+      }
+      html += `<div class="pfoot"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> fechar</span></div>`;
+      panel.innerHTML = html; idx = -1; input.removeAttribute('aria-activedescendant');
+    }
+    const open = () => { panel.hidden = false; input.setAttribute('aria-expanded', 'true'); };
+    const close = () => { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); idx = -1; };
+    function setIdx(n) {
+      const els = $$('.opt', panel); if (!els.length) return;
+      idx = (n + els.length) % els.length;
+      els.forEach((e, i) => e.setAttribute('aria-selected', i === idx));
+      input.setAttribute('aria-activedescendant', els[idx].id); els[idx].scrollIntoView({ block: 'nearest' });
+    }
+    input.addEventListener('input', () => { render(input.value); open(); });
+    input.addEventListener('focus', () => { render(input.value); open(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (panel.hidden) { render(input.value); open(); } setIdx(idx + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setIdx(idx - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); const els = $$('.opt', panel); const el = els[idx >= 0 ? idx : 0]; if (el) el.click(); }
+      else if (e.key === 'Escape') { if (!panel.hidden && input.value) { input.value = ''; render(''); } else { close(); if (opts.onEscape) opts.onEscape(); } }
+    });
+    $('.sbtn', host).addEventListener('click', () => { const el = $('.opt', panel); if (el) el.click(); else input.focus(); });
+    panel.addEventListener('mousemove', (e) => { const o = e.target.closest('.opt'); if (o) { const els = $$('.opt', panel); els.forEach((x) => x.setAttribute('aria-selected', x === o)); idx = els.indexOf(o); } });
+    panel.addEventListener('click', (e) => { if (e.target.closest('.opt') && opts.onPick) opts.onPick(); });
+    document.addEventListener('click', (e) => { if (!host.contains(e.target) && !opts.persistent) close(); });
+    return { input, setValue(v) { input.value = v; render(v); open(); input.focus(); }, focus() { input.focus(); }, open: () => { render(input.value); open(); }, close };
+  }
+
+  /* ---------- navegação com shared-element ---------- */
+  let lastHash = null;
+  function go(href, srcEl) {
+    if (!href.startsWith('#')) { location.href = href; return; }
+    if (href === location.hash) { return; }
+    if (!document.startViewTransition || reduce) { location.hash = href; return; }
+    const target = srcEl && (srcEl.closest('[data-vt-src]') || srcEl);
+    $$('[style*="view-transition-name"]').forEach((e) => (e.style.viewTransitionName = ''));
+    if (target) target.style.viewTransitionName = 'vt-hero';
+    const t = document.startViewTransition(() => { location.hash = href; lastHash = href; renderRoute(true); });
+    t.finished.finally(() => { $$('[style*="view-transition-name"]').forEach((e) => { if (!e.hasAttribute('data-vt-target')) e.style.viewTransitionName = ''; }); });
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-vt]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault(); closeModal(); go(a.getAttribute('href'), a);
+  });
+  window.addEventListener('hashchange', () => { if (location.hash === lastHash) return; renderRoute(false); });
+
+  /* ---------- modal de busca ---------- */
+  let modalSearch;
+  function openModal() {
+    const m = $('#modal'); m.hidden = false;
+    if (!modalSearch) modalSearch = createSearch($('#modal-search'), { persistent: true, onEscape: closeModal, onPick: () => {} });
+    modalSearch.open(); modalSearch.focus();
+  }
+  function closeModal() { const m = $('#modal'); if (!m.hidden) { m.hidden = true; } }
+  $('#modal').addEventListener('click', (e) => { if (e.target.hasAttribute('data-close')) closeModal(); });
+  $('#open-search').addEventListener('click', openModal);
+  document.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA';
+    if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      const hero = $('#hero-search input');
+      if (hero && $('#modal').hidden) { hero.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); hero.focus(); } else openModal();
+    } else if (e.key === 'Escape') closeModal();
+  });
+
+  /* ---------- acessibilidade ---------- */
+  const root = document.documentElement;
+  let fs = store.get('fs', 0);
+  const applyFs = () => root.setAttribute('data-fs', String(fs));
+  $('#fs-plus').addEventListener('click', () => { fs = Math.min(3, fs + 1); store.set('fs', fs); applyFs(); toast('Fonte maior'); });
+  $('#fs-minus').addEventListener('click', () => { fs = Math.max(-1, fs - 1); store.set('fs', fs); applyFs(); toast('Fonte menor'); });
+  const hcBtn = $('#hc');
+  const applyHc = (on) => { root.setAttribute('data-hc', on ? '1' : '0'); hcBtn.setAttribute('aria-pressed', on); };
+  hcBtn.addEventListener('click', () => { const on = root.getAttribute('data-hc') !== '1'; applyHc(on); store.set('hc', on); });
+  applyFs(); applyHc(store.get('hc', false));
+
+  /* ---------- reveal ---------- */
+  let io;
+  function reveal() {
+    if (io) io.disconnect();
+    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    $$('.rv', main).forEach((el, i) => { el.style.transitionDelay = (el.dataset.d || 0) + 'ms'; io.observe(el); });
+  }
+
+  /* ---------- páginas ---------- */
+  function heroDeco() {
+    return `<svg class="hero-deco" viewBox="0 0 760 760" aria-hidden="true">
+      <circle cx="470" cy="300" r="300" fill="#DBE8FB"/><circle cx="560" cy="180" r="120" fill="#FFCD07"/><circle cx="330" cy="520" r="90" fill="#168821" opacity=".9"/>
+      <path d="M200 620C260 540 260 640 360 560S520 420 640 480" fill="none" stroke="#1351B4" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"/>
+      <g><circle cx="360" cy="560" r="16" fill="#071D41"/><circle cx="640" cy="480" r="22" fill="#fff" stroke="#1351B4" stroke-width="8"/></g>
+      </svg>`;
+  }
+
+  function Home() {
+    const examples = ['perdi minha CNH', 'quero me aposentar', 'meu filho nasceu', 'tirar passaporte', 'abrir MEI', 'seguro-desemprego', 'dinheiro esquecido'];
+    const tiles = G.POPULARES.map((id, i) => { const s = svc(id); return `<a class="tile rv" data-d="${i * 50}" data-vt data-vt-src href="#/servico/${id}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="ti">${ic(s.icon)}</span><h3>${esc(s.nome)}</h3><p>${esc(s.custo)} · ${esc(s.demora)}</p></a>`; }).join('');
+    const lifes = G.SITUACOES.map((s, i) => `<a class="life rv" data-d="${i * 70}" data-vt data-vt-src href="#/situacao/${s.id}"><span class="artw">${ART[s.art]}</span><span class="lb"><span><h3>${esc(s.nome)}</h3><p>${s.passos.length} passos, em ordem e com prazos</p></span><span class="arr">${ic('arrow')}</span></span></a>`).join('');
+    return `
+    <section class="hero"><div class="hero-dw">${heroDeco()}</div><div class="wrap" style="position:relative"><div class="hero-gov" id="hero-gov"></div>
+      <div class="hero-in">
+        <span class="eyebrow">Conceito de experiência</span>
+        <h1>O que você <em>precisa resolver</em>?</h1>
+        <p class="hero-sub">Conte o seu problema do jeito que você fala. A gente mostra o que fazer, o que levar, quanto custa e quanto demora, sem você precisar saber qual órgão cuida disso.</p>
+        <div id="hero-search"></div>
+        <div class="chips"><span class="lbl">Experimente:</span>${examples.map((x) => `<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      </div>
+    </div></section>
+
+    <section class="sec"><div class="wrap">
+      <div class="sec-h rv"><div><span class="eyebrow">Mais procurados</span><h2 style="margin-top:14px">O que as pessoas mais resolvem</h2></div><span class="lbl-demo">Ordem ilustrativa, não são estatísticas reais</span></div>
+      <div class="tiles">${tiles}</div>
+    </div></section>
+
+    <section class="sec band-g"><div class="wrap">
+      <div class="sec-h rv"><div><span class="eyebrow">Momentos de vida</span><h2 style="margin-top:14px">O que está acontecendo na sua vida?</h2></div><p>Em vez de procurar por órgão ou sigla, escolha a situação. Cada uma vira um plano com a ordem certa e os prazos.</p></div>
+      <div class="lifes">${lifes}</div>
+    </div></section>
+
+    <section class="sec"><div class="wrap">
+      <div class="sec-h rv"><div><span class="eyebrow">O que muda</span><h2 style="margin-top:14px">Do jeito do governo para o jeito da pessoa</h2></div></div>
+      <div class="diff">
+        <div class="card rv"><span class="num">1</span><h3>Você diz o problema, não o órgão</h3><p>A busca entende “perdi minha carteira de motorista”, siglas e até erros de digitação.</p><div class="vs"><div class="old">Antes: procurar por órgão, sigla e menu</div><div class="new">Agora: frase do dia a dia</div></div></div>
+        <div class="card rv" data-d="80"><span class="num">2</span><h3>Ficha em 10 segundos</h3><p>Todo serviço mostra o que é, para quem, quanto custa, quanto demora e o que levar, no mesmo formato.</p><div class="vs"><div class="old">Antes: cada serviço em um site diferente</div><div class="new">Agora: mesma ficha, link oficial no fim</div></div></div>
+        <div class="card rv" data-d="160"><span class="num">3</span><h3>Acompanhe como uma encomenda</h3><p>Um painel mostra em que etapa você está e quais prazos estão chegando.</p><div class="vs"><div class="old">Antes: não saber em que etapa está</div><div class="new">Agora: etapas e lembretes (demonstração)</div></div></div>
+      </div>
+    </div></section>
+
+    <section class="sec" style="padding-top:0"><div class="wrap"><div class="scam rv">
+      ${ic('shield')}<div><h2>Antes de pagar ou clicar: cuidado com golpes</h2><p>Serviço público gratuito não pede dinheiro para “liberar” benefício. Veja como conferir um site e o que nunca compartilhar.</p></div>
+      <a class="btn" data-vt href="#/golpes">Como se proteger ${ic('arrow')}</a></div></div></section>`;
+  }
+
+  function Ficha(id, section) {
+    const s = svc(id);
+    if (!s) return NotFound();
+    const simple = store.get('simple', false);
+    const rec = store.get('recent', []).filter((x) => x !== id); rec.unshift(id); store.set('recent', rec.slice(0, 4));
+    return `
+    <div class="wrap page">
+      <nav class="crumb" aria-label="Você está em"><a data-vt href="#/">Início</a>${ic('chev')}<span>Serviços</span>${ic('chev')}<span aria-current="page">${esc(s.nome)}</span></nav>
+      <div class="ficha">
+        <div id="ficha-main">
+          <span class="eyebrow">${esc(s.orgao)}</span>
+          <h1 data-vt-target style="view-transition-name:vt-hero;margin-top:14px">${esc(s.nome)}</h1>
+          <div id="ficha-body"><div class="sk" style="height:34px;margin-top:24px;max-width:640px"></div><div class="sk" style="height:34px;margin-top:12px;max-width:520px"></div><div class="facts"><div class="sk" style="height:128px"></div><div class="sk" style="height:128px"></div><div class="sk" style="height:128px"></div></div></div>
+        </div>
+        <aside class="side" id="ficha-side" aria-label="Ação principal"></aside>
+      </div>
+    </div>`;
+  }
+  function fichaBody(id) {
+    const s = svc(id); const simple = store.get('simple', false);
+    const checks = store.get('chk:' + id, []);
+    const T = (a, b) => (simple && b ? b : a);
+    const body = `
+      <p class="lead" id="lead">${esc(T(s.oque, s.oqueS))}</p>
+      <button class="simple-sw" id="simple" aria-pressed="${simple}"><span class="sw" aria-hidden="true"></span>Explique simples</button>
+      <div class="facts" aria-label="Ficha em 10 segundos">
+        <div class="fact"><small>${ic('coin')}Quanto custa</small><b>${esc(s.custo)}</b><span>${esc(s.custoNota)}</span></div>
+        <div class="fact"><small>${ic('clock')}Quanto demora</small><b>${esc(s.demora)}</b><span>${esc(s.demoraNota)}</span></div>
+        <div class="fact"><small>${ic('pin')}Onde fazer</small><b style="font-size:1.25rem">${esc(s.onde.presencial.startsWith('Não') || s.onde.presencial.startsWith('Só') ? 'Online' : s.id === 'passaporte' ? 'Online + presencial' : 'Online ou presencial')}</b><span>${esc(s.orgao)}</span></div>
+      </div>
+      ${s.aviso ? `<div class="note">${ic('info')}<span>${esc(s.aviso)}</span></div>` : ''}
+      <div class="who" id="quem"><b>Para quem:</b> <span id="quem-t">${esc(T(s.quem, s.quemS))}</span></div>
+      <section class="blk" id="documentos"><h2>O que levar</h2><p class="sub">Marque o que você já tem. Fica salvo só neste navegador.</p>
+        <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+        <ul class="checks">${s.docs.map((d, i) => `<li><label class="chk"><input type="checkbox" data-i="${i}" ${checks.includes(i) ? 'checked' : ''}><span class="box">${ic('check')}</span><span class="tx"><b>${esc(d.t)}</b>${d.n ? `<small>${esc(d.n)}</small>` : ''}</span></label></li>`).join('')}</ul>
+      </section>
+      <section class="blk" id="passos"><h2>Passo a passo</h2><p class="sub">${s.passos.length} etapas, em ordem.</p>
+        <ol class="steps">${s.passos.map((p, i) => `<li class="step"><span class="sn">${i + 1}</span><div class="sb"><h3><span class="st-t">${esc(p.t)}</span>${p.q ? `<span class="pill">${esc(p.q)}</span>` : ''}</h3><p class="st-d" data-n="${esc(p.d)}" data-s="${esc(p.s || p.d)}">${esc(T(p.d, p.s))}</p></div></li>`).join('')}</ol>
+      </section>
+      <section class="blk" id="onde"><h2>Onde fazer</h2><p class="sub">Compare os dois caminhos.</p>
+        <div class="ways"><div class="way"><div class="wi">${ic('globe')}Online</div><p>${esc(s.onde.online)}</p></div><div class="way"><div class="wi">${ic('building')}Presencial</div><p>${esc(s.onde.presencial)}</p></div></div>
+      </section>
+      <section class="blk" id="perguntas"><h2>Perguntas que as pessoas mais fazem</h2><p class="sub">Respostas curtas, com base na página oficial.</p>
+        ${s.faq.map((f) => `<details class="q"><summary>${esc(f.q)}${ic('chev')}</summary><div class="qa">${esc(f.a)}</div></details>`).join('')}
+      </section>`;
+    const done = checks.length, tot = s.docs.length;
+    const side = `
+      <div class="card cta">
+        <h3>Pronto para fazer?</h3><p>Você será levado ao serviço oficial. Aqui nada é pedido nem guardado.</p>
+        <a class="btn btn-primary" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Ir para o serviço oficial ${ic('external')}</a>
+        <div class="dom">${ic('shield')}<span>${esc(domain(s.url))}</span></div>
+        ${s.extra ? `<p style="margin-top:14px"><a href="${esc(s.extra.url)}" target="_blank" rel="noopener noreferrer">${esc(s.extra.label)} ${ic('external')}</a></p>` : ''}
+        <div class="note">${ic('alert')}<span>Confirme valores e prazos no site oficial antes de ir. Eles mudam.</span></div>
+      </div>
+      <div class="card ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="ring" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="163.4"/></svg><div><b id="ring-t">${done} de ${tot}</b><span>documentos prontos</span></div></div>
+      <div class="card src"><b>Fonte e conferência</b>${esc(s.fonte)}<br>Última conferência: ${G.CONF}<br><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Abrir a fonte ${ic('external')}</a></div>
+      <a class="btn btn-ghost btn-sm" href="#/painel" data-vt>Ver no meu painel (demo)</a>`;
+    return { body, side };
+  }
+  function bindFicha(id) {
+    const s = svc(id);
+    const { body, side } = fichaBody(id);
+    $('#ficha-body').outerHTML = `<div id="ficha-body">${body}</div>`; $('#ficha-side').innerHTML = side;
+    const upd = () => { const n = $$('.chk input').filter((c) => c.checked); const p = n.length / s.docs.length; $('#pbar').style.width = p * 100 + '%'; $('#ring').style.strokeDashoffset = 163.4 * (1 - p); $('#ring-t').textContent = `${n.length} de ${s.docs.length}`; };
+    $$('.chk input').forEach((c) => c.addEventListener('change', () => { store.set('chk:' + id, $$('.chk input').filter((x) => x.checked).map((x) => +x.dataset.i)); upd(); }));
+    requestAnimationFrame(upd);
+    $('#simple').addEventListener('click', (e) => {
+      const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); store.set('simple', on);
+      $('#lead').textContent = on ? s.oqueS : s.oque; $('#quem-t').textContent = on ? s.quemS : s.quem;
+      $$('.st-d').forEach((p) => (p.textContent = on ? p.dataset.s : p.dataset.n)); toast(on ? 'Modo explique simples ligado' : 'Modo explique simples desligado');
+    });
+    $$('.blk,.who').forEach((el) => el.classList.add('rv')); reveal();
+  }
+
+  function Situacao(id) {
+    const s = sit(id); if (!s) return NotFound();
+    const done = store.get('sit:' + id, []);
+    const stepHTML = s.passos.map((p, i) => {
+      const sv = p.svc && svc(p.svc);
+      const action = sv ? `<a class="btn btn-ghost btn-sm" data-vt href="#/servico/${sv.id}">Ver ficha: ${esc(sv.nome)} ${ic('arrow')}</a>` : p.ext ? `<a class="btn btn-ghost btn-sm" href="${esc(p.ext.url)}" target="_blank" rel="noopener noreferrer">${esc(p.ext.label)} ${ic('external')}</a>` : p.link ? `<a class="btn btn-ghost btn-sm" data-vt href="${p.link}">Como se proteger ${ic('arrow')}</a>` : '';
+      return `<li class="tstep rv ${done.includes(i) ? 'done' : ''}" data-i="${i}"><button class="tc" role="checkbox" aria-checked="${done.includes(i)}" aria-label="Marcar passo ${i + 1} como feito">${ic('check')}</button><div class="tb"><h3><span>${i + 1}. ${esc(p.t)}</span><span class="pill y">${esc(p.quando)}</span></h3><p>${esc(p.d)}</p>${action}</div></li>`;
+    }).join('');
+    return `
+    <div class="wrap page">
+      <nav class="crumb" aria-label="Você está em"><a data-vt href="#/">Início</a>${ic('chev')}<span>Momentos de vida</span>${ic('chev')}<span aria-current="page">${esc(s.nome)}</span></nav>
+      <div class="sit-h">
+        <div><span class="eyebrow">Plano passo a passo</span><h1 style="margin-top:14px">${esc(s.nome)}</h1><p class="lead">${esc(s.intro)}</p>
+          <div style="margin-top:32px;max-width:420px"><div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px"><span>Seu progresso</span><span id="sp-t"></span></div><div class="prog"><i id="sp"></i></div></div>
+          <div class="note" style="max-width:520px">${ic('alert')}<span>Prazos e valores mudam. Cada passo leva à ficha com a fonte oficial.</span></div></div>
+        <div data-vt-target style="view-transition-name:vt-hero;border-radius:24px;overflow:hidden">${ART[s.art]}</div>
+      </div>
+      <ol class="tl" style="list-style:none;padding:0;margin:0">${stepHTML}</ol>
+      <div class="others"><span class="lbl-demo" style="align-self:center">Outros momentos:</span>${G.SITUACOES.filter((x) => x.id !== id).map((x) => `<a class="chip" data-vt href="#/situacao/${x.id}">${esc(x.nome)}</a>`).join('')}</div>
+    </div>`;
+  }
+  function bindSituacao(id) {
+    const s = sit(id);
+    const upd = () => { const n = $$('.tstep.done').length; $('#sp').style.width = (n / s.passos.length) * 100 + '%'; $('#sp-t').textContent = `${n} de ${s.passos.length}`; };
+    $$('.tc').forEach((b) => b.addEventListener('click', () => {
+      const li = b.closest('.tstep'); li.classList.toggle('done'); b.setAttribute('aria-checked', li.classList.contains('done'));
+      store.set('sit:' + id, $$('.tstep.done').map((x) => +x.dataset.i)); upd();
+    }));
+    upd(); reveal();
+  }
+
+  function Comparar() {
+    const row = (s) => `<tr><td><a data-vt href="#/servico/${s.id}">${esc(s.nome)}</a></td><td class="on">${esc(s.onde.online)}</td><td class="${/^Não|^Só/.test(s.onde.presencial) ? 'off' : ''}">${esc(s.onde.presencial)}</td><td>${esc(s.custo)}</td><td>${esc(s.demora)}</td></tr>`;
+    return `<div class="wrap page"><nav class="crumb"><a data-vt href="#/">Início</a>${ic('chev')}<span aria-current="page">Comparar caminhos</span></nav>
+      <span class="eyebrow">Online × presencial</span><h1 style="margin:14px 0 16px;font-size:clamp(2.5rem,4.2vw,3.75rem)">Qual caminho é melhor para mim?</h1>
+      <p class="lead">Veja de relance o que dá para resolver da sua casa e o que exige ir a um posto. Custos e prazos são os da última conferência: ${G.CONF}.</p>
+      <div style="margin-top:48px"><table class="cmp"><thead><tr><th>Serviço</th><th>Online</th><th>Presencial</th><th>Custo</th><th>Demora</th></tr></thead><tbody>${G.SERVICES.map(row).join('')}</tbody></table></div>
+      <div class="note" style="margin-top:24px;max-width:720px">${ic('alert')}<span>Confirme valores e prazos no site oficial antes de ir.</span></div></div>`;
+  }
+
+  function Golpes() {
+    const tips = [
+      ['O endereço certo termina em .gov.br', 'Os serviços do governo federal ficam em endereços como www.gov.br. Desconfie de “.com”, “.net”, “gov-br” e de letras trocadas.'],
+      ['Serviço gratuito não cobra para “liberar”', 'Ninguém precisa pagar para receber benefício, seguro-desemprego ou dinheiro esquecido. Taxas existem em alguns serviços (como o passaporte) e são pagas por guia gerada no serviço oficial.'],
+      ['Nunca passe senha ou código por mensagem', 'Senha, código de verificação por SMS e foto do rosto não devem ser enviados por WhatsApp, e-mail ou telefone, nem para quem diz ser “do governo”.'],
+      ['Pressa é sinal de alerta', '“Seu CPF será cancelado hoje” ou “últimas horas” são táticas para você não pensar. Pare e confira no site oficial.'],
+      ['Digite você mesmo o endereço', 'Evite links recebidos por mensagem. Digite o endereço ou use o aplicativo oficial.'],
+      ['Caiu em um golpe? Aja rápido', 'Troque as senhas, ative a verificação em duas etapas, registre um boletim de ocorrência e avise o seu banco.']
+    ];
+    return `<div class="wrap page"><nav class="crumb"><a data-vt href="#/">Início</a>${ic('chev')}<span aria-current="page">Golpes</span></nav>
+      <span class="eyebrow" style="color:#B01B05">Proteção</span><h1 style="margin:14px 0 16px;font-size:clamp(2.5rem,4.2vw,3.75rem)">Golpes: como se proteger</h1>
+      <p class="lead">Golpistas copiam a cara de sites do governo. Estas seis regras evitam quase todos.</p>
+      <div class="url-demo"><div class="url ok">${ic('check')}<span>https://www.gov.br/pt-br/servicos/…</span></div><div class="url no">${ic('x')}<span>https://gov-br-beneficio-liberado.com/…</span></div></div>
+      <div class="tips">${tips.map((t, i) => `<div class="card tip rv" data-d="${(i % 2) * 70}"><span class="num">${i + 1}</span><div><h3>${t[0]}</h3><p>${t[1]}</p></div></div>`).join('')}</div>
+      <div class="note" style="margin-top:32px;max-width:760px">${ic('info')}<span>Este conceito nunca pede CPF, senha ou código. Qualquer “entrar” aqui é demonstração.</span></div></div>`;
+  }
+
+  function Painel() {
+    const demo = store.get('demo', false);
+    if (!demo) return `<div class="wrap page"><nav class="crumb"><a data-vt href="#/">Início</a>${ic('chev')}<span aria-current="page">Meu painel</span></nav>
+      <div class="card login-demo">${ic('user')}<span class="badge" style="display:inline-block;margin-top:14px">demonstração</span><h2>Meu painel</h2><p>Um exemplo de como você poderia acompanhar seus assuntos em andamento. Nada aqui é real: não existe login, senha nem coleta de dados. Os dados são fictícios.</p><button class="btn btn-primary" id="enter">Ver painel de exemplo ${ic('arrow')}</button></div></div>`;
+    const tr = (title, tag, steps, cur, hint) => `<div class="card track rv"><h3>${title}<span class="pill y">${tag}</span></h3><div class="st">${steps.map((x, i) => `<div class="${i < cur ? 'd' : i === cur ? 'c' : ''}">${x}</div>`).join('')}</div><div class="hint">${hint}</div></div>`;
+    const recent = store.get('recent', []).map(svc).filter(Boolean);
+    return `<div class="wrap page"><nav class="crumb"><a data-vt href="#/">Início</a>${ic('chev')}<span aria-current="page">Meu painel</span></nav>
+      <div class="demo-banner" role="note">${ic('alert')}<span>DEMONSTRAÇÃO: todos os dados abaixo são fictícios. Nenhuma informação real é pedida ou guardada.</span></div>
+      <h1 style="font-size:clamp(2.25rem,3.6vw,3.25rem);margin-bottom:36px">Olá, Pessoa Exemplo</h1>
+      <div class="pgrid"><div>
+        <h2 style="font-size:1.5rem;margin-bottom:16px">Seus assuntos em andamento</h2>
+        ${tr('Passaporte', 'Exemplo', ['Formulário', 'Pago', 'Agendado', 'Atendimento', 'Retirar'], 2, 'Próximo passo: ir ao posto da Polícia Federal no dia agendado, com os documentos originais. <a data-vt href="#/servico/passaporte">Ver ficha</a>')}
+        ${tr('Seguro-desemprego', 'Exemplo', ['Pedido enviado', 'Em análise', 'Liberado', 'Parcela 1'], 1, 'Acompanhe pelo app da Carteira de Trabalho Digital. <a data-vt href="#/servico/seguro">Ver ficha</a>')}
+        ${tr('Restituição do Imposto de Renda', 'Exemplo', ['Declaração', 'Processada', 'Na fila', 'Paga'], 2, 'Consulte a situação no site ou app da Receita. <a data-vt href="#/servico/ir">Ver ficha</a>')}
+      </div><div>
+        <div class="card rv" style="margin-bottom:20px"><div class="cardh"><h3>Lembretes</h3>${ic('bell')}</div>
+          ${store.get('rem', []).map((r) => { const d = new Date(r.ts); const mes = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][d.getMonth()]; return `<div class="rem" data-rem="${esc(r.id)}"><div class="dt"><small>${mes}</small><span>${d.getDate()}</span></div><div><b>${esc(r.title)}</b><small class="s">Criado pelo Govinho (demonstração)</small></div></div>`; }).join('')}
+          <div class="rem warn"><div class="dt"><small>em</small><span>45d</span></div><div><b>CNH vencendo (exemplo)</b><small class="s">Veja a renovação no Detran do seu estado</small></div></div>
+          <div class="rem"><div class="dt"><small>mai</small><span>30</span></div><div><b>Prazo do Imposto de Renda (exemplo)</b><small class="s">Confirme a data oficial do ano</small></div></div>
+          <div class="rem"><div class="dt"><small>dia</small><span>7+</span></div><div><b>Seguro-desemprego: janela de pedido</b><small class="s">Do 7º ao 120º dia da demissão</small></div></div></div>
+        <div class="card rv"><div class="cardh"><h3>Atalhos recentes</h3>${ic('bookmark')}</div><div class="recent">${recent.length ? recent.map((s) => `<a data-vt href="#/servico/${s.id}">${ic(s.icon)}${esc(s.nome)}</a>`).join('') : '<p style="padding:12px;color:var(--muted)">Os serviços que você abrir aparecem aqui (guardado só neste navegador).</p>'}</div></div>
+        <p style="margin-top:20px"><button class="btn btn-ghost btn-sm" id="leave">Sair da demonstração</button></p>
+      </div></div></div>`;
+  }
+  function NotFound() { return `<div class="wrap page"><h1>Página não encontrada</h1><p class="lead">Volte ao <a data-vt href="#/">início</a> e use a busca.</p></div>`; }
+
+  /* ---------- roteador ---------- */
+  function renderRoute(fromVT) {
+    const h = location.hash || '#/'; lastHash = h;
+    const parts = h.replace(/^#\/?/, '').split('/');
+    const [r, a, sec] = parts;
+    let html, after = () => reveal(), navKey = 'home', title = 'Gov.br Fácil: conceito de experiência';
+    if (r === 'servico') { html = Ficha(a); navKey = ''; after = () => { setTimeout(() => { bindFicha(a); if (sec) { const el = document.getElementById({ documentos: 'documentos', onde: 'onde', perguntas: 'perguntas' }[sec]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, reduce ? 0 : 240); }; title = (svc(a) ? svc(a).nome : 'Serviço') + ' · Gov.br Fácil'; }
+    else if (r === 'situacao') { html = Situacao(a); navKey = 'situacao'; after = () => bindSituacao(a); title = (sit(a) ? sit(a).nome : 'Momento') + ' · Gov.br Fácil'; }
+    else if (r === 'comparar') { html = Comparar(); navKey = 'comparar'; title = 'Comparar caminhos · Gov.br Fácil'; }
+    else if (r === 'golpes') { html = Golpes(); navKey = 'golpes'; title = 'Golpes: como se proteger · Gov.br Fácil'; }
+    else if (r === 'painel') { html = Painel(); navKey = 'painel'; after = () => { reveal(); const en = $('#enter'); if (en) en.addEventListener('click', () => { store.set('demo', true); renderRoute(false); }); const lv = $('#leave'); if (lv) lv.addEventListener('click', () => { store.set('demo', false); renderRoute(false); }); }; title = 'Meu painel (demo) · Gov.br Fácil'; }
+    else { html = Home(); after = () => { hero(); reveal(); }; }
+    main.innerHTML = html; document.title = title;
+    $$('.nav a').forEach((a2) => { if (a2.dataset.nav === navKey) a2.setAttribute('aria-current', 'page'); else a2.removeAttribute('aria-current'); });
+    if (!sec) window.scrollTo(0, 0);
+    after();
+    if (!fromVT) { main.focus({ preventScroll: true }); }
+  }
+  function hero() {
+    const hs = createSearch($('#hero-search'), { persistent: false });
+    $$('.chip[data-q]').forEach((c) => c.addEventListener('click', () => hs.setValue(c.dataset.q)));
+    if (window.GOVINHO) window.GOVINHO.mountHero($('#hero-gov'), hs.input);
+  }
+  window.GOVAPP = { go, store, toast, svc, sit, ic, esc, reduce, renderRoute };
+  window.__govc = { go, createSearch };
+  renderRoute(true);
+  if (window.GOVINHO) window.GOVINHO.init();
+})();

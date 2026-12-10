@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport:{ width:900, height:600 } });
+p.on('console',m=>console.log('C:',m.type(),m.text().slice(0,200)));
+await p.goto(`http://localhost:5173/dentista/`, { waitUntil:'networkidle' });
+await p.waitForTimeout(4000);
+await p.evaluate(()=>{window.__scene.environment=null;});
+await p.waitForTimeout(1200);
+await p.screenshot({ path:'out/dbg2a.png' });
+await p.evaluate(()=>{window.__mat.color.set(0xff0000);window.__mat.emissive.set(0x00ff00);window.__mat.emissiveIntensity=0.3});
+await p.waitForTimeout(1200);
+await p.screenshot({ path:'out/dbg2b.png' });
+await b.close();

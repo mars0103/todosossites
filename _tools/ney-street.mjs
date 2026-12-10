@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 1880, height: 850 } });
+const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+await p.goto('http://localhost:5174/neymar/?q=1&lock=1&skip=1&dtmax=0.25'); await p.waitForFunction(() => window.__game, null, { timeout: 90000 });
+await p.evaluate(() => window.__game.go('s-ney')); await p.waitForTimeout(3000);
+await p.click('.ncard[data-id="street"]'); await p.waitForTimeout(4500); await p.screenshot({ path: 'out/neymar-street-sel.png' });
+console.log(await p.evaluate(() => localStorage.getItem('nk-ney')));
+await p.evaluate(() => window.__game.start({ team: 'loud', ney: 'street' }));
+await p.waitForFunction(() => window.__game.state === 'aim', null, { timeout: 120000 }); await p.waitForTimeout(1500); await p.screenshot({ path: 'out/neymar-street-aim.png' });
+await p.evaluate(() => window.__game.forceShot('goal')); await p.waitForTimeout(700); await p.screenshot({ path: 'out/neymar-street-kick.png' });
+await p.waitForFunction(() => window.__game.state === 'result', null, { timeout: 60000 }); await p.waitForTimeout(2500); await p.screenshot({ path: 'out/neymar-street-celebr.png' });
+console.log(errs.filter(e => !e.includes('GL Driver'))); await b.close();

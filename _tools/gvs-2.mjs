@@ -1,0 +1,33 @@
+import { chromium } from 'playwright';
+const [,, W='1440', H='900'] = process.argv;
+const b = await chromium.launch({ channel:'chrome' });
+const p = await b.newPage({ viewport:{ width:+W, height:+H } });
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())});
+const U='http://127.0.0.1:5174/govbr/'; const sh=(n)=>p.screenshot({path:`out/gvs-${W}-${n}.png`});
+await p.goto(U,{waitUntil:'networkidle'}); await p.waitForTimeout(2600); await sh('01-home');
+await p.click('.card6[data-id=docs]'); await p.waitForTimeout(2200); await sh('02-docs-escolhas');
+await p.click('.chc >> text=CNH'); await p.waitForTimeout(2400); await sh('03-cnh-pergunta1');
+await p.click('.chc >> text=Sim'); await p.waitForTimeout(2200); await sh('04-cnh-pergunta2');
+await p.click('.chc >> text=Não'); await p.waitForTimeout(1100); await sh('05-senha-imprimindo');
+await p.waitForTimeout(2600); await sh('06-senha-pronta');
+await p.click('.tk-go'); await p.waitForTimeout(1500); await sh('07-ficha');
+await p.click('.dcard >> nth=0'); await p.click('.dcard >> nth=1'); await p.waitForTimeout(500);
+await p.evaluate(()=>document.querySelector('.docs-grid').scrollIntoView({block:'center'})); await p.waitForTimeout(700); await sh('08-ficha-docs');
+await p.evaluate(()=>document.querySelector('#trail-host').scrollIntoView({block:'center'})); await p.waitForTimeout(900);
+await p.click('.st-done >> nth=0'); await p.waitForTimeout(420); await sh('09-carimbo');
+await p.waitForTimeout(1500); await sh('10-trilha-andando');
+await p.click('.st-t >> nth=2'); await p.waitForTimeout(1400); await sh('11-trilha-explica');
+const n = await p.evaluate(()=>document.querySelectorAll('.st-done').length);
+for (let i=1;i<n;i++){ await p.click(`.st-done >> nth=${i}`); await p.waitForTimeout(900); }
+await p.waitForTimeout(500); await sh('12-confete'); await p.waitForTimeout(2800); await sh('13-completo');
+// situacao filho por texto
+await p.goto(U); await p.waitForTimeout(1500);
+await p.fill('#talk-in','meu filho nasceu'); await p.keyboard.press('Enter'); await p.waitForTimeout(2800);
+await p.click('.chc >> text=Já registrei'); await p.waitForTimeout(2000); await p.click('.chc >> text=Sim'); await p.waitForTimeout(4600);
+await p.click('.tk-go'); await p.waitForTimeout(1800); await sh('14-situacao-trilha');
+await p.click('.st-t >> nth=3'); await p.waitForTimeout(1600); await sh('15-situacao-explica');
+await p.goto(U+'#/golpes'); await p.waitForTimeout(1200); await sh('16-golpes');
+await p.goto(U+'#/comparar'); await p.waitForTimeout(1200); await sh('17-comparar');
+await p.goto(U+'#/painel'); await p.waitForTimeout(600); await p.click('#enter'); await p.waitForTimeout(1200); await sh('18-painel');
+console.log('erros',JSON.stringify(errs), 'hscroll', await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+await b.close();

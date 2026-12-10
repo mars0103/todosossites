@@ -1,0 +1,34 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome' });
+const errs = [];
+const URL = 'http://localhost:5174/bauducco/';
+for (const [W, H, tag] of [[1440, 900, 'd'], [390, 844, 'm']].filter(x => !process.argv[2] || x[2] === process.argv[2])) {
+  const ctx = await b.newContext({ viewport: { width: W, height: H }, hasTouch: tag === 'm', isMobile: tag === 'm' });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => errs.push(tag + ' PE ' + e.message));
+  p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(tag + ' CE ' + m.text()); });
+  p.on('response', r => { if (r.status() >= 400) errs.push(tag + ' ' + r.status() + ' ' + r.url()); });
+  const S = n => p.screenshot({ path: `D:/sites/_tools/out/bz3-${tag}-${n}.png` });
+  const go = async (sel, off = 0, w = 1300) => { await p.evaluate(([s, o]) => { const e = document.querySelector(s); window.scrollTo(0, e.getBoundingClientRect().top + scrollY + o); }, [sel, off]); await p.waitForTimeout(w); };
+  await p.goto(URL); await p.waitForTimeout(4500); await S('01-hero');
+  await go('#montar', -70); await S('02-passo1');
+  await p.click('[data-line="chocottone"]'); await p.waitForTimeout(900); await S('03-passo2');
+  const add = async id => { await p.locator(`.pc[data-id="${id}"] [data-a="+"]`).first().click(); await p.waitForTimeout(1300); };
+  await add('1155'); await S('04-add1'); await add('1033'); await add('1152'); await S('05-add3');
+  await p.click('.lchip[data-line="presentes"]'); await p.waitForTimeout(800);
+  await add('1031'); await add('1025');
+  await p.click('.lchip[data-line="wafer"]'); await p.waitForTimeout(800); await S('06-wafer');
+  await add('1098'); await add('999'); await add('1106');
+  await S('07-mesa');
+  await p.click('#b-next'); await p.waitForTimeout(900); await S('08-resumo');
+  await p.fill('#in-name', 'Matheus'); await p.click('#s-done'); await p.waitForTimeout(1500); await S('09-final');
+  console.log(tag, 'count', await p.evaluate(() => [window.__bz.count(), window.__bz.total().toFixed(2)]));
+  await p.click('#btn-surprise'); await p.waitForTimeout(12500); await S('10-surpresa');
+  console.log(tag, 'surprise', await p.evaluate(() => [window.__bz.S.step, window.__bz.count()]));
+  await go('#historia', -60); await S('11-historia');
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(1200); await S('12-footer');
+  await p.click('#cred-b'); await p.waitForTimeout(700); await S('13-creditos'); await p.keyboard.press('Escape');
+  console.log(tag, 'hscroll', await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]));
+  await ctx.close();
+}
+console.log('ERRS', errs); await b.close();

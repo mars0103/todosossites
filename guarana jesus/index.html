@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guaraná Jesus | O sonho cor-de-rosa do Maranhão</title>
+<meta name="description" content="Conceito de design imersivo para o Guaraná Jesus, o refrigerante cor-de-rosa nascido em São Luís em 1927. Sem vínculo oficial com a marca.">
+<meta name="theme-color" content="#B80F5C">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="preload" href="fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/logo.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body class="loading">
+
+<div id="splash" aria-hidden="true">
+  <div class="sp-tiles" id="sp-tiles"></div>
+  <div class="sp-card">
+    <img src="assets/logo.webp" alt="" width="520" height="312">
+    <p>O sonho cor-de-rosa</p>
+    <i class="sp-bar"><b></b></i>
+  </div>
+</div>
+
+<script>new PerformanceObserver((l, o) => { const e = l.getEntriesByName("first-contentful-paint")[0]; if (e) { window.__painted = e.startTime; o.disconnect(); } }).observe({ type: "paint", buffered: true });</script>
+
+<header class="hd" id="hd">
+  <a class="hd-logo" href="#top" aria-label="Guaraná Jesus, voltar ao início"><img src="assets/logo.webp" alt="Guaraná Jesus" width="160" height="96"></a>
+  <p class="hd-tag">São Luís, Maranhão <span>desde 1927</span></p>
+</header>
+
+<main id="top">
+  <section id="story" aria-labelledby="h1">
+    <div class="stage" id="stage">
+      <div class="sr">
+        <p>A história do Guaraná Jesus contada pela rolagem: o refrigerante cor-de-rosa criado em São Luís pelo farmacêutico Jesus Norberto Gomes, a fórmula secreta, a garrafa gelada servida no copo, o Maranhão dos Lençóis, do bumba meu boi e do reggae, e a linha do tempo até os cem anos em 2027.</p>
+      </div>
+
+      <!-- fundo: parede de azulejos, cenários do Maranhão -->
+      <div id="wall" aria-hidden="true"></div>
+      <div id="frame" aria-hidden="true"></div>
+
+      <div id="ma" aria-hidden="true">
+        <div class="scene sc-len" id="sc-len"><img src="assets/lencois.webp" alt=""></div>
+        <div class="scene sc-boi" id="sc-boi"><img src="assets/boi.webp" alt=""></div>
+        <div class="scene sc-reg" id="sc-reg"><div class="radiola" id="radiola"></div></div>
+        <div class="seam" id="seam"></div>
+      </div>
+
+      <div class="fin-text" id="ftext" aria-hidden="true"></div>
+
+      <!-- tipografia gigante (atrás da garrafa) -->
+      <h1 id="h1" class="gt gt-hero"><span class="ln">O sonho</span><span class="ln hl">cor-de-rosa</span><span class="ln sm">do Maranhão</span></h1>
+      <div class="gt gt-year" aria-hidden="true"><span class="ln">1927</span></div>
+      <div class="gt gt-cravo" aria-hidden="true"><span class="ln">Cravo</span></div>
+      <div class="gt gt-canela" aria-hidden="true"><span class="ln">Canela</span></div>
+      <div class="gt gt-guar" aria-hidden="true"><span class="ln">Guaraná</span></div>
+      <div class="gt gt-ice" aria-hidden="true"><span class="ln">Bem</span><span class="ln">gelado</span></div>
+      <div class="gt gt-pour" aria-hidden="true"><span class="ln">Gelo</span><span class="ln">no copo</span></div>
+      <div class="gt gt-len" aria-hidden="true"><span class="ln">Lençóis</span></div>
+      <div class="gt gt-boi" aria-hidden="true"><span class="ln">Bumba</span><span class="ln">meu boi</span></div>
+      <div class="gt gt-reg" aria-hidden="true"><span class="ln">Reggae</span></div>
+
+      <canvas id="gl" aria-hidden="true"></canvas>
+
+      <!-- fórmula secreta -->
+      <aside class="formula" id="formula" aria-label="A fórmula secreta">
+        <p class="f-h">A fórmula secreta</p>
+        <p class="f-n"><b>17</b> ingredientes, diz a lenda</p>
+        <div class="f-grid" id="f-grid"></div>
+        <p class="f-s">Três sabores aparecem. O resto fica em São Luís.</p>
+      </aside>
+
+      <div class="serve" id="serve">
+        <button type="button" id="more-ice">Mais uma pedra de gelo</button>
+      </div>
+
+      <!-- linha do tempo -->
+      <div class="rail" id="rail">
+        <p class="rail-h"><span>Quase um século</span> de rosa</p>
+        <ol class="rail-track" id="track">
+          <li><b>1927</b><p>Em São Luís, o farmacêutico Jesus Norberto Gomes chega à receita do guaraná cor-de-rosa.</p></li>
+          <li><b>1980</b><p>A família vende a marca à Companhia Maranhense de Refrigerantes, franqueada da Coca-Cola.</p></li>
+          <li><b>2001</b><p>A Coca-Cola compra a marca. O nome, a cor e o jeito do Maranhão continuam.</p></li>
+          <li><b>2008</b><p>Os maranhenses votam na nova embalagem. Vence a inspirada nos azulejos de São Luís.</p></li>
+          <li><b>2023</b><p>A Lei estadual 12.071 reconhece o Guaraná Jesus como Patrimônio Histórico e Cultural do Maranhão.</p></li>
+          <li class="now"><b>2027</b><p>Cem anos do sonho cor-de-rosa.</p></li>
+        </ol>
+      </div>
+
+      <div class="caps">
+        <div class="cap cap0"><b>Desde 1927</b><p>Refrigerante de guaraná, doce, com um gosto que lembra cravo e canela. Nascido em São Luís.</p></div>
+        <div class="cap cap-az"><b>A cidade dos azulejos</b><p>São os azulejos do centro histórico de São Luís que inspiram o desenho do rótulo.</p><small>Azulejo: Prburley e Aristeas, Wikimedia Commons, CC BY 4.0</small></div>
+        <div class="cap cap1"><b>Capítulo 01 · A farmácia</b><p>O farmacêutico Jesus Norberto Gomes resolveu fazer refrigerante. A primeira receita saiu amarga e não agradou. Ele continuou testando.</p></div>
+        <div class="cap cap2"><b>Capítulo 02 · O sabor</b><p>Quem prova reconhece o doce, o guaraná e um fundo que lembra cravo e canela.</p></div>
+        <div class="cap cap3"><b>Capítulo 03 · A garrafa</b><p>Suando na mesa, com as bolhas subindo. É assim que o rosa gosta de chegar.</p></div>
+        <div class="cap cap4"><b>Capítulo 04 · No copo</b><p>Tira a tampa, enche o copo e deixa o gás fazer o resto.</p></div>
+        <div class="cap cap5"><b>O sabor de viver o Maranhão</b><p>Dunas brancas e lagoas de água da chuva no Parque Nacional dos Lençóis Maranhenses.</p><small>Foto: Micael 106, Wikimedia Commons, CC BY-SA 3.0</small></div>
+        <div class="cap cap6"><b>São João</b><p>O boi dança entre bandeirinhas. O Bumba meu boi do Maranhão é Patrimônio Imaterial da Humanidade pela Unesco desde 2019.</p><small>Foto: Mauricioalexandre55, Wikimedia Commons, CC BY-SA 4.0</small></div>
+        <div class="cap cap7"><b>Jamaica brasileira</b><p>São Luís é a Capital Nacional do Reggae, terra das radiolas: paredes de som que fazem a festa.</p></div>
+      </div>
+
+      <div class="hint" id="hint" aria-hidden="true"><span>Role para provar</span><i></i></div>
+
+      <div class="fin" id="fin">
+        <p class="fin-h">Em 2027 o sonho faz <em>100 anos</em></p>
+        <p class="dhint">Arraste para girar a garrafa</p>
+      </div>
+      <footer class="ft" id="ft">
+        <p>Conceito de design, sem vínculo oficial com o Guaraná Jesus ou a Coca-Cola. Marcas e imagens pertencem aos titulares.</p>
+        <p class="ft-c">Modelo 3D "Guaraná Jesus" de JP (Sketchfab), CC BY 4.0, adaptado. Créditos completos no README.</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

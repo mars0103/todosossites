@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport:{ width:1440, height:900 } });
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://localhost:5173/moda/',{waitUntil:'networkidle'}); await p.waitForTimeout(6500);
+await p.evaluate(()=>document.querySelector('#destaque').scrollIntoView()); await p.waitForTimeout(1800);
+await p.click('#sw button[data-c=terracota]'); await p.waitForTimeout(1600);
+await p.hover('#zoom',{position:{x:200,y:200}}); await p.waitForTimeout(1200);
+await p.screenshot({path:'out/t1.png'});
+await p.mouse.move(5,5); await p.click('#fAdd'); await p.waitForTimeout(1500);
+await p.click('.ci .qty button[data-a=inc]'); await p.waitForTimeout(600);
+await p.screenshot({path:'out/t2.png'});
+await p.keyboard.press('Escape'); await p.waitForTimeout(900);
+await p.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight)); await p.waitForTimeout(2500);
+await p.screenshot({path:'out/t3.png'});
+console.log(errs, await p.textContent('#cartSub'), await p.textContent('#bagCnt'));
+await b.close();

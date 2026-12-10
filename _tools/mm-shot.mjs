@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const mode=process.argv[2]||'d'; const [W,H]= mode==='m'?[390,844]:[1440,900];
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:mode==='m'?2:1,hasTouch:mode==='m'})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())});
+await p.goto('http://localhost:5174/milkymoo/?fps=0',{waitUntil:'networkidle'}); await p.waitForTimeout(5000);
+const out=`D:/sites/_tools/out/mm-${mode}-`;
+await p.screenshot({path:out+'hero.png'});
+console.log('errs',JSON.stringify(errs.slice(0,8)));
+await b.close();

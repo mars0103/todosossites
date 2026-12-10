@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte o seu BYD · Conceito com test drive</title>
+<meta name="description" content="Conceito de design: monte um BYD em 3D, troque cor e rodas e saia dirigindo no test drive com o controle do videogame. Sem vínculo oficial com a BYD.">
+<meta name="theme-color" content="#252728">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Montserrat-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body class="is-loading mode-hero">
+<script>window.__t0=performance.now();setTimeout(function(){document.body.classList.remove("is-loading");window.__splashMs=performance.now()-window.__t0},/nosplash/.test(location.search)?0:3000)</script>
+
+<div id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <img class="pre-logo" src="assets/brand/byd-logo-dark.svg" alt="" width="260" height="52">
+    <p class="pre-slogan">Build Your Dreams</p>
+    <div class="pre-bar"><i></i></div>
+    <p class="pre-s">Monte o seu BYD e saia dirigindo</p>
+  </div>
+</div>
+
+<canvas id="gl" aria-label="Visualização 3D do carro" role="img"></canvas>
+
+<header id="top">
+  <a id="brand" href="./" aria-label="Monte o seu BYD, início"><img src="assets/brand/byd-logo-white.svg" alt="BYD" width="104" height="21"><span class="b-div"></span><span class="b-txt">Monte o seu BYD</span></a>
+  <div id="top-right">
+    <div id="total" hidden aria-live="polite"><span class="t-lab">Total estimado</span><strong id="total-v">R$ 0</strong></div>
+    <button id="btn-swap" class="pill ghost" type="button" hidden>Trocar modelo</button>
+    <button id="btn-drive-top" class="pill drv" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3zm1 4v2H6v2h2v2h2v-2h2v-2h-2V8zm8 4a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg>Test drive</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- Escolha do modelo -->
+  <section id="hero" aria-label="Escolha o modelo">
+    <div class="hero-head">
+      <p class="eyebrow">Conceito · Três modelos em 3D</p>
+      <h1>Monte o seu BYD.<br><span>Depois saia dirigindo.</span></h1>
+      <p class="hero-sub">Escolha o modelo, troque cor e rodas, veja o total estimado e leve o carro para o test drive usando o controle do seu videogame.</p>
+    </div>
+    <div id="hero-info" aria-live="polite"><b id="hi-name"></b><span id="hi-note"></span></div>
+    <div id="cards" role="list"></div>
+  </section>
+
+  <!-- Montador -->
+  <section id="build" hidden aria-label="Montador">
+    <div id="stage">
+      <div id="st-load" hidden><i></i><span>Carregando modelo 3D</span></div>
+      <p id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12H3m0 0l3-3m-3 3l3 3M17 12h4m0 0l-3-3m3 3l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg><span>Arraste para girar, role para aproximar</span></p>
+      <div id="st-ui">
+        <div class="grp" id="views" role="group" aria-label="Ângulos do carro">
+          <button type="button" data-view="front">Frente</button>
+          <button type="button" data-view="side">Lateral</button>
+          <button type="button" data-view="rear">Traseira</button>
+          <button type="button" data-view="three">3/4</button>
+          <button type="button" data-view="spin" aria-label="Giro de 360 graus">360°</button>
+        </div>
+        <div class="grp" id="scenes" role="group" aria-label="Cenário"></div>
+      </div>
+      <div id="st-cap" aria-live="polite"><b id="cap-n"></b><span id="cap-s"></span></div>
+      
+    </div>
+
+    <aside id="panel" aria-label="Opções">
+      <nav id="steps" aria-label="Etapas"><ol></ol></nav>
+      <div id="p-scroll">
+        <div id="p-body">
+          <p class="kicker" id="p-kick"></p>
+          <h2 id="p-title"></h2>
+          <p id="p-desc"></p>
+          <div id="p-opts"></div>
+        </div>
+      </div>
+      <div id="p-foot">
+        <button id="btn-prev" class="btn ghost" type="button" aria-label="Voltar uma etapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="btn-next" class="btn blue" type="button"><span id="next-t">Próximo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Test drive -->
+  <section id="drive" hidden aria-label="Test drive">
+    <div id="d-top">
+      <button id="d-exit" class="pill ghost" type="button">Voltar ao montador <kbd>Start</kbd></button>
+      <div id="d-car"><b id="d-name"></b><span id="d-spec"></span></div>
+      <div id="d-right">
+        <span id="d-pad" class="chip">Teclado</span>
+        <button id="d-mute" class="pill ghost" type="button" aria-pressed="false">Som: ligado</button>
+      </div>
+    </div>
+    <div id="hud">
+      <div id="spd"><strong id="spd-v">0</strong><span>km/h</span></div>
+      <div id="spd-bar"><i id="spd-fill"></i></div>
+      <div id="hud-row"><span id="h-gear">D</span><span id="h-cam">Terceira pessoa</span><span id="h-hb" hidden>Freio de mão</span><span id="h-lt">Faróis ligados</span></div>
+    </div>
+    <div id="d-help">
+      <div class="hp-t">Controles</div>
+      <ul id="hp-pad"><li><kbd>RT</kbd> acelera</li><li><kbd>LT</kbd> freia e ré</li><li><kbd>Analógico E</kbd> direção</li><li><kbd>Analógico D</kbd> câmera</li><li><kbd>A</kbd> buzina</li><li><kbd>B</kbd> freio de mão</li><li><kbd>X</kbd> trocar câmera</li><li><kbd>Y</kbd> faróis</li><li><kbd>Start</kbd> sair</li><li><kbd>LB</kbd><kbd>RB</kbd> trocar cor</li></ul>
+      <ul id="hp-key" hidden><li><kbd>W</kbd><kbd>S</kbd> acelera e freia</li><li><kbd>A</kbd><kbd>D</kbd> direção</li><li><kbd>Espaço</kbd> freio de mão</li><li><kbd>H</kbd> buzina</li><li><kbd>C</kbd> câmera</li><li><kbd>L</kbd> faróis</li><li><kbd>Q</kbd><kbd>E</kbd> trocar cor</li><li><kbd>R</kbd> voltar ao início</li><li><kbd>Esc</kbd> sair</li></ul>
+    </div>
+    <div id="d-conn" role="status">
+      <b>Conecte o controle e aperte qualquer botão</b>
+      <span>O navegador só enxerga o controle depois do primeiro botão pressionado. Sem controle, use W A S D, espaço e as setas.</span>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<footer id="foot">
+  <img class="f-logo" src="assets/brand/byd-logo-dark.svg" alt="BYD" width="62" height="12.5">
+  <div class="f-t"><span>Conceito de design, sem vínculo oficial com a BYD. Marcas e imagens pertencem aos titulares.</span>
+  <span class="cc">Modelos 3D: ddiaz-design (Sketchfab), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: <em>2025 BYD Seal 5 DM-i (Chazor King Destroyer 05)</em>, <em>2024 BYD Seagull</em>, <em>2024 BYD Seal 06 GT</em>. Uso só para conceito e portfólio, sem fins comerciais.</span></div>
+</footer>
+
+<script src="js/config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

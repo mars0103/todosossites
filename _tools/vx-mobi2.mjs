@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.goto('http://localhost:5174/vonixx/',{waitUntil:'load'}); await p.waitForTimeout(4500);
+await p.evaluate(()=>{__vx.setModel('mobi','249');}); await p.waitForTimeout(600);
+await p.click('#btnEnter'); await p.waitForTimeout(900); await p.evaluate(()=>__vx.goKeyIdx(0)); await p.waitForTimeout(1500);
+const run = async (id,n)=>{ await p.click(`.it[data-id=${id}]`); await p.mouse.move(720,450); await p.waitForTimeout(120); await p.mouse.click(720,450); await p.waitForTimeout(200);
+ try{await p.waitForFunction(()=>!__vx.auto,null,{timeout:15000});}catch(e){} await p.waitForTimeout(400);
+ await p.screenshot({path:`D:/sites/out/vx/w-${n}.png`,clip:{x:300,y:300,width:850,height:380}}); console.log(n, await p.evaluate(()=>JSON.stringify({c:Math.round(__vx.M.clean*100),ir:+__vx.M.ironR.toFixed(2),wet:+__vx.M.wet.toFixed(2)}))); };
+await run('vfloc','1'); await run('jet','2'); await run('strike','3'); await run('izer','4'); await run('jet','5'); await run('vmol','6'); await run('jet','7'); await run('vlub','8'); await run('towel','9'); console.log(await p.evaluate(()=>{const m=__vx.mir()[0]; const N=m.ch.length/20; const names=['film','mud','tar','iron','grit','swirl','foam','suds','ironR','wet','lube','gDirt','wax','seal','hyd','td','a','b','c','d']; return names.map((n,i)=>{let s=0,c=0,mx=0;for(let j=0;j<N;j++){const v=m.ch[i*N+j]; s+=v; if(v>.1)c++; if(v>mx)mx=v;} return n+' avg='+(s/N).toFixed(3)+' >.1:'+c+' max='+mx.toFixed(2);}).join(' | ');})); await p.waitForTimeout(3000); await p.screenshot({path:`D:/sites/out/vx/w-6late.png`,clip:{x:300,y:300,width:850,height:380}}); console.log(await p.evaluate(()=>JSON.stringify({c:Math.round(__vx.M.clean*100),wet:+__vx.M.wet.toFixed(2)})));
+await b.close();

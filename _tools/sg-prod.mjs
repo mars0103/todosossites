@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({ viewport:{width:1440,height:900} })).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push('PE '+e.message)); p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.type()+' '+m.text())});
+await p.goto('http://localhost:5174/_deploy/suggar/',{waitUntil:'load'}); await p.waitForTimeout(5000);
+await p.screenshot({path:'D:/sites/_tools/out/sg-prod-1.png'});
+await p.evaluate(()=>{window.__ft=[];let l=performance.now();const f=t=>{window.__ft.push(t-l);l=t;requestAnimationFrame(f)};requestAnimationFrame(f)});
+const slot = await p.$('text=Fogão'); if (slot) await slot.click(); await p.waitForTimeout(3500);
+await p.screenshot({path:'D:/sites/_tools/out/sg-prod-2.png'});
+const ft=await p.evaluate(()=>window.__ft.slice(3).sort((a,b)=>a-b)); console.log('p50',ft[ft.length>>1].toFixed(1),'p95',ft[Math.floor(ft.length*.95)].toFixed(1),'n',ft.length);
+console.log('body len', (await p.content()).length, 'protected?', (await p.content()).includes('Conteúdo protegido'));
+console.log('errors',errs); await b.close();

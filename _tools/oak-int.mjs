@@ -1,0 +1,33 @@
+import { chromium } from 'playwright';
+const [,, w='1440', h='900', tag='d'] = process.argv;
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport:{ width:+w, height:+h } });
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://127.0.0.1:5174/oakberry/',{waitUntil:'networkidle'});
+await p.waitForTimeout(4000);
+const sh = async n => p.screenshot({path:`out/oak-i-${tag}-${n}.png`});
+const stg = async n => p.locator('#b-stage').screenshot({path:`out/oak-s-${tag}-${n}.png`});
+await p.evaluate(()=>{const m=document.querySelector('#monte'); window.scrollTo(0,m.getBoundingClientRect().top+scrollY)});
+await p.waitForTimeout(1500); await sh('0panel');
+await p.click('#m-go');
+await p.waitForTimeout(900); await sh('1pour-a');
+await p.waitForTimeout(800); await sh('1pour-b');
+await p.waitForTimeout(700); await sh('1pour-c');
+await p.waitForTimeout(3200);
+await p.evaluate(()=>{const m=document.querySelector('#builder'); window.scrollTo(0,m.getBoundingClientRect().top+scrollY-80)});
+await p.waitForTimeout(1500); await sh('2builder');
+for (const id of ['banana','morango','granola','blueberry','coco','leitepo','chia','mel','amendoim']) { await p.click(`.ing[data-id=${id}]`,{force:true}); await p.waitForTimeout(450); }
+await p.waitForTimeout(1800); await sh('3full'); await stg('3');
+await p.click('.sz[data-id=oak]'); await p.waitForTimeout(900);
+await p.click('.bs[data-id=pita]'); await p.waitForTimeout(900);
+for (const id of ['kiwi','manga','condensado']) { await p.click(`.ing[data-id=${id}]`,{force:true}); await p.waitForTimeout(450); }
+await p.waitForTimeout(1500); await sh('4oak-pita'); await stg('4');
+await p.click('#b-close'); await p.waitForTimeout(1500); await sh('5spoon'); await stg('5');
+const st = await p.evaluate(()=>({n:__oak.state().items.length, name:document.querySelector('#r-nome').textContent, price:document.querySelector('#r-price').textContent, kcal:document.querySelector('#r-kcal').textContent}));
+console.log(JSON.stringify(st));
+await p.click('#b-close'); await p.waitForTimeout(800);
+await p.click('#b-undo'); await p.waitForTimeout(500);
+await p.click('.pron >> text=Tropical'); await p.waitForTimeout(3000); await sh('6tropical'); await stg('6');
+await p.click('#b-order'); await p.waitForTimeout(700); await sh('7order');
+console.log('erros',JSON.stringify(errs), 'hscroll', await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+await b.close();

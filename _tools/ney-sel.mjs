@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const W = +process.argv[2], H = +process.argv[3], tag = process.argv[4];
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const ctx = await b.newContext({ viewport: { width: W, height: H }, hasTouch: tag === 'm', isMobile: tag === 'm' }); const p = await ctx.newPage();
+const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+await p.goto('http://localhost:5174/neymar/?q=1&lock=1&skip=1&dtmax=0.25'); await p.waitForFunction(() => window.__game, null, { timeout: 90000 });
+await p.evaluate(() => window.__game.go('s-ney')); await p.waitForTimeout(5000);
+await p.screenshot({ path: `out/neymar-sel-${tag}-santos.png` });
+await p.click('.ncard[data-id="barca"]'); await p.waitForTimeout(4000); await p.screenshot({ path: `out/neymar-sel-${tag}-barca.png` });
+console.log(await p.evaluate(() => [...document.querySelectorAll('.ncard b')].map(e => e.textContent).join(',') + ' sw=' + (document.documentElement.scrollWidth - innerWidth)));
+console.log(errs.filter(e => !e.includes('GL Driver'))); await b.close();

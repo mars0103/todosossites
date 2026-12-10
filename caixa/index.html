@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caixa, Vem realizar | Conceito com cartão 3D</title>
+<meta name="description" content="Landing page conceito para a nova marca da CAIXA: um cartão 3D guia você pela página, do acesso rápido à abertura de conta. Site conceito, sem vínculo oficial com a CAIXA.">
+<meta name="theme-color" content="#0033FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230033FF'/%3E%3Cpath d='M16 16 8 8h4l4 4 4-4h4zM16 16l-8 8h4l4-4 4 4h4z' fill='%23fff'/%3E%3Cpath d='M16 16l4-4h4l-8 8zM16 16l-4 4H8l8-8z' fill='%23FF8A16'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/CaixaDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/CaixaText-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body class="loading">
+
+<!-- preloader -->
+<div id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <svg class="pre-logo" viewBox="0 0 109.9 26.6" aria-hidden="true">
+      <g class="pre-word" fill="#fff">
+        <path d="m106.8,2.3C104.7.5,101.9,0,98.3,0h-8.9v6.7h7.1c3.7,0,5.4.7,5.7,3.4h-2.7c-8.2,0-12.6,3.2-12.6,9,0,5.2,3.6,7.5,8.1,7.5,2.8,0,5.5-.9,7.5-3.2.6,1.6,1.8,2.8,4.1,2.8h3.3v-15.4c-.1-3.6-.9-6.6-3.1-8.5h0Zm-4.7,14.2c0,2.6-2.1,4.2-4.6,4.2-2,0-3.1-.9-3.1-2.4,0-1.8,1.4-3,5.7-3h2.1v1.2h-.1Z"/>
+        <path d="m40.7,2.3C38.6.5,35.8,0,32.2,0h-8.9v6.7h7.1c3.7,0,5.4.7,5.7,3.4h-2.7c-8.2,0-12.6,3.2-12.6,9,0,5.2,3.6,7.5,8.1,7.5,2.8,0,5.5-.9,7.5-3.2.6,1.6,1.8,2.8,4.1,2.8h3.3v-15.4c0-3.6-.9-6.6-3.1-8.5h0Zm-4.6,14.2c0,2.6-2.1,4.2-4.6,4.2-2,0-3.1-.9-3.1-2.4,0-1.8,1.4-3,5.7-3h2.1v1.2h-.1Z"/>
+        <path d="m8,13.1c0,4.1,2.6,6.4,6.8,6.4h4v6.7h-4.6c-8.4,0-14.2-4.3-14.2-13.1S5.8,0,14.2,0h4.5v6.7h-4c-4.1.1-6.7,2.3-6.7,6.4h0Z"/>
+        <rect x="47.5" y="0" width="8" height="26.2"/>
+      </g>
+      <g class="pre-x">
+        <path class="px px-a" fill="#ff8a16" d="m71.8,7.8v10.6s-7.1,5.9-7.9,6.6c-.8.7-1.9,1.2-3.1,1.2h-2v-7.5l13-10.9h0Z"/>
+        <path class="px px-b" fill="#fff" d="m71.8,7.8v10.6s7.1,5.9,7.9,6.6c.8.7,1.9,1.2,3.1,1.2h2v-7.5l-13-10.9h0Z"/>
+        <path class="px px-c" fill="#fff" d="m63.9,1.2c-.8-.7-1.9-1.2-3.1-1.2h-2v7.5l6.6,5.6,6.4-5.3h0s-7.1-6-7.9-6.6Z"/>
+        <path class="px px-d" fill="#ff8a16" d="m82.8,0C81.6,0,80.5.5,79.7,1.2c-.8.6-7.9,6.6-7.9,6.6h0l6.4,5.3,6.6-5.5V.1h-2V0Z"/>
+      </g>
+    </svg>
+    <div class="pre-line"><i></i></div>
+  </div>
+</div>
+
+<!-- cabeçalho -->
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="hd-logo" href="#hero" aria-label="CAIXA, início"><img src="assets/ui/caixa-neg.svg" alt="caixa" width="110" height="27"></a>
+    <button class="hd-burger" aria-label="Menu" type="button" id="burger"><span></span><span></span><span></span></button>
+    <nav class="hd-nav" id="nav" aria-label="Principal">
+      <a href="#acesso">Acesso rápido</a>
+      <a href="#plano">Planos</a>
+      <a href="#cartoes">Cartões</a>
+      <a href="#futuro">Futuro</a>
+      <a href="#peca">Peça o seu</a>
+    </nav>
+    <div class="hd-right">
+      <button class="hd-search" type="button" aria-label="Busque na CAIXA"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15 15 5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Busque na CAIXA</span></button>
+      <button class="hd-login" type="button" data-sim><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10H7Zm2.2 0h5.6V7a2.8 2.8 0 0 0-5.6 0v3Z" fill="currentColor"/></svg>Acessar minha conta</button>
+    </div>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fb" aria-hidden="true"></div>
+<div id="cardhit" role="button" tabindex="0" aria-label="Cartão CAIXA em 3D. Arraste para girar. Clique ou pressione Enter para virar."></div>
+
+<main id="main">
+
+  <!-- 1. HERO -->
+  <section class="hero" id="hero" aria-label="Vem realizar">
+    <h1 class="sr">Vem realizar. Uma nova marca. Uma Caixa ainda mais digital.</h1>
+    <div class="hero-sky" aria-hidden="true">
+      <i class="sh sun"></i>
+      <img class="hero-word" src="assets/ui/caixa-azul.svg" alt="" fetchpriority="high">
+      <svg class="sh leaves" viewBox="0 0 220 200"><path d="M0 200V60C70 62 120 105 125 160c-45-10-90 2-125 40Z" fill="#00B62E"/><path d="M0 200V110c52 4 100 36 120 90Z" fill="#206946"/><path d="M60 200c10-52 55-90 110-92 2 52-30 92-110 92Z" fill="#00B62E"/><path d="M110 200c4-30 28-52 62-58-2 32-22 52-62 58Z" fill="#206946"/></svg>
+      <i class="sh lilac"></i>
+      <i class="sh quarter"></i>
+      <img class="sh cloud c1" src="assets/home/hero-cloud.webp" alt="" width="196" height="66">
+      <img class="sh cloud c2" src="assets/home/hero-cloud.webp" alt="" width="196" height="66">
+      <img class="sh bird" src="assets/home/hero-bird.webp" alt="" width="390" height="210">
+    </div>
+    <div class="slot" id="slot-hero"></div>
+    <div class="hero-copy" aria-hidden="true">
+      <p class="hl">Vem <em>realizar</em></p>
+      <p class="sub"><b>Uma nova marca.</b><br>Uma Caixa<br>ainda mais digital.</p>
+    </div>
+    <a class="cue" href="#acesso"><span>Role e siga o cartão</span><i><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 4v12m0 0 5-5m-5 5-5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+  </section>
+
+  <!-- 2. ACESSO RÁPIDO + NFC -->
+  <section class="acesso sticky-sec" id="acesso" aria-labelledby="t-acesso">
+    <div class="stick">
+      <div class="panel peach">
+        <i class="panel-art l"></i><i class="panel-art r"></i>
+        <div class="ac-grid">
+          <div class="ac-left">
+            <h2 id="t-acesso">Acesso Rápido</h2>
+            <p class="lead">O que você mais usa, a um toque. Inclusive no cartão.</p>
+            <ul class="tiles">
+              <li><a href="#acesso" data-sim><b>Abrir conta</b></a></li>
+              <li><a href="#acesso" data-sim><b>Benefício social</b></a></li>
+              <li><a href="#acesso" data-sim><b>2ª via de boletos</b></a></li>
+              <li><a href="#acesso" data-sim><b>Renegociar dívidas</b></a></li>
+              <li><a href="#acesso" data-sim><b>Meus contratos</b></a></li>
+              <li><a href="#acesso" data-sim><b>Venda de imóveis</b></a></li>
+            </ul>
+          </div>
+          <div class="ac-right">
+            <div class="slot" id="slot-ac1"></div>
+            <div class="phone" id="phone" aria-hidden="true">
+              <div class="nfc"><i></i><i></i><i></i></div>
+              <div class="phone-in">
+                <div class="scr scr-wait">
+                  <img src="assets/ui/caixa-neg.svg" alt="" class="scr-logo">
+                  <p>Aproxime o cartão</p>
+                  <svg viewBox="0 0 48 48" width="44" height="44"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M16 14c4 6 4 14 0 20"/><path d="M23 9c6 9 6 21 0 30"/><path d="M30 4c8 12 8 28 0 40"/></g></svg>
+                </div>
+                <div class="scr scr-ok">
+                  <svg class="ok" viewBox="0 0 80 80" width="76" height="76"><circle cx="40" cy="40" r="34" fill="#00B62E"/><path d="m25 41 10 10 21-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <h3>Pagamento aprovado</h3>
+                  <p>R$ 38,90<br><small>Padaria do Bairro</small></p>
+                </div>
+              </div>
+            </div>
+            <div class="slot" id="slot-ac2"></div>
+            <div class="slot" id="slot-ac3"></div>
+            <p class="ac-cap"><span class="c1">Aproxime.</span><span class="c2">Aprovado.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PLANO BOM -->
+  <section class="plano" id="plano" aria-labelledby="t-plano">
+    <div class="plano-band">
+      <div class="plano-head">
+        <h2 id="t-plano" data-r>Plano bom é plano<br>que sai do papel</h2>
+        <p class="lead" data-r>No seu ritmo, do seu jeito, com a Caixa junto</p>
+      </div>
+      <div class="slot" id="slot-pl"></div>
+    </div>
+    <div class="rows">
+      <article class="row row-hab" id="row-hab">
+        <figure class="ph" data-r><img src="assets/home/plano-habitacao-1280.webp" alt="Casal se abraça com a chave do novo imóvel na mão" loading="lazy" width="1280" height="721"></figure>
+        <div class="tx" data-r>
+          <h3>Habitação</h3>
+          <p>Comprar, construir ou reformar: seu plano começa aqui.</p>
+          <a class="more" href="#plano" data-sim><span>Conhecer</span><i><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 10h10.4M10.4 15l5-5-5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        </div>
+        <div class="slot v" id="slot-hab"></div>
+      </article>
+      <article class="row row-cred rev" id="row-cred">
+        <figure class="ph" data-r><img src="assets/home/plano-credito-1280.webp" alt="Mulher sorri enquanto organiza o crédito pelo notebook e cartão" loading="lazy" width="1280" height="721"></figure>
+        <div class="tx" data-r>
+          <h3>Crédito</h3>
+          <p>Crédito que resolve a vida e deixa você dormir em paz.</p>
+          <a class="more" href="#plano" data-sim><span>Conhecer</span><i><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 10h10.4M10.4 15l5-5-5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        </div>
+        <div class="slot" id="slot-cred"></div>
+      </article>
+      <article class="row row-car" id="row-car">
+        <figure class="ph" data-r><img src="assets/home/plano-cartoes-1280.webp" alt="Mulher sorri segurando um cartão azul da Caixa contra o céu" loading="lazy" width="1280" height="721"></figure>
+        <div class="tx" data-r>
+          <h3>Cartões</h3>
+          <p>Tem cartão pra cada jeito de viver. Escolha o seu.</p>
+          <a class="more" href="#cartoes"><span>Conhecer</span><i><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 10h10.4M10.4 15l5-5-5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        </div>
+        <div class="slot" id="slot-car"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. CARTÕES (giro 360) -->
+  <section class="cartoes sticky-sec" id="cartoes" aria-labelledby="t-cartoes">
+    <div class="stick">
+      <div class="car-bg" aria-hidden="true"><img src="assets/ui/caixa-mono.svg" alt=""></div>
+      <div class="car-in">
+        <div class="car-tx">
+          <p class="kick">Cartões</p>
+          <h2 id="t-cartoes">Um cartão pra cada jeito de viver</h2>
+          <ul class="ticks">
+            <li>Aproximou, pagou</li>
+            <li>Limite e fatura no app</li>
+            <li>Cartão virtual na hora</li>
+          </ul>
+          <div class="pills" id="cpills" role="tablist" aria-label="Cores do cartão"></div>
+          <p class="hint"><span class="dot"></span>Arraste o cartão para girar. Clique para virar.</p>
+        </div>
+        <div class="car-slot"><div class="slot" id="slot-cartoes"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FUTURO -->
+  <section class="futuro sticky-sec" id="futuro" aria-labelledby="t-futuro">
+    <div class="stick">
+      <div class="fu-head">
+        <h2 id="t-futuro">Quem planeja hoje<br>colhe amanhã</h2>
+        <p class="lead">Cuide do seu dinheiro, proteja o que importa e conquiste seus objetivos</p>
+        <div class="tabs" role="tablist" aria-label="Futuro" id="ftabs">
+          <button role="tab" class="on" data-i="0" type="button">Investimentos</button>
+          <button role="tab" data-i="1" type="button">Seguros</button>
+          <button role="tab" data-i="2" type="button">Open Finance</button>
+        </div>
+      </div>
+      <div class="fu-stage">
+        <div class="fu-imgs">
+          <img class="on" src="assets/home/futuro-investimentos-2k.webp" alt="Ilustração: mulher com tablet diante de uma cidade e ponte" width="1900" height="735">
+          <img loading="lazy" src="assets/home/futuro-seguros-2k.webp" alt="Ilustração: homem com celular, cachorro e pássaro em uma cidade colorida" width="1900" height="735">
+          <img loading="lazy" src="assets/home/futuro-open-finance-2k.webp" alt="Ilustração: mulher com notebook e ícones de serviços financeiros" width="1900" height="735">
+        </div>
+        <div class="slot" id="slot-fu"></div>
+        <div class="fu-card front">
+          <div class="fc on"><h3>Investimentos</h3><p>Faça o dinheiro render do seu jeito, com opções para cada prazo e cada objetivo.</p><a class="more" href="#futuro" data-sim><span>Conhecer</span><i><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 10h10.4M10.4 15l5-5-5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+          <div class="fc"><h3>Seguros</h3><p>Seguro, previdência, consórcio e capitalização pra proteger o que é seu.</p><a class="more" href="#futuro" data-sim><span>Conhecer</span><i><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 10h10.4M10.4 15l5-5-5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+          <div class="fc"><h3>Open Finance</h3><p>Reúna suas contas em um só lugar e escolha quando compartilhar seus dados.</p><a class="more" href="#futuro" data-sim><span>Conhecer</span><i><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 10h10.4M10.4 15l5-5-5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PEÇA O SEU -->
+  <section class="peca" id="peca" aria-labelledby="t-peca">
+    <div class="peca-in">
+      <h2 id="t-peca" data-r>Peça o seu</h2>
+      <p class="lead" data-r>Escolha a cor, escreva seu nome e veja o cartão ganhar a sua cara.</p>
+      <div class="peca-stage"><div class="peca-bg" aria-hidden="true"><img src="assets/ui/caixa-mono.svg" alt=""></div><div class="slot" id="slot-peca"></div></div>
+      <form class="cfg" id="cfg" autocomplete="off" onsubmit="return false" data-r>
+        <label class="fld"><span>Nome no cartão</span><input id="nm" type="text" maxlength="22" placeholder="Seu nome" spellcheck="false" autocomplete="off"></label>
+        <div class="fld"><span id="lb-cor">Cor</span><div class="sw" id="sw" role="radiogroup" aria-labelledby="lb-cor"></div></div>
+        <div class="cfg-act">
+          <button type="button" class="btn ghost" id="flip">Ver verso</button>
+          <button type="button" class="btn solid" id="open"><span>Abrir conta</span><svg viewBox="0 0 20 20" width="18" height="18"><path d="M5 10h10.4M10.4 15l5-5-5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <p class="sim">Simulação local. Nenhum dado é coletado ou enviado.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="ft-in">
+    <img src="assets/ui/caixa-neg.svg" alt="caixa" width="120" height="29" class="ft-logo">
+    <p class="ft-note"><b>Site conceito, sem vínculo oficial com a CAIXA.</b><br>Feito como estudo de design a partir da nova identidade "Vem realizar". Nenhum serviço bancário real é oferecido aqui.</p>
+    <button class="ft-cred" type="button" id="credBtn">Créditos</button>
+  </div>
+</footer>
+
+<!-- barra fixa -->
+<div class="cta-bar" id="bar">
+  <div class="cta-in">
+    <img src="assets/ui/parte-neg.svg" alt="" width="38" height="38" class="cta-x">
+    <b>Vem realizar</b>
+    <a class="btn out" href="#peca" id="barBtn"><span>Abrir conta</span><svg viewBox="0 0 20 20" width="18" height="18"><path d="M5 10h10.4M10.4 15l5-5-5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="credits" aria-labelledby="cr-t">
+  <div class="cr-box">
+    <h2 id="cr-t">Créditos</h2>
+    <p>Site conceito, sem vínculo oficial com a CAIXA. Feito como estudo de design e de interação, sem fins comerciais, e sem coleta de dados.</p>
+    <ul>
+      <li><b>Identidade, logotipo, tipografia (CaixaDisplay e CaixaText), ilustrações, fotografias e ícones:</b> assets originais do site caixa.gov.br, usados apenas como referência de estilo neste conceito. O pássaro e a nuvem rosa do hero foram recortados de uma ilustração da home (seção Seguros), e as fotos das seções de planos vieram dos cards da home. Todos os direitos pertencem à Caixa Econômica Federal.</li>
+      <li><b>Composição do hero</b> (logomarca gigante, formas e folhas): montada para este conceito com a logo oficial e a paleta da marca. A imagem de hero da home oficial não é usada.</li>
+      <li><b>Cartão 3D, textura, layout e animações:</b> criados para este conceito (cartão e bandeira "vela" fictícios, sem relação com instrumentos de pagamento reais).</li>
+      <li><b>Bibliotecas:</b> Three.js r160, GSAP 3.12.5 com ScrollTrigger e Lenis, todas servidas localmente.</li>
+      <li>Nenhuma foto de terceiros fora dos assets acima foi utilizada.</li>
+    </ul>
+    <button class="btn solid" id="credClose" type="button"><span>Fechar</span></button>
+  </div>
+</dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

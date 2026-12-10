@@ -1,0 +1,2 @@
+/* recortes das fotos dos pratos (assets/img/pratos): [largura, altura] */
+window.CIB_PRATOS = {"china": [900, 509], "coreia": [900, 599], "japao": [883, 541], "tailandia": [900, 576], "box-g": [859, 516], "box-p": [845, 518], "del-orange": [900, 536], "del-agridoce": [836, 484], "del-camarao": [822, 490], "del-carnebatata": [783, 445], "del-carnebrocolis": [800, 439], "del-carnelegumes": [781, 472], "del-tare": [777, 485], "del-taiwan": [776, 418], "del-xian": [840, 491], "del-xadrez": [699, 390], "yakisoba": [695, 695], "del-frangocrispy": [871, 756]};

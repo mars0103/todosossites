@@ -1,0 +1,170 @@
+/* ===== Govinho: mascote original (não oficial) ===== */
+.gv{display:block;width:100%;height:auto;overflow:visible}
+.gv *{transform-box:fill-box}
+.gv-all{transform-origin:50% 90%;transform-box:view-box;transform-origin:100px 190px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.gv-body{transform-box:view-box;transform-origin:100px 190px;animation:gv-breathe 3.8s ease-in-out infinite}
+.gv-eye{transform-origin:center;animation:gv-blink 5.2s infinite}
+.gv-eye.b{animation-delay:.04s}
+.gv-look{transition:transform .14s ease-out;transform:translate(var(--ex,0px),var(--ey,0px))}
+.gv-ant{transform-box:view-box;transform-origin:100px 46px;animation:gv-ant 3.8s ease-in-out infinite}
+.gv-shadow{transform-box:fill-box;transform-origin:center;animation:gv-sh 3.8s ease-in-out infinite}
+.gv.flip{transform:scaleX(-1)}
+@keyframes gv-breathe{50%{transform:scale(1.012,1.026)}}
+@keyframes gv-sh{50%{transform:scale(.96)}}
+@keyframes gv-ant{50%{transform:rotate(5deg)}}
+@keyframes gv-blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+
+/* partes por estado */
+.gv .m,.gv .eyes-happy,.gv .brow,.gv .sweat,.gv .dots,.gv .arm,.gv .spark{display:none}
+.gv .m-smile{display:inline}
+.gv[data-state="listen"] .m-smile,.gv[data-state="think"] .m-smile,.gv[data-state="talk"] .m-smile,.gv[data-state="happy"] .m-smile,.gv[data-state="worry"] .m-smile{display:none}
+.gv[data-state="listen"] .m-o{display:inline}
+.gv[data-state="listen"] .brow-l{display:inline}
+.gv[data-state="listen"] .gv-eye{transform:scale(1.12)}
+.gv[data-state="listen"] .gv-all{transform:rotate(3.5deg)}
+.gv[data-state="think"] .m-flat{display:inline}
+.gv[data-state="think"] .dots{display:inline}
+.gv[data-state="think"] .gv-all{transform:rotate(-3deg)}
+.gv[data-state="talk"] .m-open{display:inline;animation:gv-talk .26s ease-in-out infinite alternate;transform-origin:50% 20%}
+.gv[data-state="happy"] .m-big{display:inline}
+.gv[data-state="happy"] .gv-eye{display:none}
+.gv[data-state="happy"] .eyes-happy,.gv[data-state="happy"] .spark{display:inline}
+.gv[data-state="happy"] .gv-all{animation:gv-hop .7s cubic-bezier(.3,1.6,.5,1) 1}
+.gv[data-state="worry"] .m-frown{display:inline}
+.gv[data-state="worry"] .brow-w,.gv[data-state="worry"] .sweat{display:inline}
+.gv[data-state="worry"] .gv-all{animation:gv-shake .5s ease-in-out infinite alternate}
+.gv[data-state="point"] .arm{display:inline}
+.gv[data-state="point"] .stub-r{display:none}
+.gv[data-state="point"] .m-big{display:inline}
+.gv[data-state="point"] .m-smile{display:none}
+.gv.bounce .gv-all{animation:gv-bounce .55s cubic-bezier(.3,1.5,.5,1) 1}
+.arm{transform-box:view-box;transform-origin:156px 120px;transform:rotate(var(--arm,-20deg));animation:gv-arm .5s cubic-bezier(.3,1.5,.5,1) both}
+.dots circle{animation:gv-dot 1s infinite}
+.dots circle:nth-child(2){animation-delay:.18s}.dots circle:nth-child(3){animation-delay:.36s}
+.spark{animation:gv-spark 1.2s ease-out both}
+@keyframes gv-talk{from{transform:scaleY(.55)}to{transform:scaleY(1.1)}}
+@keyframes gv-hop{0%{transform:translateY(0)}40%{transform:translateY(-14px) scale(1.03)}100%{transform:translateY(0)}}
+@keyframes gv-bounce{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-12px) scale(.98,1.04)}60%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+@keyframes gv-shake{from{transform:translateX(-1.5px) rotate(-1deg)}to{transform:translateX(1.5px) rotate(1deg)}}
+@keyframes gv-dot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes gv-arm{from{opacity:0;transform:rotate(var(--arm,-20deg)) scaleX(.2)}to{opacity:1;transform:rotate(var(--arm,-20deg)) scaleX(1)}}
+@keyframes gv-spark{from{opacity:0;transform:scale(.2)}50%{opacity:1}to{opacity:.9;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.gv *,.gv-all{animation:none!important;transition:none!important}.gv[data-state="happy"] .gv-all,.gv[data-state="worry"] .gv-all{animation:none!important}}
+
+/* ===== hero ===== */
+.hero-gov{position:absolute;right:-8px;top:-6px;width:340px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-gov .bub{background:var(--g0);border:2px solid var(--navy);color:var(--navy);border-radius:20px 20px 20px 6px;padding:14px 18px;font-weight:600;font-size:1rem;line-height:1.35;max-width:300px;box-shadow:var(--sh2);align-self:flex-start;margin-left:18px;position:relative;min-height:56px;transition:transform .35s var(--ease)}
+.hero-gov .bub.pop{animation:pop .3s var(--ease)}
+.hero-gov .bub small{display:block;font-weight:500;color:var(--muted);font-size:.8125rem;margin-top:2px}
+.hero-gov .gvh{width:290px;filter:drop-shadow(0 18px 24px rgba(7,29,65,.18));cursor:pointer;background:none;border:0;padding:0}
+.hero-gov .gvh:focus-visible{border-radius:50%}
+.hero-gov .btn{margin-top:4px}
+.hero-in{max-width:760px}
+
+/* ===== lançador ===== */
+.gvl{position:fixed;right:28px;bottom:24px;z-index:80;display:flex;align-items:flex-end;gap:10px;border:0;background:none;padding:0;cursor:pointer}
+.gvl .gvm{width:96px;filter:drop-shadow(0 12px 16px rgba(7,29,65,.25));transition:transform .35s var(--ease)}
+.gvl:hover .gvm{transform:translateY(-4px) scale(1.04)}
+.gvl .tip{flex:none;width:max-content;background:var(--navy);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 16px;font-weight:600;font-size:.9375rem;margin-bottom:34px;box-shadow:var(--sh2);transition:opacity .4s,transform .4s var(--ease);max-width:260px;text-align:left}
+.gvl .tip.off{opacity:0;transform:translateX(12px);pointer-events:none}
+.gvl[hidden]{display:none}
+.gvl.away{pointer-events:none}
+.gvl.away .tip{opacity:1}
+.tool-gov{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+.tool-gov .tg-m{display:inline-block;width:26px;height:26px;margin-left:-6px}
+.tool-gov kbd{background:rgba(255,255,255,.2)!important;color:#fff!important}
+
+/* ===== painel de conversa ===== */
+.gvp{position:fixed;right:28px;bottom:24px;width:430px;height:min(660px,calc(100vh - 56px));background:var(--g0);border-radius:26px;box-shadow:var(--sh3),0 0 0 1px var(--line);z-index:90;display:flex;flex-direction:column;overflow:hidden;transform-origin:100% 100%;animation:gvin .4s var(--ease);transition:opacity .35s,transform .45s var(--ease)}
+.gvp[hidden]{display:none}
+.gvp.away{opacity:0;transform:translateY(40px) scale(.96);pointer-events:none}
+.gvp.full{right:50%;bottom:50%;transform:translate(50%,50%);width:min(980px,calc(100vw - 96px));height:min(86vh,860px);animation:none}
+.gvp.full.away{transform:translate(50%,60%) scale(.96)}
+.gvp.full .gvp-log{padding:28px 56px}
+.gvp.full .gvp-in,.gvp.full .gvp-chips,.gvp.full .gvp-note{padding-left:56px;padding-right:56px}
+.gvp-back{position:fixed;inset:0;background:rgba(7,29,65,.45);z-index:85;animation:fade .25s}
+.gvp-back[hidden]{display:none}
+@keyframes gvin{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.gvp-h{display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;background:var(--blue);color:#fff}
+.gvp-m{width:60px;flex:none;background:#fff;border-radius:50%;padding:6px 4px 2px;box-shadow:0 0 0 3px var(--yellow)}
+.gvp-h b{display:block;font-size:1.25rem;line-height:1.1;color:#fff}
+.gvp-h small{font-size:.8125rem;opacity:.9}
+.gvp-tools{margin-left:auto;display:flex;gap:6px}
+.gvp-tools button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:background .2s}
+.gvp-tools button:hover{background:rgba(255,255,255,.3)}
+.gvp-log{flex:1;overflow:auto;padding:20px 18px;display:flex;flex-direction:column;gap:12px;background:var(--bg);scroll-behavior:smooth}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;font-size:.96875rem;line-height:1.5;animation:msgin .35s var(--ease)}
+@keyframes msgin{from{opacity:0;transform:translateY(10px)}}
+.msg.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:5px}
+.msg.g{align-self:flex-start;background:var(--g0);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:5px;box-shadow:var(--sh1)}
+.msg.g b{color:var(--navy)}
+.msg ul,.msg ol{margin:8px 0 4px;padding-left:20px}.msg li{margin:3px 0}
+.msg .w{display:none}.msg .w.on{display:inline}
+.msg a{font-weight:600}
+.typing{display:flex;gap:5px;padding:14px 16px;align-self:flex-start;background:var(--g0);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:5px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:gv-dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+.gv-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gv-acts button,.gvp-chips button,.pick button{border:1.5px solid var(--blue);background:var(--g0);color:var(--blue);border-radius:100px;padding:8px 14px;font-weight:600;font-size:.875rem;transition:all .2s var(--ease)}
+.gv-acts button.p{background:var(--blue);color:#fff}
+.gv-acts button:hover,.gvp-chips button:hover,.pick button:hover{transform:translateY(-2px);box-shadow:var(--sh1);background:var(--blue-xl)}
+.gv-acts button.p:hover{background:var(--blue-d)}
+.gv-acts button:disabled{opacity:.5;transform:none;cursor:default}
+.gvp-chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 18px 0;background:var(--bg);min-height:10px}
+.gvp-chips:empty{padding:0}
+.gvp-chips button{animation:msgin .3s var(--ease) both}
+.gvp-log .done{align-self:stretch;display:flex;gap:12px;align-items:center;background:var(--green-l);border:1px solid #BFE3BC;border-radius:14px;padding:12px 14px;font-size:.9rem;color:#0C4F13;animation:msgin .35s var(--ease)}
+.gvp-log .done .ic{width:22px;height:22px;flex:none;background:var(--green);color:#fff;border-radius:50%;padding:4px;stroke-width:3}
+.gvp-log .done b{color:#0C4F13}
+.gvp-log .done button{margin-left:auto;border:0;background:transparent;color:#0C4F13;font-weight:700;text-decoration:underline;font-size:.875rem;padding:4px 6px}
+.docpick{display:grid;gap:8px;margin-top:10px}
+.docpick label{display:flex;gap:10px;align-items:flex-start;background:var(--g2);padding:10px 12px;border-radius:12px;cursor:pointer;font-size:.9rem}
+.docpick input{margin-top:3px;width:18px;height:18px;accent-color:var(--green)}
+.gvp-in{display:flex;gap:8px;padding:12px 18px 4px;background:var(--bg)}
+.gvp-in input{flex:1;border:2px solid var(--g4);border-radius:100px;height:48px;padding:0 20px;font:500 1rem "Rawline";background:var(--g0);color:var(--ink);min-width:0}
+.gvp-in input:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 4px rgba(19,81,180,.18)}
+.gvp-in button{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none;transition:transform .2s var(--ease),background .2s}
+.gvp-in button:hover{background:var(--blue-d);transform:scale(1.06)}
+.gvp-in .mic{background:var(--g0);color:var(--blue);border:2px solid var(--blue)}
+.gvp-in .mic.on{background:var(--red);color:#fff;border-color:var(--red);animation:pulse 1.2s infinite}
+.gvp-note{background:var(--bg);font-size:.75rem;color:var(--muted);padding:6px 18px 14px;line-height:1.35}
+
+/* ===== spotlight ===== */
+.spot{position:fixed;z-index:120;pointer-events:none;border-radius:16px;box-shadow:0 0 0 9999px rgba(7,29,65,.55);transition:all .45s var(--ease);opacity:0}
+.spot.on{opacity:1}
+.spot::after{content:"";position:absolute;inset:-6px;border-radius:20px;border:4px solid var(--yellow);animation:halo 1.3s ease-out infinite}
+@keyframes halo{from{transform:scale(.97);opacity:1}to{transform:scale(1.06);opacity:0}}
+.spot-lbl{position:fixed;z-index:121;background:var(--yellow);color:var(--navy);font-weight:700;padding:8px 14px;border-radius:100px;font-size:.9rem;box-shadow:var(--sh2);pointer-events:none;opacity:0;transition:opacity .3s}
+.spot-lbl.on{opacity:1}
+html[data-hc="1"] .gvp,html[data-hc="1"] .msg.g,html[data-hc="1"] .gvp-in input{background:#000;color:#fff;border:2px solid #fff}
+html[data-hc="1"] .gvp-log,html[data-hc="1"] .gvp-chips,html[data-hc="1"] .gvp-in,html[data-hc="1"] .gvp-note{background:#000;color:#fff}
+html[data-hc="1"] .msg.u,html[data-hc="1"] .gvp-h,html[data-hc="1"] .gv-acts button.p{background:#FFCD07;color:#000}
+html[data-hc="1"] .gvp-h b,html[data-hc="1"] .gvp-h small{color:#000}
+html[data-hc="1"] .msg.g b{color:#FFCD07}
+html[data-hc="1"] .gv-acts button,html[data-hc="1"] .gvp-chips button{background:#000;color:#FFCD07;border-color:#FFCD07}
+html[data-hc="1"] .hero-gov .bub{background:#000;color:#fff;border-color:#fff}
+html[data-hc="1"] .gvp-log .done{background:#000;color:#fff;border:2px solid #FFCD07}
+html[data-hc="1"] .gvp-log .done b,html[data-hc="1"] .gvp-log .done button{color:#FFCD07}
+
+.top-in{gap:20px}.nav{margin-left:0}.nav a{padding:10px 12px}.brand-tag{display:none}
+.tools{gap:5px}
+
+/* props, onda, caminhada */
+.gv .prop{display:none}
+.gv[data-prop~="glasses"] .p-glasses{display:inline}
+.gv[data-prop~="clip"] .p-clip{display:inline}.gv[data-prop~="clip"] .stub-l{display:none}
+.gv[data-prop~="stamp"] .p-stamp{display:inline}.gv[data-prop~="stamp"] .stub-r{display:none}
+.gv[data-prop~="stamp"] .p-stamp{transform-box:view-box;transform-origin:169px 120px}
+.gv.stamping .p-stamp{animation:gv-stamp .55s cubic-bezier(.5,0,.3,1) 1}
+@keyframes gv-stamp{0%{transform:translateY(0)}35%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(8px)}100%{transform:none}}
+.gv[data-state="wave"] .arm{display:inline;--arm:-55deg;animation:gv-wave .5s ease-in-out infinite alternate}
+.gv[data-state="wave"] .stub-r{display:none}
+.gv[data-state="wave"] .m-big,.gv[data-state="wave"] .gv-eye{display:inline}
+.gv[data-state="wave"] .m-smile{display:none}
+.gv[data-state="wave"] .eyes-happy{display:none}
+@keyframes gv-wave{from{transform:rotate(-75deg)}to{transform:rotate(-35deg)}}
+.gv.walk .gv-all{animation:gv-walk .34s ease-in-out infinite alternate}
+@keyframes gv-walk{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+.gv.jump .gv-all{animation:gv-jump .7s cubic-bezier(.3,1.6,.5,1) 1}
+@keyframes gv-jump{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(4px) scale(1.05,.93)}55%{transform:translateY(-34px) scale(.96,1.06)}100%{transform:none}}
+.gv.flipx{transform:scaleX(-1)}

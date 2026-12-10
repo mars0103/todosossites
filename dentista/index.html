@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Sorriso Claro | Odontologia estética nos Jardins</title>
+<meta name="description" content="Odontologia estética com planejamento digital: clareamento, lentes de porcelana, alinhadores e implantes. Agende uma avaliação na Clínica Sorriso Claro.">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-inner">
+    <svg class="pre-tooth" viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path class="pt" d="M40 8c-8-6-24-4-27 10-2 10 3 18 5 28 2 12 1 36 8 44 4 6 7-2 8-12 1-8 2-12 6-12s5 4 6 12c1 10 4 18 8 12 7-8 6-32 8-44 2-10 7-18 5-28C64 4 48 2 40 8z"/>
+    </svg>
+    <div class="pre-count"><span id="preNum">0</span><i>%</i></div>
+    <p class="pre-name">Sorriso Claro</p>
+  </div>
+  <div class="pre-curtain c1"></div><div class="pre-curtain c2"></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cursor" id="cur" aria-hidden="true"><i class="cur-dot"></i><i class="cur-ring"><b id="curLbl"></b></i></div>
+
+<header class="nav" id="nav">
+  <a href="#topo" class="logo" aria-label="Sorriso Claro, início">
+    <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5c-3-2-9-1-9 4 0 4 1.5 6 2 10 .6 4.500 2.200 6 3.500 3.500.8-1.800 1-4 3.500-4s2.700 2.200 3.500 4c1.300 2.500 2.900 1 3.500-3.500.5-4 2-6 2-10 0-5-6-6-9-4z"/></svg>
+    <span>Sorriso <em>Claro</em></span>
+  </a>
+  <nav class="links" id="links" aria-label="Principal">
+    <a href="#estados">Jornada</a><a href="#tratamentos">Tratamentos</a><a href="#clinica">Clínica</a><a href="#tecnologia">Tecnologia</a><a href="#equipe">Equipe</a><a href="#faq">Dúvidas</a>
+    <a href="#agendar" class="btn sm mag nav-cta-m">Agendar avaliação</a>
+  </nav>
+  <a href="#agendar" class="btn sm mag nav-cta">Agendar avaliação</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="topo">
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"><i class="ray r1"></i><i class="ray r2"></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-h="1"><span class="dotl"></span>Odontologia estética nos Jardins</p>
+      <h1 class="split-h1" aria-label="Luz e precisão em cada sorriso">
+        <span class="hl"><span class="hli">Luz e precisão</span></span>
+        <span class="hl"><span class="hli">em <em>cada sorriso</em></span></span>
+      </h1>
+      <p class="lead" data-h="2">Planejamento digital, cerâmica de alta estética e um time que explica cada etapa antes de tocar no dente.</p>
+      <div class="cta" data-h="3">
+        <a href="#agendar" class="btn mag"><span>Agendar avaliação</span></a>
+        <a href="#estados" class="btn ghost mag"><span>Ver a jornada do esmalte</span></a>
+      </div>
+    </div>
+    <ul class="hero-proof" data-h="4">
+      <li><b><span class="cnt" data-to="4.9" data-dec="1">4,9</span></b><small>nota no Google<br>1.280 avaliações</small></li>
+      <li><b><span class="cnt" data-to="12">12</span></b><small>anos de clínica<br>no mesmo endereço</small></li>
+      <li><b><span class="cnt" data-to="8400" data-sep="1">8.400</span></b><small>sorrisos<br>planejados no digital</small></li>
+    </ul>
+  </div>
+  <a href="#manifesto" class="scrollhint" data-h="4"><span>Role para acender o esmalte</span><i></i></a>
+</section>
+
+<!-- 2. MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="wrap">
+    <div class="mani-grid">
+      <p class="eyebrow">Nosso jeito</p>
+      <div class="mani-body">
+        <p class="mani-text" id="maniText">Um sorriso bonito não grita. Ele devolve a luz do jeito certo, combina com o seu rosto e dura. Por isso medimos em décimos de milímetro, testamos cada tom sob luz do dia e desenhamos o resultado antes de começar.</p>
+        <ul class="mani-facts">
+          <li><b>0,1 mm</b><span>de precisão no escaneamento 3D</span></li>
+          <li><b>3 tons</b><span>testados sob luz natural antes da escolha</span></li>
+          <li><b>1 plano</b><span>desenhado e aprovado por você</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ESTADOS PINNED -->
+<section class="states" id="estados">
+  <div class="st-pin" id="stPin">
+    <div class="wrap st-grid">
+      <div class="st-copy">
+        <p class="eyebrow">Jornada do esmalte</p>
+        <div class="st-num" aria-hidden="true"><span id="stNum">01</span><i>/ 04</i></div>
+        <div class="st-texts" id="stTexts">
+          <article class="st-t is-on">
+            <h2>Esmalte <em>manchado</em></h2>
+            <p>Café, vinho e o tempo deixam pigmento na superfície. Antes de qualquer decisão, escaneamos e fotografamos com luz padronizada.</p>
+            <span class="chip">Diagnóstico digital</span>
+          </article>
+          <article class="st-t">
+            <h2>Limpo e <em>polido</em></h2>
+            <p>Jato de bicarbonato e polimento removem tártaro e manchas externas. Muitas vezes o dente já volta dois tons mais claro.</p>
+            <span class="chip">45 minutos</span>
+          </article>
+          <article class="st-t">
+            <h2>Clareamento <em>assistido</em></h2>
+            <p>Gel em baixa concentração, barreira de gengiva e luz fria. Esmalte protegido e sensibilidade sob controle.</p>
+            <span class="chip">Até 8 tons mais claro</span>
+          </article>
+          <article class="st-t">
+            <h2>Lente de <em>porcelana</em></h2>
+            <p>Quando forma e cor pedem mais, uma lâmina cerâmica de 0,3 mm acompanha o seu dente. Desenhada no digital e aprovada por você.</p>
+            <span class="chip">10 a 15 anos de duração média</span>
+          </article>
+        </div>
+        <ol class="st-rail" id="stRail" aria-label="Etapas">
+          <li class="is-on"><i></i><span>Manchado</span></li>
+          <li><i></i><span>Limpo</span></li>
+          <li><i></i><span>Clareado</span></li>
+          <li><i></i><span>Com lente</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TRATAMENTOS -->
+<section class="treat sec" id="tratamentos">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Tratamentos</p>
+      <h2 class="split">Cuidado completo, do <em>preventivo</em> ao estético</h2>
+    </div>
+    <div class="t-grid" id="tGrid">
+      <article class="t-card" tabindex="0">
+        <div class="t-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="d" d="M32 12c-5-4-15-2-15 8 0 8 3 12 4 20 1 8 4 12 6 6 1-4 2-7 5-7s4 3 5 7c2 6 5 2 6-6 1-8 4-12 4-20 0-10-10-12-15-8z"/><path class="d s1" d="M50 8v8M46 12h8"/><path class="d s2" d="M12 42v6M9 45h6"/><path class="d s3" d="M52 34v5M49.500 36.500h5"/></svg></div>
+        <h3>Clareamento</h3>
+        <p>Até 8 tons mais claro com proteção do esmalte e sensibilidade controlada.</p>
+        <span class="t-meta">1 a 2 sessões</span>
+        <i class="t-glare"></i>
+      </article>
+      <article class="t-card" tabindex="0">
+        <div class="t-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="d" d="M32 14c-5-4-15-2-15 8 0 8 3 12 4 20 1 8 4 12 6 6 1-4 2-7 5-7s4 3 5 7c2 6 5 2 6-6 1-8 4-12 4-20 0-10-10-12-15-8z" opacity=".35"/><path class="d s1" d="M32 8c-8-5-21-2-21 11 0 9 3 12 4 19" /><path class="d s2" d="M32 8c8-5 21-2 21 11 0 9-3 12-4 19"/><path class="d s3" d="M20 26c3 3 9 5 12 5s9-2 12-5"/></svg></div>
+        <h3>Lentes de porcelana</h3>
+        <p>Lâminas de 0,3 mm desenhadas no digital. Forma, cor e brilho aprovados antes.</p>
+        <span class="t-meta">2 a 3 consultas</span>
+        <i class="t-glare"></i>
+      </article>
+      <article class="t-card" tabindex="0">
+        <div class="t-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="d" d="M8 40c0-16 10-26 24-26s24 10 24 26"/><path class="d s1" d="M14 42c0-12 8-20 18-20s18 8 18 20"/><rect class="d s2" x="10" y="38" width="6" height="8" rx="3"/><rect class="d s2" x="21" y="30" width="6" height="8" rx="3"/><rect class="d s3" x="37" y="30" width="6" height="8" rx="3"/><rect class="d s3" x="48" y="38" width="6" height="8" rx="3"/></svg></div>
+        <h3>Alinhadores invisíveis</h3>
+        <p>Plano 3D com simulação do resultado final e trocas a cada 15 dias.</p>
+        <span class="t-meta">6 a 18 meses</span>
+        <i class="t-glare"></i>
+      </article>
+      <article class="t-card" tabindex="0">
+        <div class="t-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="d" d="M20 10h24c3 0 4 8 2 12-2 3-6 4-14 4s-12-1-14-4c-2-4-1-12 2-12z"/><path class="d s1" d="M25 30h14M26 36h12M27 42h10M29 48h6"/><path class="d s2" d="M32 26v28"/></svg></div>
+        <h3>Implantes</h3>
+        <p>Cirurgia guiada por tomografia, com recuperação mais curta e previsível.</p>
+        <span class="t-meta">Planejamento em 1 semana</span>
+        <i class="t-glare"></i>
+      </article>
+      <article class="t-card" tabindex="0">
+        <div class="t-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="d" d="M32 8c8 12 14 20 14 28a14 14 0 0 1-28 0c0-8 6-16 14-28z"/><path class="d s1" d="M25 38c0 4 3 7 7 7"/><circle class="d s2" cx="48" cy="16" r="4"/><circle class="d s3" cx="14" cy="22" r="3"/></svg></div>
+        <h3>Limpeza e prevenção</h3>
+        <p>Profilaxia com jato de bicarbonato, flúor e orientação de higiene sob medida.</p>
+        <span class="t-meta">45 minutos</span>
+        <i class="t-glare"></i>
+      </article>
+      <article class="t-card" tabindex="0">
+        <div class="t-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="d" d="M32 10c-5-4-15-2-15 8 0 8 3 12 4 20 1 8 4 12 6 6 1-4 2-7 5-7s4 3 5 7c2 6 5 2 6-6 1-8 4-12 4-20 0-10-10-12-15-8z"/><path class="d s1" d="M26 22l3 14M38 22l-3 14"/><path class="d s2" d="M29 36l3 12 3-12"/></svg></div>
+        <h3>Canal e urgência</h3>
+        <p>Tratamento de canal com microscópio e atendimento no mesmo dia para dor.</p>
+        <span class="t-meta">Encaixe no mesmo dia</span>
+        <i class="t-glare"></i>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ANTES E DEPOIS -->
+<section class="ba sec" id="resultado">
+  <div class="wrap">
+    <div class="head split-head">
+      <div>
+        <p class="eyebrow">Resultado</p>
+        <h2 class="split">Antes e depois, <em>sem filtro</em></h2>
+      </div>
+      <p class="head-p">Arraste para comparar. Mesma luz, mesma distância, mesma câmera. Caso ilustrativo de clareamento em duas sessões; os resultados variam de paciente para paciente.</p>
+    </div>
+    <div class="ba-stage" id="baStage" data-cur="Arraste">
+      <img class="ba-img" src="img/smile-after.jpg" alt="Sorriso depois do clareamento, dentes claros e naturais" width="1248" height="832">
+      <div class="ba-before" id="baBefore"><img class="ba-img" src="img/smile-before.jpg" alt="Sorriso antes do clareamento, dentes amarelados" width="1248" height="832"></div>
+      <span class="ba-tag t1">Antes</span><span class="ba-tag t2">Depois</span>
+      <button class="ba-handle" id="baHandle" role="slider" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></b></button>
+    </div>
+    <dl class="ba-meta">
+      <div><dt>Tratamento</dt><dd>Clareamento assistido</dd></div>
+      <div><dt>Sessões</dt><dd>2 de 45 minutos</dd></div>
+      <div><dt>Mudança de tom</dt><dd>6 níveis na escala Vita</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 6. TOUR HORIZONTAL -->
+<section class="tour" id="clinica">
+  <div class="tour-pin" id="tourPin">
+    <div class="tour-track" id="tourTrack">
+      <div class="tp tp-intro">
+        <p class="eyebrow">A clínica</p>
+        <h2 class="split">Um espaço que <em>baixa a ansiedade</em></h2>
+        <p>Luz natural, vidro, madeira clara e silêncio. Pensamos cada ambiente para você chegar tranquilo e sair sem pressa.</p>
+        <span class="tp-hint">Role para percorrer <i></i></span>
+      </div>
+      <figure class="tp tp-img" style="--w:30vw">
+        <div class="tp-im"><img src="img/tour-reception.jpg" alt="Recepção da clínica com balcão de madeira clara e cortinas de linho" loading="lazy" width="620" height="772"></div>
+        <figcaption><b>01</b>Recepção<small>Café, água e zero fila de espera</small></figcaption>
+      </figure>
+      <div class="tp tp-quote">
+        <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.4"><path class="d" d="M4 30c20-30 40 30 60 0s40 30 52 0"/></svg>
+        <blockquote>A luz da sala é calibrada em 5.500 K, a mesma do dia. O tom que você aprova aqui é o que aparece lá fora.</blockquote>
+      </div>
+      <figure class="tp tp-img" style="--w:34vw">
+        <div class="tp-im"><img src="img/tour-chair.jpg" alt="Sala de atendimento com cadeira odontológica e foco de luz" loading="lazy" width="588" height="692"></div>
+        <figcaption><b>02</b>Sala de atendimento<small>Foco de luz fria e áudio ambiente</small></figcaption>
+      </figure>
+      <figure class="tp tp-img tp-small" style="--w:22vw">
+        <div class="tp-im"><img src="img/tour-hall.jpg" alt="Corredor com porta de vidro fosco levando às salas" loading="lazy" width="660" height="880"></div>
+        <figcaption><b>03</b>Corredor de vidro<small>Privacidade sem sensação de clausura</small></figcaption>
+      </figure>
+      <div class="tp tp-list">
+        <ul>
+          <li><b>Esterilização à vista</b><span>Você vê o instrumental lacrado ser aberto.</span></li>
+          <li><b>Sala silenciosa</b><span>Fones com som ambiente e manta aquecida.</span></li>
+          <li><b>Estacionamento</b><span>Convênio com o edifício ao lado.</span></li>
+        </ul>
+        <a href="#agendar" class="btn mag"><span>Conhecer pessoalmente</span></a>
+      </div>
+    </div>
+    <div class="tour-bar"><i id="tourBar"></i></div>
+  </div>
+</section>
+
+<!-- 7. TECNOLOGIA -->
+<section class="tech sec" id="tecnologia">
+  <div class="wrap tech-grid">
+    <div class="tech-copy">
+      <p class="eyebrow">Tecnologia</p>
+      <h2 class="split">Escaneamento 3D no lugar da <em>massa de moldagem</em></h2>
+      <p class="tech-p">Em 90 segundos o scanner intraoral mapeia seus dentes com precisão de 0,1 mm. O plano do sorriso nasce desse mapa e você vê o resultado simulado antes da primeira decisão.</p>
+      <ul class="specs">
+        <li><b class="cnt" data-to="90">90</b><i>s</i><span>para escanear a arcada completa</span></li>
+        <li><b class="cnt" data-to="1.6" data-dec="1">1,6</b><i>M</i><span>de pontos capturados por escaneamento</span></li>
+        <li><b class="cnt" data-to="0.1" data-dec="1">0,1</b><i>mm</i><span>de margem de erro no modelo</span></li>
+      </ul>
+    </div>
+    <div class="scan" id="scan">
+      <div class="scan-top"><span class="live"><i></i>Escaneando</span><span class="scan-pct"><b id="scanPct">0</b>%</span></div>
+      <svg class="scan-svg" id="scanSvg" viewBox="0 0 480 360" aria-label="Arcada dentária sendo escaneada em 3D" role="img">
+        <defs>
+          <linearGradient id="gScan" x1="0" x2="1"><stop offset="0" stop-color="#6ED3CB" stop-opacity="0"/><stop offset=".8" stop-color="#6ED3CB" stop-opacity=".55"/><stop offset="1" stop-color="#CFFFF8"/></linearGradient>
+          <linearGradient id="gTooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FE0D6"/><stop offset="1" stop-color="#1B8F93"/></linearGradient>
+          <clipPath id="scanClip"><rect id="scanRect" x="0" y="0" width="0" height="360"/></clipPath>
+        </defs>
+        <g id="archDim" class="arch-dim"></g>
+        <g clip-path="url(#scanClip)"><g id="archFill"></g></g>
+        <g id="scanBeam"><rect x="-70" y="0" width="70" height="360" fill="url(#gScan)"/><line x1="0" y1="0" x2="0" y2="360" stroke="#CFFFF8" stroke-width="1.5"/></g>
+      </svg>
+      <div class="scan-foot">
+        <div><small>Pontos</small><b id="scanPts">0</b></div>
+        <div><small>Desvio médio</small><b id="scanDev">0,00 mm</b></div>
+        <div><small>Arcada</small><b>Superior</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. EQUIPE -->
+<section class="team sec" id="equipe">
+  <div class="wrap">
+    <div class="head split-head">
+      <div><p class="eyebrow">Equipe</p><h2 class="split">Quem cuida do <em>seu sorriso</em></h2></div>
+      <p class="head-p">Especialistas que trabalham juntos no mesmo plano. Você tem um responsável pelo caso do início ao fim.</p>
+    </div>
+    <div class="team-grid">
+      <article class="member">
+        <div class="m-ph arch"><img src="img/doctor.jpg" alt="Dra. Helena Duarte, dentista" loading="lazy" width="600" height="545"></div>
+        <h3>Dra. Helena Duarte</h3><p class="role">Estética e lentes de porcelana</p><p class="bio">Fundadora. 15 anos desenhando sorrisos que ninguém percebe que foram desenhados.</p>
+      </article>
+      <article class="member">
+        <div class="m-ph arch"><img src="img/dr-rafael.webp" alt="Dr. Rafael Moreira, dentista" loading="lazy" width="900" height="1117"></div>
+        <h3>Dr. Rafael Moreira</h3><p class="role">Implantes e cirurgia guiada</p><p class="bio">Especialista em reabilitação oral. Cirurgias planejadas em tomografia, com pós-operatório calmo.</p>
+      </article>
+      <article class="member">
+        <div class="m-ph arch"><img src="img/dra-camila.webp" alt="Dra. Camila Reis, dentista" loading="lazy" width="900" height="1117"></div>
+        <h3>Dra. Camila Reis</h3><p class="role">Ortodontia e alinhadores</p><p class="bio">Planeja cada movimento em 3D e acompanha o caso a cada duas semanas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 9. DEPOIMENTOS -->
+<section class="voices sec" id="depoimentos">
+  <div class="wrap">
+    <div class="feat">
+      <div class="feat-img"><img src="img/patient.jpg" alt="Paciente sorrindo sentada na cadeira da clínica" loading="lazy" width="900" height="1089"></div>
+      <div class="feat-txt">
+        <p class="eyebrow">Depoimentos</p>
+        <blockquote id="fq">“Eu escondia o sorriso nas fotos há anos. Na terceira consulta eu já estava rindo com a boca aberta. Ninguém me apressou em nenhum momento.”</blockquote>
+        <p class="who"><b>Marina Alves</b>, 34 anos, lentes de porcelana</p>
+        <div class="stars" aria-label="5 estrelas"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="marq" aria-label="Mais depoimentos">
+    <div class="marq-track" id="marqTrack">
+      <figure><blockquote>Implante sem dor e com explicação de cada etapa. Voltei a comer o que gosto.</blockquote><figcaption><i>CE</i>Carlos E., 47, implante</figcaption></figure>
+      <figure><blockquote>Os alinhadores quase não aparecem e o plano 3D bateu com o resultado.</blockquote><figcaption><i>BS</i>Beatriz S., 29, alinhadores</figcaption></figure>
+      <figure><blockquote>Fiz o clareamento em duas sessões. Zero sensibilidade, tom natural.</blockquote><figcaption><i>PR</i>Paulo R., 52, clareamento</figcaption></figure>
+      <figure><blockquote>A clínica não parece clínica. Cheguei nervosa e saí com vontade de voltar.</blockquote><figcaption><i>LT</i>Letícia T., 38, limpeza e prevenção</figcaption></figure>
+      <figure><blockquote>Atenderam minha dor de dente no mesmo dia, com todo o cuidado.</blockquote><figcaption><i>JM</i>João M., 41, canal</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10. SIMULADOR -->
+<section class="quiz sec" id="simulador">
+  <div class="wrap quiz-wrap">
+    <div class="quiz-intro">
+      <p class="eyebrow">Simulador</p>
+      <h2 class="split">Qual tratamento é <em>ideal para você?</em></h2>
+      <p>Três perguntas rápidas. Não substitui a avaliação, mas já mostra por onde começar.</p>
+    </div>
+    <div class="quiz-card" id="quiz">
+      <div class="q-prog"><i id="qBar"></i></div>
+      <div class="q-step" data-step="0">
+        <small>Pergunta 1 de 3</small>
+        <h3>O que mais incomoda no seu sorriso?</h3>
+        <div class="opts">
+          <button data-k="cor">A cor, dentes amarelados</button>
+          <button data-k="forma">Formato, tamanho ou pequenas lascas</button>
+          <button data-k="alinha">Dentes tortos ou espaçados</button>
+          <button data-k="falta">Falta de um ou mais dentes</button>
+        </div>
+      </div>
+      <div class="q-step" data-step="1" hidden>
+        <small>Pergunta 2 de 3</small>
+        <h3>Em quanto tempo você quer ver a mudança?</h3>
+        <div class="opts">
+          <button data-k="rapido">Em poucas semanas</button>
+          <button data-k="medio">Em alguns meses</button>
+          <button data-k="livre">Sem pressa, quero o melhor resultado</button>
+        </div>
+      </div>
+      <div class="q-step" data-step="2" hidden>
+        <small>Pergunta 3 de 3</small>
+        <h3>O que pesa mais na sua decisão?</h3>
+        <div class="opts">
+          <button data-k="natural">Parecer natural</button>
+          <button data-k="preserva">Preservar o dente original</button>
+          <button data-k="dura">Durabilidade</button>
+        </div>
+      </div>
+      <div class="q-result" id="qRes" hidden>
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(15,127,130,.15)" stroke-width="6"/><circle id="ringC" cx="60" cy="60" r="52" fill="none" stroke="#0F7F82" stroke-width="6" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/></svg><b><span id="ringN">0</span>%</b></div>
+        <div class="res-txt">
+          <small>Indicação para você</small>
+          <h3 id="resT">Clareamento</h3>
+          <p id="resP"></p>
+          <div class="res-act"><a href="#agendar" class="btn mag" id="resCta"><span>Agendar esta avaliação</span></a><button class="link" id="qReset" type="button">Refazer</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FAQ -->
+<section class="faq sec" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-head"><p class="eyebrow">Dúvidas</p><h2 class="split">Perguntas <em>frequentes</em></h2><p>Não achou a sua? Fale com a gente pelo WhatsApp (11) 4000 0000.</p></div>
+    <div class="faq-list" id="faqList">
+      <details open><summary>Clareamento estraga o esmalte?<i></i></summary><p>Não, quando feito com avaliação e gel de concentração adequada. Aplicamos barreira de gengiva e dessensibilizante, e o esmalte é preservado.</p></details>
+      <details><summary>Lente de porcelana precisa desgastar o dente?<i></i></summary><p>Na maioria dos casos o preparo é mínimo ou inexistente. Planejamos no digital para remover o menos possível, e você vê o ensaio do resultado antes.</p></details>
+      <details><summary>Quanto tempo dura um tratamento de alinhadores?<i></i></summary><p>De 6 a 18 meses, conforme o caso. O plano 3D mostra a duração estimada e o resultado final já na primeira consulta.</p></details>
+      <details><summary>Implante dói?<i></i></summary><p>A cirurgia é feita com anestesia local, e o pós-operatório costuma ser leve, controlado com medicação simples. A maioria volta ao trabalho no dia seguinte.</p></details>
+      <details><summary>Vocês parcelam o tratamento?<i></i></summary><p>Sim, em até 12 vezes no cartão e com planos de pagamento para tratamentos longos. Aceitamos também alguns convênios para procedimentos clínicos.</p></details>
+      <details><summary>Atendem urgência no mesmo dia?<i></i></summary><p>Sim. Se estiver com dor, ligue ou mande mensagem. Reservamos horários diários para encaixes.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 12. AGENDAR -->
+<section class="book sec" id="agendar">
+  <div class="wrap book-grid">
+    <div class="book-copy">
+      <p class="eyebrow">Agendamento</p>
+      <h2 class="split">Escolha o dia e o horário que cabem <em>na sua semana</em></h2>
+      <p>A primeira avaliação dura 50 minutos e inclui escaneamento 3D e fotos. Sem compromisso de iniciar o tratamento.</p>
+      <ul class="book-list"><li>Avaliação com escaneamento 3D</li><li>Plano do sorriso explicado em tela</li><li>Orçamento por escrito no mesmo dia</li></ul>
+    </div>
+    <form class="book-card" id="bookForm" novalidate>
+      <div class="bk-step">
+        <label class="bk-l">1. Dia</label>
+        <div class="dates" id="dates" role="radiogroup" aria-label="Dia da consulta"></div>
+      </div>
+      <div class="bk-step">
+        <label class="bk-l">2. Horário</label>
+        <div class="times" id="times" role="radiogroup" aria-label="Horário"></div>
+      </div>
+      <div class="bk-step bk-fields">
+        <label class="bk-l" for="bkT">3. Interesse</label>
+        <select id="bkT"><option>Avaliação geral</option><option>Clareamento</option><option>Lentes de porcelana</option><option>Alinhadores invisíveis</option><option>Implantes</option><option>Limpeza e prevenção</option><option>Canal e urgência</option></select>
+        <div class="two">
+          <div><label class="bk-l" for="bkN">Nome</label><input id="bkN" type="text" autocomplete="name" placeholder="Seu nome" required></div>
+          <div><label class="bk-l" for="bkP">WhatsApp</label><input id="bkP" type="tel" autocomplete="tel" placeholder="(11) 90000 0000" required></div>
+        </div>
+      </div>
+      <button class="btn mag full" type="submit"><span>Confirmar solicitação</span></button>
+      <p class="bk-err" id="bkErr" role="alert" hidden></p>
+      <div class="bk-ok" id="bkOk" hidden>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle class="okc" cx="32" cy="32" r="26"/><path class="okp" d="M20 33l8 8 16-17"/></svg>
+        <h3>Pedido recebido</h3><p id="bkSum"></p><p class="sm">Confirmamos pelo WhatsApp em até 1 hora útil.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 13. MAPA -->
+<section class="map sec" id="contato">
+  <div class="wrap map-grid">
+    <div class="map-info">
+      <p class="eyebrow">Onde estamos</p>
+      <h2 class="split">Nos Jardins, a <em>3 minutos</em> do metrô</h2>
+      <address>Rua das Acácias, 482, conjunto 71<br>Jardins, São Paulo</address>
+      <dl class="hours"><div><dt>Segunda a sexta</dt><dd>8h às 20h</dd></div><div><dt>Sábado</dt><dd>9h às 14h</dd></div><div><dt>Urgência</dt><dd>(11) 4000 0000</dd></div></dl>
+      <a class="btn ghost mag" href="#agendar"><span>Agendar avaliação</span></a>
+    </div>
+    <div class="map-art" id="mapArt" role="img" aria-label="Mapa estilizado com a localização da clínica">
+      <svg viewBox="0 0 560 460" preserveAspectRatio="xMidYMid slice">
+        <rect width="560" height="460" fill="#E8F3F0"/>
+        <g fill="#D3E9E4"><rect x="30" y="30" width="140" height="90" rx="8"/><rect x="200" y="30" width="110" height="90" rx="8"/><rect x="340" y="30" width="190" height="90" rx="8"/><rect x="30" y="150" width="90" height="120" rx="8"/><rect x="150" y="150" width="160" height="120" rx="8"/><rect x="430" y="150" width="100" height="120" rx="8"/><rect x="30" y="300" width="170" height="130" rx="8"/><rect x="230" y="300" width="100" height="130" rx="8"/><rect x="360" y="300" width="170" height="130" rx="8"/></g>
+        <g fill="#BFE0C9"><rect x="340" y="150" width="60" height="120" rx="30"/></g>
+        <path class="route" d="M40 435 L40 285 L215 285 L215 135 L345 135 L345 285 L345 285" fill="none" stroke="#0F7F82" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+        <g class="pin" transform="translate(345 285)"><circle r="26" fill="#0F7F82" opacity=".15" class="pulse"/><circle r="9" fill="#0F7F82"/><circle r="3.500" fill="#fff"/></g>
+        <g font-family="Hanken Grotesk, sans-serif" font-size="11" fill="#41595B" letter-spacing=".08em"><text x="56" y="272">ALAMEDA SANTOS</text><text x="226" y="123">R. DAS ACÁCIAS</text><text x="44" y="452">METRÔ TRIANON</text></g>
+      </svg>
+      <div class="map-card"><b>Sorriso Claro</b><span>Conjunto 71, elevador B</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div><p class="foot-lead">Seu sorriso merece <em>tempo e precisão.</em></p><a href="#agendar" class="btn light mag"><span>Agendar avaliação</span></a></div>
+      <nav class="foot-nav" aria-label="Rodapé">
+        <a href="#estados">Jornada</a><a href="#tratamentos">Tratamentos</a><a href="#clinica">Clínica</a><a href="#tecnologia">Tecnologia</a><a href="#equipe">Equipe</a><a href="#faq">Dúvidas</a>
+      </nav>
+      <div class="foot-c"><b>Contato</b><span>(11) 4000 0000</span><span>ola@sorrisoclaro.com.br</span><span>Rua das Acácias, 482, Jardins</span></div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Sorriso Claro</div>
+    <p class="foot-legal">Clínica Sorriso Claro. Responsável técnica: Dra. Helena Duarte. Imagens ilustrativas; resultados variam de pessoa para pessoa.</p>
+  </div>
+</footer>
+
+<script>setTimeout(function(){var p=document.getElementById("pre");if(p)p.style.display="none"},9000)</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="tooth.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

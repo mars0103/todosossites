@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const W=+process.argv[2]||1440,H=W===1920?1080:900; const dur=+process.argv[3]||36;
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-gpu'] });
+const p = await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+process.argv[4]||1})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:5174/ballena/?age=1&fps=1&nosplash=1'); await p.waitForFunction('window.__bl&&window.__bl.ready',null,{timeout:60000}); await p.waitForTimeout(2500);
+console.log('gl', await p.evaluate(()=>{const c=document.createElement('canvas').getContext('webgl');const e=c.getExtension('WEBGL_debug_renderer_info');return c.getParameter(e.UNMASKED_RENDERER_WEBGL)}));
+await p.evaluate((dur)=>{ window.__ft=[]; let l=performance.now(); const f=t=>{window.__ft.push(t-l); l=t; requestAnimationFrame(f)}; requestAnimationFrame(f);
+  const st=window.__bl.tl.scrollTrigger; const end = st.start + (window.__bl.END/ (window.__bl.END+0)) * (st.end-st.start); window.__bl.lenis.scrollTo(st.end,{duration:dur,easing:t=>t,lock:false}); },dur);
+await p.waitForTimeout(dur*1000+800);
+const ft = await p.evaluate(()=>window.__ft.slice(5));
+ft.sort((a,b)=>a-b); const avg=ft.reduce((a,b)=>a+b,0)/ft.length;
+console.log('spikes at', (await p.evaluate(()=>window.__ft.slice(5).map((x,i)=>[i,x]).filter(a=>a[1]>20).map(a=>a[0]+':'+a[1].toFixed(0)))).join(' '));console.log(W+'x'+H,`frames=${ft.length} avg=${avg.toFixed(1)} p50=${ft[ft.length>>1].toFixed(1)} p95=${ft[Math.floor(ft.length*.95)].toFixed(1)} p99=${ft[Math.floor(ft.length*.99)].toFixed(1)} max=${ft[ft.length-1].toFixed(1)} >20ms=${ft.filter(x=>x>20).length}`);
+console.log('dpr',await p.evaluate(()=>window.__bl.stage.dpr),errs); await b.close();

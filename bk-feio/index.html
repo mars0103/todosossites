@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>burguer kingue</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jeju+Hallasan&display=swap" rel="stylesheet">
+<style>
+  /* versao feia de proposito: palco de 1775px escalado, tudo posicionado na mao */
+  html,body{margin:0;background:#fff;overflow-x:hidden}
+  body{font-family:'Jeju Hallasan',cursive;color:#000}
+  #wrap{position:relative;width:100%}
+  #stage{position:absolute;left:0;top:0;width:1775px;height:1900px;transform-origin:0 0}
+  #stage > *{position:absolute}
+  .t{white-space:nowrap;line-height:1;cursor:pointer}
+  .nav{font-size:49px}
+  .nav:hover{text-decoration:underline wavy red}
+  .h2{font-size:90px;cursor:default}
+  #logo-t{font-size:40px;color:#ff0000;line-height:1;text-align:center;width:155px;white-space:normal}
+  #hero{width:1062px;height:708px;object-fit:cover;object-position:center}
+  #pessa{background:#ff0000;border:0;width:534px;height:135px;color:#fff;font:inherit;font-size:49px;cursor:pointer;padding-left:0;text-align:left;padding-left:86px;padding-top:6px}
+  #pessa:active{background:#c00}
+  .slot{width:188px;height:188px;background:#d9d9d9;cursor:pointer;border:0;padding:0}
+  .slot:hover{background:#c8c8c8}
+  .slot:active{transform:rotate(-3deg)}
+  svg{overflow:visible}
+  #pilha svg{position:absolute}
+  #pronto{cursor:pointer}
+  #pronto:hover{color:red}
+  #msg{font-size:40px;color:#ff0000;transform:rotate(-2deg)}
+  #lixo{font-size:36px;cursor:pointer;color:#555;text-decoration:underline}
+  .cont{font-size:36px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <!-- logo -->
+    <svg id="logo-b" style="left:494px;top:31px" width="112" height="118"><ellipse cx="56" cy="24.5" rx="56" ry="24.5" fill="#FF8732"/><ellipse cx="56" cy="92.5" rx="56" ry="24.5" fill="#FF8732"/></svg>
+    <div id="logo-t" style="left:473px;top:49px">burguer kingue</div>
+
+    <!-- menu -->
+    <a class="t nav" style="left:678px;top:57px" onclick="rola('monte')">menu</a>
+    <a class="t nav" style="left:829px;top:57px" onclick="rola('hero')">hamburgers</a>
+    <a class="t nav" style="left:1137px;top:55px" onclick="alert('sobre nos: em construcao')">sobre nos</a>
+
+    <!-- hero -->
+    <img id="hero" src="img/hero.png" alt="hamburguer" style="left:439px;top:214px">
+    <button id="pessa" style="left:635px;top:699px" onclick="rola('monte')">Pessa seu lanche</button>
+
+    <!-- montador -->
+    <div id="monte" class="h2" style="left:460px;top:1048px">monte seu lanche</div>
+
+    <div id="pilha" style="left:0;top:0;width:1775px;height:0"></div>
+
+    <button class="slot" data-i="pao" style="left:608px;top:1168px"><svg width="188" height="188" viewBox="0 0 188 188"><ellipse cx="94" cy="94" rx="60" ry="26" fill="#FF8732"/></svg></button>
+    <button class="slot" data-i="queijo" style="left:835px;top:1168px"><svg width="188" height="188" viewBox="0 0 188 188"><path d="M24 82 C 50 66, 64 70, 78 84 C 96 70, 112 74, 164 88 C 150 92, 120 94, 100 88 C 80 94, 50 96, 24 82Z" fill="#FFA500" stroke="#000" stroke-width=".6"/></svg></button>
+    <button class="slot" data-i="alface" style="left:1052px;top:1168px"><svg width="188" height="188" viewBox="0 0 188 188"><path d="M36 76 L58 34 L66 48 L52 80 L100 84 L118 70 L132 94 L108 126 L40 120Z" fill="#00FF66" stroke="#000" stroke-width=".6"/></svg></button>
+    <button class="slot" data-i="carne" style="left:608px;top:1385px"><svg width="188" height="188" viewBox="0 0 188 188"><ellipse cx="94" cy="94" rx="64" ry="25" fill="#B85C38"/><path d="M62 106 l8 -24 M82 108 l8 -24 M104 108 l8 -24" stroke="#7a2e12" stroke-width="5" stroke-linecap="round"/></svg></button>
+    <button class="slot" data-i="tomate" style="left:835px;top:1385px"><svg width="188" height="188" viewBox="0 0 188 188"><ellipse cx="94" cy="86" rx="82" ry="30" fill="#FF0000"/></svg></button>
+    <button class="slot" data-i="nada" style="left:1052px;top:1385px"></button>
+
+    <div id="pronto" class="t h2" style="left:422px;top:1653px">Pronto montarh</div>
+    <div id="msg" class="t" style="left:1100px;top:1700px"></div>
+    <div id="lixo" class="t" style="left:200px;top:1560px">tirar tudo</div>
+    <div class="cont t" id="cont" style="left:640px;top:1610px"></div>
+  </div>
+</div>
+
+<script>
+  // palco escalado pela largura da janela (o design e de 1775px)
+  var stage = document.getElementById('stage'), wrap = document.getElementById('wrap');
+  function ajusta() { var s = window.innerWidth / 1775; stage.style.transform = 'scale(' + s + ')'; wrap.style.height = (1900 * s) + 'px'; }
+  addEventListener('resize', ajusta); ajusta();
+
+  function rola(id) { var el = id === 'hero' ? document.getElementById('hero') : document.getElementById(id); var y = el.getBoundingClientRect().top + scrollY - 20; window.scrollTo({ top: y, behavior: 'smooth' }); }
+
+  // pilha torta, comeca igual ao design
+  var pilha = document.getElementById('pilha'), itens = [];
+  var SHAPES = {
+    pao:    function () { return '<ellipse cx="159" cy="70" rx="159" ry="70" fill="#FF8732"/>'; },
+    queijo: function () { return '<path d="M0 60 C 40 40, 70 20, 110 50 C 150 30, 200 30, 365 90 C 300 100, 230 90, 180 70 C 120 100, 50 100, 0 60Z" fill="#FFA500" stroke="#000" stroke-width=".8"/>'; },
+    alface: function () { return '<path d="M20 100 L110 0 L120 40 L80 90 L160 95 L190 60 L210 100 L170 150 L40 140Z" fill="#00FF66" stroke="#000" stroke-width=".8"/>'; },
+    carne:  function () { return '<ellipse cx="112" cy="56" rx="112" ry="56" fill="#B85C38"/><path d="M60 80 l16 -44 M100 84 l16 -44 M140 80 l16 -44" stroke="#7a2e12" stroke-width="9" stroke-linecap="round"/>'; },
+    tomate: function () { return '<ellipse cx="148" cy="56" rx="148" ry="56" fill="#FF0000"/>'; }
+  };
+  var DIM = { pao: [318, 140], queijo: [365, 103], alface: [215, 160], carne: [224, 112], tomate: [297, 112] };
+  var NOME = { pao: 'pao', queijo: 'quejo', alface: 'alfasse', carne: 'carne', tomate: 'tomati' };
+
+  function desenha() {
+    pilha.innerHTML = '';
+    itens.forEach(function (it, i) {
+      var d = DIM[it.t];
+      var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('width', d[0]); s.setAttribute('height', d[1]); s.setAttribute('viewBox', '0 0 ' + d[0] + ' ' + d[1]);
+      s.style.left = it.x + 'px'; s.style.top = it.y + 'px'; s.style.transform = 'rotate(' + it.r + 'deg)'; s.style.zIndex = i;
+      s.innerHTML = SHAPES[it.t]();
+      pilha.appendChild(s);
+    });
+    var c = document.getElementById('cont');
+    c.textContent = itens.length ? itens.length + ' coisa' + (itens.length > 1 ? 's' : '') + ' no lanche' : '';
+  }
+  function inicial() {
+    itens = [
+      { t: 'pao',    x: 170, y: 1453, r: 0 },
+      { t: 'tomate', x: 191, y: 1404, r: 0 },
+      { t: 'carne',  x: 205, y: 1358, r: 0 },
+      { t: 'alface', x: 180, y: 1250, r: 6 },
+      { t: 'queijo', x: 140, y: 1221, r: 0 },
+      { t: 'pao',    x: 181, y: 1121, r: 0 }
+    ];
+    desenha();
+  }
+  inicial();
+
+  // cada clique joga a coisa em cima da pilha, meio torta
+  var topoY = 1121;
+  document.querySelectorAll('.slot').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.dataset.i; if (t === 'nada') { msg('nao tem nada ai'); return; }
+      var ultimo = itens[itens.length - 1];
+      var y = Math.max(560, (ultimo ? ultimo.y : 1121) - 38 - Math.random() * 14);
+      itens.push({ t: t, x: 150 + Math.random() * 70, y: y, r: Math.random() * 16 - 8 });
+      desenha(); msg(NOME[t] + ' adicionado');
+    });
+  });
+  document.getElementById('lixo').addEventListener('click', function () { itens = []; desenha(); msg('vazio'); });
+  document.getElementById('pronto').addEventListener('click', function () {
+    msg(itens.length > 6 ? 'pedido enviadu!!! (acho)' : 'pedido enviadu!!');
+  });
+  var tm; function msg(t) { var m = document.getElementById('msg'); m.textContent = t; clearTimeout(tm); tm = setTimeout(function () { m.textContent = ''; }, 2200); }
+</script>
+</body>
+</html>

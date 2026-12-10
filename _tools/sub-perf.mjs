@@ -1,0 +1,31 @@
+import { chromium } from 'playwright';
+const mode=process.argv[2]||'d'; const [W,H]= mode==='m'?[390,844]:[1440,900];
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-gpu'] });
+const p = await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:mode==='m'?2:1,hasTouch:mode==='m'})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:5174/subway/',{waitUntil:'networkidle'}); await p.evaluate(()=>localStorage.clear()); await p.reload({waitUntil:'networkidle'}); await p.waitForTimeout(3500);
+console.log('gl', await p.evaluate(()=>{const c=document.createElement('canvas').getContext('webgl');const e=c.getExtension('WEBGL_debug_renderer_info');return c.getParameter(e.UNMASKED_RENDERER_WEBGL)}));
+const res=[];
+async function measure(name, fn, ms){
+  await p.evaluate(()=>{window.__ft=[];let l=performance.now();const f=t=>{window.__ft.push(t-l);l=t;window.__raf=requestAnimationFrame(f)};window.__raf=requestAnimationFrame(f)});
+  await fn(); await p.waitForTimeout(ms);
+  const ft=await p.evaluate(()=>{cancelAnimationFrame(window.__raf);return window.__ft.slice(3)});
+  ft.sort((a,b)=>a-b); const avg=ft.reduce((a,b)=>a+b,0)/ft.length;
+  console.log(name.padEnd(16),`frames=${ft.length} avg=${avg.toFixed(1)} p50=${ft[ft.length>>1].toFixed(1)} p95=${ft[Math.floor(ft.length*.95)].toFixed(1)} p99=${ft[Math.floor(ft.length*.99)].toFixed(1)} max=${ft[ft.length-1].toFixed(1)} >16.7=${ft.filter(x=>x>16.7).length}`);
+}
+const wait=async()=>{ while(await p.evaluate(()=>__sw.busy)) await p.waitForTimeout(80); };
+const tap=async(id)=>{ await p.evaluate(i=>__sw.choose(i),id); await wait(); };
+await measure('idle', async()=>{},1500);
+await measure('base+pao', async()=>{ await tap('sub30'); await p.waitForTimeout(500); await tap('integral'); },800);
+await measure('protein-hand', async()=>{ await tap('desfiado'); },800);
+await measure('queijo-slices', async()=>{ await tap('queijo'); },800);
+await measure('veg x4', async()=>{ for(const id of ['alface','tomate']) await tap(id); await p.evaluate(()=>document.querySelectorAll('#c-tabs button')[1].click()); await p.waitForTimeout(700); for(const id of ['pepino','cebola']) await tap(id); },800);
+await p.evaluate(()=>__sw.next()); await p.waitForTimeout(1000);
+await measure('molho-tool', async()=>{ await tap('maionese'); await p.evaluate(()=>document.querySelectorAll('#c-tabs button')[1].click()); await p.waitForTimeout(700); await tap('barbecue'); },800);
+await p.evaluate(()=>__sw.next()); await p.waitForTimeout(1000);
+await measure('tempero', async()=>{ await tap('oregano'); await tap('sal'); },800);
+await measure('idle-full', async()=>{},1500);
+await p.evaluate(()=>__sw.next()); await p.waitForTimeout(900); await p.evaluate(()=>__sw.next()); await p.waitForTimeout(900);
+await measure('fechar', async()=>{ await p.evaluate(()=>__sw.finalize()); },5000);
+console.log(errs);
+await b.close();

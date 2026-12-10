@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const W=1440,H=900;
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({ viewport: { width: W, height: H } })).newPage();
+await p.goto('http://localhost:5174/vonixx/',{waitUntil:'load'}); await p.waitForTimeout(4500);
+await p.evaluate(()=>{__vx.setModel('mobi', __vx.S.color);}); await p.waitForTimeout(500);
+const cols = await p.evaluate(()=>[...document.querySelectorAll('[data-color],[data-c]')].map(e=>e.outerHTML.slice(0,80)));
+console.log(cols.slice(0,10));
+await p.click('#btnEnter'); await p.waitForTimeout(900); await p.evaluate(()=>__vx.goKeyIdx(1)); await p.waitForTimeout(300);
+const run = async (id,n)=>{ await p.click(`.it[data-id=${id}]`); await p.mouse.move(720,450); await p.waitForTimeout(120); await p.mouse.click(720,450); await p.waitForTimeout(200);
+ try{await p.waitForFunction(()=>!__vx.auto,null,{timeout:15000});}catch(e){} await p.waitForTimeout(300);
+ await p.screenshot({path:`D:/sites/out/vx/mobi-${n}.png`,clip:{x:300,y:330,width:850,height:330}}); console.log(n, await p.evaluate(()=>Math.round(__vx.M.clean*100))); };
+await run('vfloc','a1'); await run('jet','a2'); await run('strike','a3'); await run('izer','a4-izer'); await run('jet','a5-jet');
+await b.close();

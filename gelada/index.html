@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#E61D2B">
+<title>Esfria o mundo | Coca-Cola (conceito)</title>
+<meta name="description" content="Conceito não oficial: limpe o vidro embaçado, esfrie o mundo e beba uma Coca bem gelada.">
+<link rel="icon" href="img/garrafa.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="splash" id="splash" role="presentation">
+  <i class="sp-c sp-c1"></i><i class="sp-c sp-c2"></i>
+  <div class="sp-in">
+    <div class="sp-logo" aria-label="Coca-Cola"></div>
+    <p class="sp-t">Tá quente, né?</p>
+  </div>
+</div>
+
+<main class="app" id="app" data-fase="limpar">
+
+  <!-- cena gelada (embaixo) -->
+  <section class="cold" id="cold" aria-label="Cena gelada">
+    <div class="bg"></div>
+    <div class="glow" id="glow"></div>
+    <div class="bottle" id="bottle" role="button" tabindex="0" aria-label="Garrafa de Coca gelada">
+      <img class="b-closed" src="img/garrafa.webp" alt="" draggable="false">
+      <img class="b-open" src="img/garrafa-aberta.webp" alt="" draggable="false">
+      <div class="label"><i class="l-logo"></i></div>
+      <span class="cap-ring" id="cap-ring"></span>
+    </div>
+    <div class="stream" id="stream"></div>
+    <div class="glass" id="glass" role="button" tabindex="0" aria-label="Copo de Coca">
+      <img class="g-ghost" src="img/copo.webp" alt="" draggable="false">
+      <img class="g-full" id="g-full" src="img/copo.webp" alt="" draggable="false">
+      <div class="bubs" id="bubs"></div>
+    </div>
+    <div class="cap" id="cap" hidden></div>
+  </section>
+
+  <!-- vidro embaçado com a cena de calor (em cima) -->
+  <canvas class="fog" id="fog"></canvas>
+  <div class="finger" id="finger" aria-hidden="true"><i></i></div>
+  <canvas class="fx" id="fx"></canvas>
+  <div class="float" id="float"></div>
+
+  <!-- interface -->
+  <header class="hud">
+    <div class="hud-logo" aria-label="Coca-Cola"></div>
+    <div class="temp" id="temp" aria-live="polite"><b id="temp-n">42</b><span>°C</span><i id="temp-bar"><u></u></i></div>
+  </header>
+
+  <div class="say" id="say" aria-live="polite">
+    <h1 id="say-h">Tá um forno.</h1>
+    <p id="say-s">Passa o dedo no vidro.</p>
+  </div>
+
+  <div class="end" id="end" hidden>
+    <h2 id="end-h">AAAH!</h2>
+    <p id="end-s">Bem gelada.</p>
+    <button class="again" id="again">Beber outra</button>
+    <small>Conceito não oficial. Marca de seus titulares.</small>
+  </div>
+
+  <p class="dica" id="dica"></p>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

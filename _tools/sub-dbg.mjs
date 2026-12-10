@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome' });
+const p = await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://localhost:5174/subway/',{waitUntil:'networkidle'}); await p.waitForTimeout(1500);
+await p.evaluate(()=>__sw.fast(4));
+await p.evaluate(async()=>{await __sw.surprise();});
+await p.waitForTimeout(500);
+console.log(await p.evaluate(()=>{ __sw.finalize(); return 1}));
+await p.waitForTimeout(4500);
+console.log(await p.evaluate(()=>{const a=document.querySelector('#f-wa'); const r=a.getBoundingClientRect(); const cs=getComputedStyle(a); return JSON.stringify({r,op:cs.opacity,tr:cs.transform,disp:cs.display,href:a.href.slice(0,60)})}));
+await b.close();

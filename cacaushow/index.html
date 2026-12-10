@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monte o seu presente · Cacau Show (conceito)</title>
+<meta name="description" content="Conceito de montador: escolha a caixa, encaixe cada trufa, embrulhe, escreva o cartão e peça. Conceito de design, sem vínculo oficial com a Cacau Show.">
+<meta name="theme-color" content="#2a110a">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/AppetitePro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-hero is-loading">
+
+<div id="pre" aria-hidden="true">
+  <img src="assets/ui/logo-cream.svg" alt="" class="pre-logo">
+  <div class="pre-bar"><i></i></div>
+  <b class="pre-n">0</b>
+</div>
+
+<header id="top">
+  <button class="brand" id="homeBtn" aria-label="Voltar ao início"><img src="assets/ui/logo-cream.svg" alt="Cacau Show"><span>conceito</span></button>
+  <ol id="steps" aria-label="Etapas"></ol>
+  <div class="top-r">
+    <span id="stepNow" class="step-now"></span>
+    <button id="snd" class="ico" aria-pressed="false" aria-label="Ligar o som"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-art" id="heroArt" aria-hidden="true">
+    <img class="ha ha-heart" src="assets/gift/box-angel.webp" alt="" data-d="26">
+    <img class="ha ha-gourmet" src="assets/gift/box-gourmet.webp" alt="" data-d="16">
+    <img class="ha ha-sort" src="assets/gift/box-sortidos.webp" alt="" data-d="34">
+    <img class="ha ha-c1" src="assets/candy/trufa-ao-leite-tradicional-30g.webp" alt="" data-d="60">
+    <img class="ha ha-c2" src="assets/candy/trufa-ao-leite-de-morango-30g.webp" alt="" data-d="50">
+    <img class="ha ha-c3" src="assets/candy/trufa-artesanal-dreams-panetone-30g.webp" alt="" data-d="70">
+    <img class="ha ha-c4" src="assets/candy/trufa-coco-30g.webp" alt="" data-d="44">
+      </div>
+  <div class="hero-in">
+    <p class="kick">Montador de presentes</p>
+    <h1><span class="ln"><span>Monte o presente.</span></span><span class="ln"><span>Bombom por <em>bombom.</em></span></span></h1>
+    <p class="lead">Escolha a caixa, encaixe cada trufa do jeito que quiser, escolha o papel e o laço, escreva o cartão e peça.</p>
+    <div class="choices">
+      <button class="choice" data-kind="box"><span class="ch-t">Caixa de bombons</span><span class="ch-s">Formato, tamanho e cada trufa no seu lugar</span><span class="ch-a">Montar <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <button class="choice alt" data-kind="egg"><span class="ch-t">Ovo de Páscoa</span><span class="ch-s">Casca, recheio, coberturas e brinde</span><span class="ch-a">Montar <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    </div>
+    <p class="fine">Sabores e preços das trufas vêm do site oficial. A linha de Páscoa não está no ar agora, então o ovo é uma ilustração de conceito.</p>
+  </div>
+  <div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
+  <p class="disc">Conceito de design, sem vínculo oficial com a Cacau Show. Marcas e imagens pertencem aos titulares.</p>
+</section>
+
+<!-- BUILDER -->
+<main id="app">
+  <section id="stage" aria-label="Palco do presente">
+    <div class="table" aria-hidden="true"></div>
+    <div id="obj">
+      <div id="shadow"></div>
+      <div class="ly" id="L-base"></div>
+      <div class="ly" id="L-cand"></div>
+      <div class="ly" id="L-lid"></div>
+      <div class="ly" id="L-paper"></div>
+      <div class="ly" id="L-rib"></div>
+      <div class="ly" id="L-gift"></div>
+      <div class="ly" id="L-card"></div>
+    </div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <p id="hint" class="hint" aria-live="polite"></p>
+    <p class="disc dark">Conceito de design, sem vínculo oficial com a Cacau Show. Marcas e imagens pertencem aos titulares.</p>
+  </section>
+  <aside id="panel">
+    <div id="pbody"></div>
+    <div id="pnav"></div>
+    <p class="pfoot">Conceito de design, sem vínculo oficial com a Cacau Show. Marcas e imagens pertencem aos titulares.</p>
+  </aside>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/candies.js"></script>
+<script src="js/art.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+import { chromium } from 'playwright';
+const [,, w='1440', h='900', tag='d'] = process.argv;
+const b = await chromium.launch({ channel:'chrome' });
+const p = await (await b.newContext({ viewport:{ width:+w, height:+h } })).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://127.0.0.1:5174/coca-site/',{waitUntil:'networkidle'});
+const sh = n => p.screenshot({path:`out/cs-${tag}-${n}.png`});
+await p.waitForTimeout(500); await sh('0-splash');
+await p.waitForTimeout(3300); await sh('1-hero');
+await p.evaluate(()=>document.querySelector('#produtos').scrollIntoView()); await p.waitForTimeout(1400); await sh('2-sabores');
+await p.evaluate(()=>document.querySelector('#maquina').scrollIntoView()); await p.waitForTimeout(1200); await sh('3-maquina');
+await p.click('.key:text-is("3")'); await p.waitForTimeout(500); await sh('4-selecionado');
+await p.click('.bill:has-text("R$ 5")'); await p.waitForTimeout(450); await sh('5-pagando'); await p.waitForTimeout(900);
+console.log('falta', await p.textContent('#dl2'));
+await p.click('.mcoin:has-text("0,50")',{force:true}); await p.waitForTimeout(1000); await sh('6-caindo'); await p.waitForTimeout(1400); await sh('7-bandeja');
+console.log('fase', await p.evaluate(()=>window.__cs.S.fase), 'display', await p.textContent('#dl1'));
+await p.click('.tray-can',{force:true}); await p.waitForTimeout(1500); await sh('8-mesa');
+await p.click('#mesaCan',{force:true}); await p.waitForTimeout(500); await sh('9-abrindo'); await p.waitForTimeout(900);
+await p.click('#mesaCan',{force:true}); await p.waitForTimeout(1500); await sh('10-servindo'); await p.waitForTimeout(3600); await sh('11-pronto');
+console.log('fase', await p.evaluate(()=>window.__cs.S.fase));
+await p.click('#again'); await p.waitForTimeout(500);
+// segunda compra com troco: Coca (6) com nota de 10
+await p.click('.key:text-is("1")'); await p.click('.bill:has-text("R$ 10")'); await p.waitForTimeout(5200);
+console.log('fase2', await p.evaluate(()=>window.__cs.S.fase), 'troco', await p.evaluate(()=>window.__cs.S.troco)); await sh('12-troco');
+console.log('erros', JSON.stringify(errs), 'hscroll', await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+await b.close();

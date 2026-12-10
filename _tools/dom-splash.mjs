@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome' });
+const p = await b.newPage({ viewport:{ width:1440, height:900 } });
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://127.0.0.1:5174/dominos/',{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(450); await p.screenshot({path:'out/dom-sp-a.png'});
+await p.waitForTimeout(1500); await p.screenshot({path:'out/dom-sp-b.png'});
+await p.waitForTimeout(1700); await p.screenshot({path:'out/dom-sp-c.png'});
+await p.waitForTimeout(1500); await p.screenshot({path:'out/dom-sp-d.png'});
+console.log('splash', await p.evaluate(()=>!!document.querySelector('#splash')), JSON.stringify(errs));
+await b.close();

@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const errs=[];
+const p = await (await b.newContext({ viewport:{ width:1440, height:900 } })).newPage();
+p.on('pageerror',e=>errs.push('PE '+String(e).slice(0,300)));
+p.on('console',m=>{ if(m.type()==='error' && !/ReadPixels/.test(m.text())) errs.push('CE '+m.text().slice(0,300))});
+await p.goto('http://localhost:5174/cityarcade/?q=high',{waitUntil:'domcontentloaded'});
+await p.waitForFunction('window.__ca',{timeout:30000});
+await p.waitForTimeout(7000);
+await p.evaluate(()=>window.scrollTo(0,document.querySelector('#why').getBoundingClientRect().top+scrollY-20));
+await p.waitForTimeout(4000);
+await p.screenshot({path:'out/cityarcade-g-why.png'});
+console.log('ERRS',JSON.stringify(errs));
+await b.close();

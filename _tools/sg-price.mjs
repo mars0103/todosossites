@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const b = await chromium.launch({ channel:'chrome' });
+const p = await b.newPage({ viewport:{width:1440,height:900} });
+await p.goto('https://www.suggar.com.br/',{waitUntil:'domcontentloaded',timeout:60000});
+await p.waitForTimeout(4000);
+const gen = await p.evaluate(()=>[document.querySelector('meta[name=generator]')?.content, location.href, [...document.scripts].map(s=>s.src).filter(Boolean).slice(0,8)]);
+console.log(gen);
+const inp = p.locator('input[type=search], input[placeholder*="procura"]').first();
+await inp.fill('Tanquinho Lavamax Eco 10kg'); await inp.press('Enter');
+await p.waitForTimeout(6000);
+console.log(p.url());
+console.log((await p.evaluate(()=>document.body.innerText)).slice(0,2500));
+await b.close();

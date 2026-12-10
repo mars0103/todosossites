@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oakberry Açaí | Respect the OAK (conceito)</title>
+<meta name="description" content="Conceito não oficial de site para a Oakberry Açaí: a melhor marca de açaí do mundo, o melhor sorbet, o melhor bowl e um montador de bowl com açaí, toppings e muito roxo.">
+<meta name="theme-color" content="#F5EEE0">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="preload" href="fonts/Arvo-700i.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <span class="wm pre-logo"></span>
+    <div class="pre-count"><span id="pre-n">0</span><i>%</i></div>
+    <p class="pre-note">Conceito não oficial para apresentação. Oakberry é marca de seus titulares.</p>
+  </div>
+</div>
+
+<canvas id="cv-hero" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#topo" aria-label="Oakberry, início"><span class="wm"></span></a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#cardapio" data-go>Produtos</a>
+    <a href="#monte" data-go>Monte o seu</a>
+    <a href="#ofertas" data-go>Ofertas</a>
+    <a href="#lojas" data-go>Lojas</a>
+  </nav>
+  <a class="btn btn-gold nav-cta" href="#monte" data-go data-mag>Pedir</a>
+  <button class="nav-burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a href="#cardapio" data-go>Produtos</a>
+  <a href="#monte" data-go>Monte o seu</a>
+  <a href="#ofertas" data-go>Ofertas</a>
+  <a href="#lojas" data-go>Lojas</a>
+  <a class="btn btn-gold" href="#monte" data-go>Pedir</a>
+</div>
+
+<main id="topo">
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img class="float fl-1" src="img/l/blueberry.webp" alt="" width="322" height="254">
+    <img class="float fl-2" src="img/l/morango.webp" alt="" width="447" height="273">
+    <img class="float fl-3" src="img/l/kiwi.webp" alt="" width="464" height="372">
+    <img class="float fl-4" src="img/l/banana.webp" alt="" width="382" height="190">
+    <img class="float fl-5" src="img/l/manga.webp" alt="" width="363" height="284">
+    <img class="float fl-6" src="img/berries.webp" alt="" width="520" height="439">
+  </div>
+  <div class="hero-in">
+    <h1 class="hero-h">
+      <span class="ln"><span class="ln-i">Marca #1 de açaí do mundo</span></span>
+      <span class="ln ln-big"><span class="ln-i">Respect the <em>OAK</em></span></span>
+    </h1>
+    <div class="hero-cta">
+      <a class="btn btn-purple btn-lg" href="#monte" data-go data-mag>Monte o seu</a>
+      <a class="btn btn-line btn-lg" href="#cardapio" data-go data-mag>Ver produtos</a>
+    </div>
+  </div>
+  <div class="hero-bowl">
+    <img id="hero-bowl" src="img/h_bowl.webp" alt="Bowl de açaí com banana, morango, blueberry, granola e colher de madeira" width="769" height="842" fetchpriority="high">
+  </div>
+  <svg class="hero-sticker" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="98" fill="#FFBB33"/>
+    <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+    <text font-size="16" font-weight="700" font-style="italic" fill="#4A1F60"><textPath href="#circ" textLength="440" lengthAdjust="spacing">MARCA #1 DE AÇAÍ DO MUNDO · </textPath></text>
+    <text x="100" y="122" text-anchor="middle" font-size="66" font-weight="700" font-style="italic" fill="#4A1F60">#1</text>
+  </svg>
+</section>
+
+<div class="marq" aria-hidden="true">
+  <div class="marq-t"><span>o MELHOR açaí</span><img src="img/l/blueberry.webp" alt=""><span>o MELHOR sorbet</span><img src="img/l/morango.webp" alt=""><span>o MELHOR bowl</span><img src="img/l/kiwi.webp" alt=""></div>
+</div>
+
+<!-- 2. NARRATIVA PINADA -->
+<section class="story" id="story">
+  <div class="story-pin">
+    <span class="wm story-logo"></span>
+    <div class="story-stage">
+      <p class="st st-1"><span class="gold">Açaí tem em todo canto...</span></p>
+      <p class="st st-2"><span>mas só um nasce do respeito pela fruta</span><img src="img/berries.webp" alt="" width="200" height="169"></p>
+      <p class="st st-3"><span>e esse é <b>o OAK!</b></span><img src="img/l/blueberry.webp" alt="" width="200" height="158"></p>
+    </div>
+    <p class="story-hint">role</p>
+  </div>
+</section>
+
+<!-- 3. ACAI -->
+<section class="sec zz sec-acai" id="acai">
+  <div class="wrap">
+    <h2 class="h2 h2-acai"><span class="rv">o <em>MELHOR</em> açaí</span></h2>
+    <div class="acai-stage">
+      <div class="acai-ring"></div>
+      <img class="acai-img" src="img/berries.webp" alt="Cacho de açaí com folha verde" width="520" height="439" loading="lazy">
+    </div>
+    <div class="acai-row">
+      <p class="lead rv-b">Orgânico, extrativista e cremoso do jeito que o Oaker gosta. A fruta vem da Amazônia, ajuda a manter a floresta em pé e chega no seu bowl gelada, roxa e sem enrolação.</p>
+      <ul class="chips rv-b">
+        <li>Antioxidante</li><li>Vegano</li><li>Sem corantes</li><li>Sem conservantes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SORBET -->
+<section class="sec zz sec-sorb" id="sorbet">
+  <div class="wrap sorb-grid">
+    <div class="sorb-txt">
+      <h2 class="h2 h2-sorb"><span class="rv">o <em>MELHOR</em> sorbet</span></h2>
+      <p class="lead rv-b">Duas bolas, zero culpa. Fruta de verdade batida bem gelada, sem leite e sem frescura, para quando o dia pede uma sobremesa que não pesa.</p>
+      <a class="btn btn-cream" href="#monte" data-go data-mag>Depois do bowl</a>
+      <p class="nota">Imagem ilustrativa gerada para o conceito.</p>
+    </div>
+    <div class="sorb-art">
+      <div class="sorb-blob"></div>
+      <img class="sorb-img" src="img/h_sorbet.webp" alt="Copo roxo de sorbet com duas bolas de açaí e frutas vermelhas e uma folha de hortelã" width="413" height="774" loading="lazy">
+      <img class="float sf-1" src="img/l/morango.webp" alt="" aria-hidden="true">
+      <img class="float sf-2" src="img/l/blueberry.webp" alt="" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- 5. PRODUTOS / CARDAPIO -->
+<section class="sec zz sec-menu" id="cardapio">
+  <div class="wrap">
+    <h2 class="h2"><span class="rv">o <em>MELHOR</em> bowl</span></h2>
+  </div>
+  <div class="car" id="car">
+    <div class="car-track" id="car-track" tabindex="0" aria-label="Produtos do cardápio"></div>
+  </div>
+  <div class="wrap car-info">
+    <button class="car-btn" id="car-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="car-txt" aria-live="polite">
+      <h3 id="car-nome">Bowls</h3>
+      <p id="car-desc"></p>
+    </div>
+    <button class="car-btn" id="car-next" aria-label="Próximo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="wrap"><a class="btn btn-purple btn-lg car-go" href="#monte" data-go data-mag>Bora montar, Oaker</a>
+  <p class="nota nota-c">Descrições conceituais. Para ingredientes e preços reais, consulte o cardápio oficial.</p></div>
+</section>
+
+<!-- 6. MONTE O SEU -->
+<section class="monte zz" id="monte">
+  <div class="monte-bg" aria-hidden="true">
+    <img class="float mf-1" src="img/l/blueberry.webp" alt="">
+    <img class="float mf-2" src="img/l/morango.webp" alt="">
+    <img class="float mf-3" src="img/l/manga.webp" alt="">
+    <img class="float mf-4" src="img/l/banana.webp" alt="">
+  </div>
+
+  <div class="monte-intro" id="m-intro">
+    <div class="panel">
+      <div class="brk"><i></i><i></i><i></i><i></i></div>
+      <h2 class="h2 h2-monte">monte o <em>seu!</em></h2>
+      <p class="lead">Escolha o copo, a base e os toppings. Cada um cai no bowl na hora, com preço e calorias estimados ao vivo.</p>
+      <button class="btn btn-purple btn-xl" id="m-go" data-mag><span>BORA MONTAR, OAKER</span></button>
+      <p class="panel-note"><i></i>Açaí orgânico, gelado e cremoso</p>
+    </div>
+  </div>
+
+  <div class="pour" id="pour" aria-hidden="true">
+    <div class="pour-fall"></div>
+    <div class="pour-stream"></div>
+    <div class="pour-blob pb-1"></div><div class="pour-blob pb-2"></div><div class="pour-blob pb-3"></div>
+    <div class="pour-txt"><span>BORA, OAKER!</span></div>
+    <canvas id="cv-pour"></canvas>
+  </div>
+
+  <div class="builder" id="builder" hidden>
+    <div class="b-top">
+      <h2 class="h2 h2-b">seu <em>bowl</em></h2>
+      <p class="b-sub"><i></i>Açaí orgânico, toppings do seu jeito</p>
+    </div>
+    <div class="b-grid">
+      <div class="b-stage" id="b-stage">
+        <div class="b-ring" aria-hidden="true"></div>
+        <div class="b-shadow" aria-hidden="true"></div>
+        <div class="b-bowl" id="b-bowl"></div>
+        <p class="b-hint" id="b-hint">Toque em um topping para ele cair no bowl</p>
+      </div>
+      <div class="b-side">
+        <div class="b-box">
+          <p class="b-lab">Tamanho do copo</p>
+          <div class="b-sizes" id="b-sizes" role="radiogroup" aria-label="Tamanho"></div>
+        </div>
+        <div class="b-box">
+          <p class="b-lab">Base</p>
+          <div class="b-bases" id="b-bases" role="radiogroup" aria-label="Base"></div>
+        </div>
+        <div class="b-box">
+          <p class="b-lab">Prontos para começar</p>
+          <div class="b-pron" id="b-pron"></div>
+        </div>
+        <div class="b-box">
+          <p class="b-lab">Toppings</p>
+          <div class="b-ing" id="b-ing"></div>
+        </div>
+        <div class="b-box b-sum">
+          <div class="b-name"><span class="b-lab">Seu bowl</span><strong id="r-nome">Seu bowl</strong></div>
+          <div class="b-nums">
+            <div><span class="b-lab">Preço (estimativa)</span><strong id="r-price">R$ 25,90</strong></div>
+            <div><span class="b-lab">Calorias (estimativa)</span><strong><span id="r-kcal">245</span> kcal</strong></div>
+          </div>
+          <ol class="b-list" id="b-list" aria-label="Camadas do bowl"></ol>
+          <div class="b-act">
+            <button class="btn btn-line" id="b-undo">Desfazer</button>
+            <button class="btn btn-line" id="b-clear">Limpar</button>
+            <button class="btn btn-gold" id="b-close">Pronto, colher na mão</button>
+            <button class="btn btn-purple" id="b-order">Pedir</button>
+          </div>
+          <p class="nota">Preços e calorias são estimativas fictícias do conceito.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. OFERTAS -->
+<section class="sec zz sec-of" id="ofertas">
+  <div class="wrap">
+    <h2 class="h2"><span class="rv">ofertas de <em>OAKER</em></span></h2>
+    <div class="of-grid">
+      <article class="card c-purple rv-c"><img src="img/l/blueberry.webp" alt="" loading="lazy"><h3>Combo OAK</h3><p>Bowl, smoothie e um topping extra. Exemplo de card para o layout.</p><a href="#monte" data-go class="btn btn-gold">Montar o meu</a></article>
+      <article class="card c-gold rv-c"><img src="img/l/morango.webp" alt="" loading="lazy"><h3>Primeira compra</h3><p>Espaço para a promoção do dia, com chamada curta e botão claro.</p><a href="#monte" data-go class="btn btn-purple">Quero</a></article>
+      <article class="card c-night rv-c"><img src="img/l/manga.webp" alt="" loading="lazy"><h3>Clube de Oakers</h3><p>Ofertas reais ficam no app e no site oficial. Aqui é só a vitrine do conceito.</p><a href="#lojas" data-go class="btn btn-cream">Ver lojas</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. LOJAS / FINAL -->
+<section class="final zz" id="lojas">
+  <div class="final-big" aria-hidden="true"><div class="final-t"><span>#RespectTheOAK</span><span>#RespectTheOAK</span><span>#RespectTheOAK</span></div></div>
+  <img class="float ff ff-1" src="img/berries.webp" alt="" aria-hidden="true">
+  <img class="float ff ff-2" src="img/l/kiwi.webp" alt="" aria-hidden="true">
+  <div class="wrap final-in">
+    <h2 class="h2 h2-final">o OAK está <em>perto de você</em></h2>
+    <p class="lead">Ache a loja mais próxima, peça pelo app e leve o roxo para casa. Neste conceito, o botão leva ao site oficial.</p>
+    <a class="btn btn-purple btn-lg" href="https://www.oakberry.com.br" target="_blank" rel="noopener" data-mag>Achar uma loja</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot zz">
+  <div class="wrap foot-in">
+    <span class="wm foot-logo" role="img" aria-label="Oakberry"></span>
+    <p><strong>Conceito não oficial para apresentação.</strong> Oakberry é marca de seus titulares. Este site não tem ligação com a empresa, não vende nada e não coleta dados. O logotipo pertence a seus titulares e foi usado apenas para este conceito. As imagens de produto foram geradas por IA para o conceito.</p>
+  </div>
+</footer>
+
+<dialog id="order" class="order">
+  <form method="dialog">
+    <h3>Pedido simulado</h3>
+    <p class="order-name" id="o-nome"></p>
+    <ul id="o-list"></ul>
+    <div class="order-tot"><span>Total estimado</span><strong id="o-price"></strong></div>
+    <p class="nota">Nada foi enviado nem cobrado. É só uma demonstração do fluxo.</p>
+    <button class="btn btn-purple btn-lg">Fechar</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

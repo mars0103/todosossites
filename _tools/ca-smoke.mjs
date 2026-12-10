@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const [,, w='1440', h='900', q='high'] = process.argv;
+const b = await chromium.launch({ channel:'chrome', args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({ viewport:{ width:+w, height:+h } })).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push('PE '+String(e).slice(0,300))); p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errs.push(m.type()+' '+m.text().slice(0,300))});
+await p.goto(`http://localhost:5174/cityarcade/?q=${q}`,{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(1200); await p.screenshot({path:'out/cityarcade-pre.png'});
+await p.waitForTimeout(9000);
+await p.screenshot({path:'out/cityarcade-hero.png'});
+console.log(JSON.stringify(errs.slice(0,12),null,1));
+console.log('hscroll',await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth), 'loading', await p.evaluate(()=>document.body.className));
+await b.close();

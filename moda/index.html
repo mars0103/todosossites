@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Areia Studio | Coleção Outono 26</title>
+<meta name="description" content="Areia Studio. Lã, linho e malha em tons de terra. Lookbook da coleção Outono 26, feita em pequenos lotes.">
+<meta name="theme-color" content="#e9dfcf">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-mark"><span>A</span><span>R</span><span>E</span><span>I</span><span>A</span></div>
+  <div class="pre-count"><b id="preNum">0</b><i>/ 100</i></div>
+  <div class="pre-bar"><span id="preBar"></span></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cur" id="cur" aria-hidden="true"><span class="cur-dot"></span><span class="cur-ring"><em id="curLbl"></em></span></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" data-mag>Areia<span>Studio</span></a>
+  <nav class="links" aria-label="Principal">
+    <a href="#looks">Looks</a><a href="#colecao">Coleção</a><a href="#destaque">Peça do mês</a><a href="#materiais">Materiais</a>
+  </nav>
+  <button class="bag" id="bagBtn" aria-label="Abrir sacola" data-mag><span>Sacola</span><b id="bagCnt">0</b></button>
+</header>
+
+<main id="top">
+
+<!-- 01 HERO -->
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/camel.jpg">
+      <img id="heroImg" src="img/hero-wide.jpg" alt="Modelo em blazer e calça de lã camel, em estúdio de fundo areia" width="2400" height="1350">
+    </picture>
+    <div class="hero-shade"></div>
+  </div>
+  <div class="hero-in">
+    <p class="eyebrow" data-hero>Coleção Outono 26</p>
+    <h1 class="hero-title" id="heroTitle" aria-label="Vestir devagar">
+      <span class="ln"><span class="ln-in" data-hero-l>Vestir</span></span>
+      <span class="ln ln2"><span class="ln-in" data-hero-l><i>devagar</i></span></span>
+    </h1>
+    <p class="hero-sub" data-hero>Lã, linho e malha em tons de terra. Poucas peças, feitas para ficar.</p>
+    <a href="#colecao" class="btn" data-mag data-hero data-cursor="Ver"><span>Ver a coleção</span></a>
+  </div>
+  <div class="hero-foot" data-hero>
+    <span>Lookbook 26</span>
+    <span class="scrollcue"><i></i>Role</span>
+    <span>São Paulo, Brasil</span>
+  </div>
+</section>
+
+<!-- 02 MANIFESTO -->
+<section class="manifest" id="manifesto">
+  <div class="wrap">
+    <p class="kicker rv">Manifesto</p>
+    <p class="mf" id="mf">Fazemos poucas peças, em tecidos que respiram, com cortes que não pedem licença e cores que combinam entre si. Roupa para repetir, não para provar.</p>
+    <div class="mf-meta rv"><span>Pequenos lotes</span><span>Tecidos naturais</span><span>Feito no Brasil</span></div>
+  </div>
+</section>
+
+<!-- 03 GALERIA WEBGL -->
+<section class="gal" id="looks">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker rv">Looks da estação</p>
+      <h2 class="h2 rv">Seis olhares <i>sobre a luz de outono</i></h2>
+    </header>
+    <div class="gal-grid" id="galGrid">
+      <figure class="gi g1" data-gl data-cursor="Ver"><div class="gi-ph"><img src="img/camel.jpg" alt="Look 01, blazer e calça de lã camel" loading="lazy"></div><figcaption><b>01</b> Duna, lã dupla face</figcaption></figure>
+      <figure class="gi g2" data-gl data-cursor="Ver"><div class="gi-ph"><img src="img/d-camel-face.jpg" alt="Detalhe da gola do blazer camel" loading="lazy"></div><figcaption><b>02</b> Gola alfaiate</figcaption></figure>
+      <figure class="gi g3" data-gl data-cursor="Ver"><div class="gi-ph"><img src="img/l-linho.jpg" alt="Modelo em blazer e calça de linho cru, com bolsa de palha" loading="lazy"></div><figcaption><b>03</b> Alba, linho cru</figcaption></figure>
+      <figure class="gi g4" data-gl data-cursor="Ver"><div class="gi-ph"><img src="img/d-knit.jpg" alt="Malha trançada dobrada" loading="lazy"></div><figcaption><b>04</b> Trança, malha grossa</figcaption></figure>
+      <figure class="gi g5" data-gl data-cursor="Ver"><div class="gi-ph"><img src="img/l-malha.jpg" alt="Modelo masculino em malha trançada creme e calça de lã marrom" loading="lazy"></div><figcaption><b>05</b> Trança, malha e lã</figcaption></figure>
+      <figure class="gi g6" data-gl data-cursor="Ver"><div class="gi-ph"><img src="img/l-terracota.jpg" alt="Modelo em casaco longo terracota sobre gola alta preta" loading="lazy"></div><figcaption><b>06</b> Duna, casaco terracota</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 SEQUENCIA PINNED -->
+<section class="seq" id="seq" aria-label="Sequência de looks">
+  <div class="seq-stage">
+    <div class="seq-txt">
+      <p class="kicker">Lookbook · Outono 26</p>
+      <div class="seq-num" aria-hidden="true"><span class="seq-n" id="seqN">01</span><span class="seq-t">/ 05</span></div>
+      <div class="seq-caps" id="seqCaps">
+        <article class="cap on"><h3>Duna</h3><p>Lã dupla face, sem forro. O blazer que vira casaco quando esfria.</p></article>
+        <article class="cap"><h3>Alba</h3><p>Linho lavado, cru e leve. Amassa com elegância e melhora com o uso.</p></article>
+        <article class="cap"><h3>Trança</h3><p>Malha grossa em algodão e lã. Pesada na mão, macia na pele.</p></article>
+        <article class="cap"><h3>Gola</h3><p>Lapela estreita e ombro natural. Um desenho que não fica datado.</p></article>
+        <article class="cap"><h3>Terracota</h3><p>Casaco longo transpassado em lã, na cor mais quente da estação.</p></article>
+      </div>
+      <div class="seq-dots" id="seqDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="seq-media" id="seqMedia">
+      <div class="pn" style="--i:0"><img src="img/camel.jpg" alt="Look 01, Duna em lã camel"></div>
+      <div class="pn" style="--i:1"><img src="img/linen.jpg" alt="Look 02, Alba em linho cru"></div>
+      <div class="pn" style="--i:2"><img src="img/l-malha.jpg" alt="Look 03, Trança em malha creme"></div>
+      <div class="pn" style="--i:3"><img src="img/d-camel-face.jpg" alt="Look 04, detalhe de gola"></div>
+      <div class="pn" style="--i:4"><img src="img/l-terracota.jpg" alt="Look 05, casaco terracota"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 COLECAO HORIZONTAL -->
+<section class="hs" id="colecao">
+  <div class="hs-pin">
+    <div class="hs-head wrap">
+      <div><p class="kicker">A coleção</p><h2 class="h2">Peças para <i>repetir</i></h2></div>
+      <p class="hs-hint"><span>Role ou arraste</span><i></i></p>
+    </div>
+    <div class="hs-view"><div class="hs-track" id="hsTrack" data-cursor="Arrastar"></div></div>
+  </div>
+</section>
+
+<!-- 06 PRODUTO -->
+<section class="feat" id="destaque">
+  <div class="wrap feat-in">
+    <div class="feat-media">
+      <div class="zoom" id="zoom" data-cursor="Zoom">
+        <img id="fImgA" src="img/camel.jpg" alt="Conjunto Duna em camel">
+        <img id="fImgB" src="img/camel.jpg" alt="" aria-hidden="true">
+      </div>
+      <p class="feat-note"><span class="hov">Passe o mouse para ampliar. </span>Cores ilustradas por edição de imagem.</p>
+    </div>
+    <div class="feat-info">
+      <p class="kicker rv">Peça do mês</p>
+      <h2 class="h2 rv">Conjunto <i>Duna</i></h2>
+      <p class="feat-price rv" id="fPrice">R$ 1.490</p>
+      <p class="feat-desc rv">Blazer e calça em lã dupla face. Costura aberta à mão, bolsos de aplicar e caimento largo. Vendidos juntos, usados separados.</p>
+
+      <div class="opt rv">
+        <p class="opt-l">Cor <b id="fColor">Camel</b></p>
+        <div class="sw" id="sw" role="radiogroup" aria-label="Cor">
+          <button role="radio" aria-checked="true" class="on" data-c="camel" data-n="Camel" style="--c:#b98a5c" aria-label="Camel"></button>
+          <button role="radio" aria-checked="false" data-c="terracota" data-n="Terracota" style="--c:#a2492f" aria-label="Terracota"></button>
+          <button role="radio" aria-checked="false" data-c="tinta" data-n="Tinta" style="--c:#2b2927" aria-label="Tinta"></button>
+          <button role="radio" aria-checked="false" data-c="marfim" data-n="Marfim" style="--c:#d9d3c6" aria-label="Marfim"></button>
+        </div>
+      </div>
+      <div class="opt rv">
+        <p class="opt-l">Tamanho <b id="fSize">M</b></p>
+        <div class="sz" id="sz" role="radiogroup" aria-label="Tamanho">
+          <button role="radio" aria-checked="false" data-s="PP">PP</button><button role="radio" aria-checked="false" data-s="P">P</button><button role="radio" aria-checked="true" class="on" data-s="M">M</button><button role="radio" aria-checked="false" data-s="G">G</button><button role="radio" aria-checked="false" data-s="GG">GG</button>
+        </div>
+      </div>
+      <button class="btn btn-solid rv" id="fAdd" data-mag data-cursor="Adicionar"><span>Adicionar à sacola</span></button>
+      <ul class="feat-list rv">
+        <li><span>Tecido</span>Lã dupla face, 520 g/m²</li>
+        <li><span>Forro</span>Sem forro, bainha aberta</li>
+        <li><span>Cuidado</span>Lavagem a seco</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 07 MATERIAIS -->
+<section class="mat" id="materiais">
+  <div class="wrap">
+    <header class="sec-head mat-head">
+      <p class="kicker rv">Materiais</p>
+      <h2 class="h2 rv">Perto o bastante <i>para sentir</i></h2>
+    </header>
+    <div class="mat-grid">
+      <article class="mt m1" data-cursor="Ver"><div class="mt-ph"><img src="img/m-wool.jpg" alt="Textura macro da lã dupla face" loading="lazy"></div><h3>Lã dupla face</h3><p>Duas camadas coladas na tecelagem. Sem forro, sem costura interna aparente.</p><span class="mt-n">01</span></article>
+      <article class="mt m2" data-cursor="Ver"><div class="mt-ph"><img src="img/m-linen.jpg" alt="Textura macro do linho lavado" loading="lazy"></div><h3>Linho lavado</h3><p>Fio longo, lavado em pedra para amaciar antes de chegar até você.</p><span class="mt-n">02</span></article>
+      <article class="mt m3" data-cursor="Ver"><div class="mt-ph"><img src="img/m-knit.jpg" alt="Textura macro da malha trançada" loading="lazy"></div><h3>Malha trança</h3><p>Ponto grosso, tecido em fio duplo. Esquenta sem pesar nos ombros.</p><span class="mt-n">03</span></article>
+      <article class="mt m4" data-cursor="Ver"><div class="mt-ph"><img src="img/m-twill.jpg" alt="Textura macro do tecido da calça" loading="lazy"></div><h3>Sarja de lã</h3><p>Trama fechada e vinco que segura. A calça que dispensa passar.</p><span class="mt-n">04</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 EDITORIAL -->
+<section class="edit" id="editorial">
+  <div class="wrap edit-grid">
+    <div class="ed e1 mask" data-cursor="Ver"><img src="img/d-camel-pocket.jpg" alt="Bolso de aplicar do blazer camel" loading="lazy"></div>
+    <blockquote class="ed-q rv">Pouco, bom<br><i>e repetido.</i></blockquote>
+    <div class="ed e2 mask" data-cursor="Ver"><img src="img/l-linho.jpg" alt="Modelo em linho cru, Alba" loading="lazy"></div>
+    <div class="ed-t rv"><p class="kicker">Nota do ateliê</p><p>Cada modelo nasce de uma peça que faltava no nosso guarda-roupa. Testamos por uma estação inteira antes de cortar o primeiro lote.</p><a href="#colecao" class="link" data-mag>Ver as peças <b>→</b></a></div>
+    <div class="ed e3 mask" data-cursor="Ver"><img src="img/linen-wide.jpg" alt="Modelo em linho cru, estúdio areia" loading="lazy"></div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Outono 26</span><span>Lã dupla face</span><span>Linho lavado</span><span>Malha trança</span><span>Pequenos lotes</span><span>Outono 26</span><span>Lã dupla face</span><span>Linho lavado</span><span>Malha trança</span><span>Pequenos lotes</span></div></div>
+
+<!-- 09 NEWSLETTER -->
+<section class="news" id="news">
+  <div class="wrap news-in">
+    <div>
+      <p class="kicker rv">Lista de espera</p>
+      <h2 class="h2 rv">Entre na lista, <i>receba primeiro</i></h2>
+      <p class="news-p rv">Lançamentos antes da loja abrir e 10% na primeira compra. Um e-mail por mês, no máximo.</p>
+    </div>
+    <form id="nf" class="nf rv" novalidate>
+      <label for="em" class="sr">Seu e-mail</label>
+      <input id="em" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+      <button class="btn btn-solid" data-mag><span>Receber</span></button>
+      <p class="nf-msg" id="nfMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap foot-top">
+    <div><p class="kicker">Loja</p><a href="#colecao">Coleção</a><a href="#destaque">Peça do mês</a><a href="#materiais">Materiais</a></div>
+    <div><p class="kicker">Ajuda</p><a href="#news">Trocas e devoluções</a><a href="#news">Tabela de medidas</a><a href="#news">Contato</a></div>
+    <div><p class="kicker">Social</p><a href="#top">Instagram</a><a href="#top">Pinterest</a></div>
+    <div class="foot-addr"><p class="kicker">Ateliê</p><p>Rua das Palmeiras, 140<br>São Paulo, SP</p></div>
+  </div>
+  <div class="foot-big" id="footBig" aria-hidden="true"><span>A</span><span>R</span><span>E</span><span>I</span><span>A</span></div>
+  <div class="wrap foot-bot"><span>© 2026 Areia Studio. Projeto de demonstração.</span><a href="#top" id="toTop" data-mag>Voltar ao topo ↑</a></div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Sacola" aria-hidden="true">
+  <header><h3>Sacola <b id="cartN">0</b></h3><button id="cartX" aria-label="Fechar sacola">Fechar</button></header>
+  <div class="ship"><p id="shipTxt"></p><div class="ship-b"><span id="shipBar"></span></div></div>
+  <ul class="cart-list" id="cartList"></ul>
+  <div class="cart-empty" id="cartEmpty"><p>Sua sacola está vazia.</p><a href="#colecao" class="link" id="cartGo">Ver a coleção <b>→</b></a></div>
+  <footer>
+    <div class="sub"><span>Subtotal</span><b id="cartSub">R$ 0</b></div>
+    <p class="cart-note">Frete e impostos calculados no checkout.</p>
+    <button class="btn btn-solid" id="checkout"><span>Finalizar compra</span></button>
+    <p class="cart-msg" id="cartMsg" role="status"></p>
+  </footer>
+</aside>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* Conceito Coca-Cola: esfria o mundo. Celular primeiro, tudo em vh porque o quadro ocupa a altura inteira. */
+:root{--verm:#E61D2B;--verm-d:#A50F1A;--ease:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#190507;font-family:'Poppins',system-ui,sans-serif;color:#fff;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+[hidden]{display:none!important}
+.hud-logo,.sp-logo,.l-logo{background:currentColor;-webkit-mask:url(img/logo-coca.svg) center/contain no-repeat;mask:url(img/logo-coca.svg) center/contain no-repeat}
+
+/* quadro de celular, centralizado no desktop */
+.app{position:relative;margin:0 auto;height:100dvh;width:min(100vw,calc(100dvh * .62));overflow:hidden;background:#7a0c14;touch-action:none;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.6)}
+.cold,.fog{position:absolute;inset:0;width:100%;height:100%}
+.cold .bg{position:absolute;inset:0;background:#B3121E url(img/gelado.webp) center/cover}
+.glow{position:absolute;left:50%;top:56%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,120,120,.25) 40%,transparent 68%);opacity:0;pointer-events:none}
+.fog{z-index:5;touch-action:none;cursor:grab}
+.app[data-fase]:not([data-fase="limpar"]) .fog{pointer-events:none}
+
+/* ---------- garrafa ---------- */
+.bottle{position:absolute;height:56vh;aspect-ratio:319/1100;left:calc(50% - 8.1vh);bottom:13vh;z-index:2;transform-origin:50% 4%;cursor:pointer;outline:0}
+.bottle img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2vh 2vh rgba(0,0,0,.45))}
+.bottle .b-open{opacity:0}.bottle.open .b-closed{opacity:0}.bottle.open .b-open{opacity:1}
+.label{position:absolute;left:-3%;right:-3%;top:41%;height:24%;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:rotate(-2deg)}
+.l-logo{display:block;width:92%;height:52%;color:#fff;opacity:.95;mix-blend-mode:screen}
+.cap-ring{position:absolute;left:50%;top:1%;width:7vh;height:7vh;margin:-2.5vh 0 0 -3.5vh;border-radius:50%;border:.5vh solid #fff;opacity:0;pointer-events:none}
+.bottle.pede .cap-ring{opacity:1;animation:anel 1.3s ease-out infinite}
+@keyframes anel{0%{transform:scale(.6);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+
+/* ---------- copo e fluxo ---------- */
+.glass{position:absolute;height:38vh;aspect-ratio:460/1067;left:calc(50% - 8.2vh);bottom:13vh;z-index:3;transform:translateY(60vh);cursor:pointer;outline:0;transform-origin:50% 90%}
+.glass img{position:absolute;inset:0;width:100%;height:100%}
+.g-ghost{filter:grayscale(1) brightness(1.7) contrast(.55);opacity:.28}
+.g-full{--top:94%;clip-path:inset(var(--top) 0 0 0);filter:drop-shadow(0 1.4vh 1.4vh rgba(0,0,0,.35))}
+.bubs{position:absolute;left:12%;right:12%;top:10%;bottom:7%;overflow:hidden;pointer-events:none}
+.bubs i{position:absolute;bottom:-4px;width:.7vh;height:.7vh;border-radius:50%;background:rgba(255,255,255,.7);animation:sobe linear infinite}
+@keyframes sobe{to{transform:translateY(-34vh);opacity:0}}
+.stream{position:absolute;z-index:4;width:1.5vh;border-radius:99px;background:linear-gradient(90deg,#2a0f08,#5a2a14 40%,#2a0f08);transform-origin:50% 0;transform:scaleY(0);pointer-events:none;box-shadow:0 0 .8vh rgba(255,200,160,.35)}
+.cap{position:absolute;z-index:9;left:0;top:0;width:3.4vh;height:3.4vh;margin:-1.7vh 0 0 -1.7vh;pointer-events:none;filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.5))}
+.cap svg{width:100%;height:100%;display:block}
+.fx,.float{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
+.float b{position:absolute;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:5.4vh;letter-spacing:.05em;color:#fff;white-space:nowrap;text-shadow:0 .4vh 0 var(--verm-d),0 0 2vh rgba(0,0,0,.5)}
+
+/* ---------- interface ---------- */
+.hud{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 2vh) 4vh 0}
+.hud-logo{width:15vh;height:5vh;color:#fff;filter:drop-shadow(0 .3vh .6vh rgba(0,0,0,.5))}
+.temp{position:relative;display:flex;align-items:baseline;gap:.2vh;padding:1vh 2vh 1.7vh;border-radius:99px;background:rgba(0,0,0,.42);backdrop-filter:blur(4px);font-family:'Bebas Neue',sans-serif;font-size:4.6vh;line-height:1;letter-spacing:.04em;--c:#FFB020;color:var(--c);transition:color .3s}
+.temp span{font-size:2.6vh}
+.temp i{position:absolute;left:2vh;right:2vh;bottom:.8vh;height:.5vh;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.temp u{display:block;height:100%;width:100%;background:var(--c);border-radius:99px;transition:width .2s}
+.say{position:absolute;z-index:10;left:0;right:0;top:12vh;padding:0 4vh;text-align:center;pointer-events:none;text-shadow:0 .4vh 0 rgba(0,0,0,.28),0 0 2.4vh rgba(0,0,0,.5)}
+.say h1{margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:9vh;line-height:.9;letter-spacing:.03em}
+.say p{margin:1.2vh 0 0;font-weight:700;font-size:2.4vh}
+.say.troca h1,.say.troca p{animation:entra .5s var(--pop) both}
+@keyframes entra{from{opacity:0;transform:translateY(2vh) scale(.9)}to{opacity:1;transform:none}}
+.dica{position:absolute;z-index:10;left:50%;bottom:4vh;transform:translateX(-50%);margin:0;padding:1.2vh 2.4vh;border-radius:99px;background:rgba(0,0,0,.5);font-weight:700;font-size:2vh;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s}
+.dica.on{opacity:1}
+
+/* dedo de ajuda */
+.finger{position:absolute;z-index:9;left:0;top:0;width:8vh;height:8vh;margin:-4vh 0 0 -4vh;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1vh rgba(255,255,255,.2),0 1vh 2vh rgba(0,0,0,.25);pointer-events:none;opacity:0}
+.finger.on{animation:dedo 2.6s ease-in-out infinite}
+@keyframes dedo{0%{opacity:0;transform:translate(10vh,40vh)}10%{opacity:1}30%{transform:translate(30vh,52vh)}50%{transform:translate(12vh,64vh)}70%{transform:translate(32vh,76vh)}90%{opacity:1}100%{opacity:0;transform:translate(14vh,86vh)}}
+
+/* final */
+.end{position:absolute;z-index:12;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4vh;text-align:center;padding:0 4vh;background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.3),rgba(120,10,20,.35) 70%)}
+.end h2{margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:24vh;line-height:.85;letter-spacing:.02em;text-shadow:0 1vh 0 var(--verm-d),0 0 4vh rgba(0,0,0,.5);animation:aah .9s var(--pop) both}
+@keyframes aah{0%{transform:scale(.3) rotate(-8deg);opacity:0}60%{transform:scale(1.15) rotate(3deg);opacity:1}100%{transform:none}}
+.end p{margin:0;font-weight:800;font-size:3.2vh;text-shadow:0 .3vh 1vh rgba(0,0,0,.5)}
+.again{margin-top:3vh;height:6.6vh;padding:0 4vh;border-radius:2vh;background:#fff;color:var(--verm);font-weight:800;font-size:2.4vh;box-shadow:0 .7vh 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
+.again:active{transform:translateY(.7vh);box-shadow:none}
+.end small{margin-top:2vh;font-size:1.4vh;font-weight:600;opacity:.75}
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#F5303E,#E61D2B 55%,#A50F1A);transition:transform .75s cubic-bezier(.77,0,.18,1)}
+.splash.sai{transform:translateY(-100%)}
+.sp-c{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);animation:respira 4s ease-in-out infinite}
+.sp-c1{width:80vmax;height:80vmax;left:-30vmax;top:-26vmax}.sp-c2{width:46vmax;height:46vmax;right:-18vmax;bottom:-14vmax;animation-delay:1s}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:2.4vh}
+.sp-logo{width:min(70vw,420px);height:min(22vw,140px);color:#fff;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25));animation:spLogo 1s var(--pop) both}
+@keyframes spLogo{0%{transform:translateY(-30vh) scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.sp-t{margin:0;font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,4.4vh,44px);letter-spacing:.2em;animation:entra .6s var(--ease) .6s both}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+html,body,.app,.app *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.end h2{font-size:19vh}
+.fog{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><circle cx='14' cy='14' r='12' fill='white' fill-opacity='.55' stroke='white' stroke-width='2'/></svg>") 14 14,grab}

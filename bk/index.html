@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burger King | Só tem um REI (conceito)</title>
+<meta name="description" content="Conceito não oficial de site para o Burger King: a melhor batata, o melhor sorvete, o melhor hambúrguer e um montador de lanche com fogo e grelha.">
+<meta name="theme-color" content="#F5EBDC">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preload" href="fonts/FlameBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <img class="pre-logo" src="img/logo.webp" alt="" width="140" height="153">
+    <div class="pre-count"><span id="pre-n">0</span><i>%</i></div>
+    <p class="pre-note">Conceito não oficial para apresentação. Burger King é marca de seus titulares.</p>
+  </div>
+</div>
+
+<canvas id="cv-hero" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#topo" aria-label="Burger King, início"><img src="img/logo.webp" alt="Burger King" width="58" height="63"></a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#cardapio" data-go>Cardápio</a>
+    <a href="#monte" data-go>Monte o seu</a>
+    <a href="#ofertas" data-go>Ofertas</a>
+    <a href="#restaurantes" data-go>Restaurantes</a>
+  </nav>
+  <a class="btn btn-red nav-cta" href="#monte" data-go data-mag>Pedir</a>
+  <button class="nav-burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a href="#cardapio" data-go>Cardápio</a>
+  <a href="#monte" data-go>Monte o seu</a>
+  <a href="#ofertas" data-go>Ofertas</a>
+  <a href="#restaurantes" data-go>Restaurantes</a>
+  <a class="btn btn-red" href="#monte" data-go>Pedir</a>
+</div>
+
+<main id="topo">
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img class="fx-fire hf hf-l" src="img/fogo.webp" alt="" width="506" height="762">
+    <img class="fx-fire hf hf-r" src="img/fogo.webp" alt="" width="506" height="762">
+    <img class="float fl-1" src="img/ic_tomate.webp" alt="" width="120" height="119">
+    <img class="float fl-2" src="img/ic_alface.webp" alt="" width="110" height="138">
+    <img class="float fl-3" src="img/ic_cebola.webp" alt="" width="110" height="107">
+    <img class="float fl-4" src="img/ic_picles.webp" alt="" width="110" height="130">
+    <img class="float fl-5" src="img/ic_carne.webp" alt="" width="120" height="119">
+  </div>
+  <div class="hero-in">
+    <h1 class="hero-h">
+      <span class="ln"><span class="ln-i">Em um império,</span></span>
+      <span class="ln ln-big"><span class="ln-i">só tem um <em>REI</em></span></span>
+    </h1>
+    <div class="hero-cta">
+      <a class="btn btn-red btn-lg" href="#monte" data-go data-mag>Monte o seu</a>
+      <a class="btn btn-line btn-lg" href="#cardapio" data-go data-mag>Ver cardápio</a>
+    </div>
+  </div>
+  <div class="hero-burger">
+    <img id="hero-whopper" src="img/whopper.webp" alt="Whopper com carnes grelhadas, queijo, bacon, picles, tomate e alface" width="800" height="537" fetchpriority="high">
+  </div>
+  <img class="hero-sticker" src="img/logo.webp" alt="" width="120" height="131" aria-hidden="true">
+</section>
+
+<div class="marq marq-red" aria-hidden="true">
+  <div class="marq-t"><span>a MELHOR batata</span><img src="img/ic_hamb.webp" alt=""><span>o MELHOR sorvete</span><img src="img/ic_carnefogo.webp" alt=""><span>o MELHOR hambúrguer</span><img src="img/ic_hamb.webp" alt=""><span>a MELHOR batata</span><img src="img/ic_carnefogo.webp" alt=""><span>o MELHOR sorvete</span><img src="img/ic_hamb.webp" alt=""><span>o MELHOR hambúrguer</span><img src="img/ic_carnefogo.webp" alt=""></div>
+</div>
+
+<!-- 2. NARRATIVA PINADA -->
+<section class="story" id="story">
+  <div class="story-pin">
+    <img class="story-logo" src="img/logo.webp" alt="" width="110" height="120">
+    <div class="story-stage">
+      <p class="st st-1"><span class="red">Em um império...</span></p>
+      <p class="st st-2"><span>tem quem faça graça</span><img src="img/palhaco.webp" alt="" width="200" height="193"></p>
+      <p class="st st-3"><span>e quem realmente seja <b>o REI!</b></span><img src="img/rei.webp" alt="" width="200" height="200"></p>
+    </div>
+    <p class="story-hint">role</p>
+  </div>
+</section>
+
+<!-- 3. BATATA -->
+<section class="sec sec-batata" id="batata">
+  <img class="fx-fire sf sf-l" src="img/fogo.webp" alt="" aria-hidden="true">
+  <img class="fx-fire sf sf-r" src="img/fogo.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <img class="sec-logo" src="img/logo.webp" alt="" width="84" height="92">
+    <h2 class="h2 h2-batata"><span class="rv">a <em>MELHOR</em> batata</span></h2>
+    <div class="batata-stage">
+      <img class="fries" src="img/fries.webp" alt="Porção de batata frita na caixa do Burger King" width="794" height="577" loading="lazy">
+    </div>
+    <div class="batata-row">
+      <p class="lead rv-b">Dourada por fora, macia por dentro e sempre quente na hora que chega na sua mão. A gente deixa a coroa para o hambúrguer e o resto do trono para ela.</p>
+      <ul class="chips rv-b">
+        <li>Crocante</li><li>Quentinha</li><li>Vai com tudo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SORVETE -->
+<section class="sec sec-sorv" id="sorvete">
+  <div class="wrap sorv-grid">
+    <div class="sorv-txt">
+      <img class="sec-logo" src="img/logo.webp" alt="" width="84" height="92">
+      <h2 class="h2 h2-sorv"><span class="rv">o <em>MELHOR</em> sorvete</span></h2>
+      <p class="lead rv-b">Casquinha crocante, espiral cremosa e uma calda de chocolate que escorre na hora errada. A sobremesa que fecha o império com a mão suja e o sorriso aberto.</p>
+      <a class="btn btn-cream" href="#monte" data-go data-mag>Depois do lanche</a>
+      <p class="nota">Imagem ilustrativa gerada para o conceito.</p>
+    </div>
+    <div class="sorv-art">
+      <div class="sorv-blob"></div>
+      <img class="sorv-img" src="img/sorvete.webp" alt="Casquinha de sorvete de baunilha com calda de chocolate" width="245" height="832" loading="lazy">
+      <img class="float sf-1" src="img/ic_hamb.webp" alt="" aria-hidden="true">
+      <img class="float sf-2" src="img/ic_carnefogo.webp" alt="" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- 5. HAMBURGUER / CARDAPIO -->
+<section class="sec sec-menu" id="cardapio">
+  <div class="wrap">
+    <img class="sec-logo" src="img/logo.webp" alt="" width="84" height="92">
+    <h2 class="h2"><span class="rv">o <em>MELHOR</em> hambúrguer</span></h2>
+  </div>
+  <div class="car" id="car">
+    <div class="car-track" id="car-track" tabindex="0" aria-label="Hambúrgueres do cardápio"></div>
+  </div>
+  <div class="wrap car-info">
+    <button class="car-btn" id="car-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="car-txt" aria-live="polite">
+      <h3 id="car-nome">Whopper</h3>
+      <p id="car-desc"></p>
+    </div>
+    <button class="car-btn" id="car-next" aria-label="Próximo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="wrap"><a class="btn btn-red btn-lg car-go" href="#monte" data-go data-mag>Botar pra grelha</a>
+  <p class="nota nota-c">Descrições conceituais. Para ingredientes e preços reais, consulte o cardápio oficial.</p></div>
+</section>
+
+<!-- 6. MONTE O SEU -->
+<section class="monte" id="monte">
+  <div class="monte-bg" aria-hidden="true">
+    <img class="float mf-1" src="img/ic_carnefogo.webp" alt="">
+    <img class="float mf-2" src="img/ic_tomate.webp" alt="">
+    <img class="float mf-3" src="img/ic_alface.webp" alt="">
+    <img class="float mf-4" src="img/ic_cebola.webp" alt="">
+  </div>
+
+  <div class="monte-intro" id="m-intro">
+    <div class="panel">
+      <div class="brk"><i></i><i></i><i></i><i></i></div>
+      <img class="panel-logo" src="img/logo.webp" alt="" width="90" height="98">
+      <h2 class="h2 h2-monte">monte o <em>seu!</em></h2>
+      <p class="lead">Escolha cada camada, empilhe do jeito que o rei manda e veja o preço e as calorias na hora.</p>
+      <button class="btn btn-red btn-xl" id="m-go" data-mag><span>BOTAR PRA GRELHA</span></button>
+      <p class="panel-note"><i></i>Pão levemente tostado na manteiga</p>
+    </div>
+  </div>
+
+  <div class="grill" id="grill" aria-hidden="true">
+    <svg class="grate" viewBox="0 0 1000 300" preserveAspectRatio="none">
+      <defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF8730"/><stop offset="1" stop-color="#D52200"/></linearGradient></defs>
+      <g stroke="url(#gg)" stroke-width="14" stroke-linecap="round" fill="none">
+        <line x1="20" y1="30" x2="980" y2="30"/><line x1="20" y1="100" x2="980" y2="100"/><line x1="20" y1="170" x2="980" y2="170"/><line x1="20" y1="240" x2="980" y2="240"/>
+      </g>
+    </svg>
+    <div class="grill-fires"></div>
+    <div class="grill-txt"><span>BOTA PRO FOGO</span></div>
+  </div>
+
+  <div class="builder" id="builder" hidden>
+    <div class="b-top">
+      <h2 class="h2 h2-b">sua <em>grelha</em></h2>
+      <p class="b-sub"><i></i>Pão com gergelim, levemente tostado na manteiga</p>
+    </div>
+    <div class="b-grid">
+      <div class="b-stage" id="b-stage">
+        <div class="b-ring" aria-hidden="true"></div>
+        <div class="b-burger" id="b-burger"></div>
+        <div class="b-ped" aria-hidden="true"></div>
+        <p class="b-hint" id="b-hint">Toque em um ingrediente para empilhar</p>
+      </div>
+      <div class="b-side">
+        <div class="b-box">
+          <p class="b-lab">Prontos para começar</p>
+          <div class="b-pron" id="b-pron"></div>
+        </div>
+        <div class="b-box">
+          <p class="b-lab">Ingredientes</p>
+          <div class="b-ing" id="b-ing"></div>
+        </div>
+        <div class="b-box b-sum">
+          <div class="b-name"><span class="b-lab">Seu lanche</span><strong id="r-nome">Seu lanche real</strong></div>
+          <div class="b-nums">
+            <div><span class="b-lab">Preço</span><strong id="r-price">R$ 10,00</strong></div>
+            <div><span class="b-lab">Calorias (estimativa)</span><strong><span id="r-kcal">190</span> kcal</strong></div>
+          </div>
+          <ol class="b-list" id="b-list" aria-label="Camadas do lanche"></ol>
+          <div class="b-act">
+            <button class="btn btn-line" id="b-undo">Desfazer</button>
+            <button class="btn btn-line" id="b-clear">Limpar</button>
+            <button class="btn btn-orange" id="b-close">Fechar o lanche</button>
+            <button class="btn btn-red" id="b-order">Pedir</button>
+          </div>
+          <p class="nota">Preços e calorias são estimativas fictícias do conceito.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <canvas id="cv-grill" aria-hidden="true"></canvas>
+</section>
+
+<!-- 7. OFERTAS -->
+<section class="sec sec-of" id="ofertas">
+  <div class="wrap">
+    <img class="sec-logo" src="img/logo.webp" alt="" width="84" height="92">
+    <h2 class="h2"><span class="rv">ofertas de <em>rei</em></span></h2>
+    <div class="of-grid">
+      <article class="card c-red rv-c"><img src="img/ic_carnefogo.webp" alt="" loading="lazy"><h3>Combo do Trono</h3><p>Lanche, batata e bebida. Exemplo de card para o layout.</p><a href="#monte" data-go class="btn btn-cream">Montar o meu</a></article>
+      <article class="card c-orange rv-c"><img src="img/ic_hamb.webp" alt="" loading="lazy"><h3>Dobro de queijo</h3><p>Espaço para a promoção do dia, com chamada curta e botão claro.</p><a href="#monte" data-go class="btn btn-brown">Quero</a></article>
+      <article class="card c-brown rv-c"><img src="img/ic_picles.webp" alt="" loading="lazy"><h3>Cupom no app</h3><p>Ofertas reais ficam no app e no site oficial. Aqui é só a vitrine do conceito.</p><a href="#restaurantes" data-go class="btn btn-cream">Ver restaurantes</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. RESTAURANTES / FINAL -->
+<section class="final" id="restaurantes">
+  <div class="final-big" aria-hidden="true"><div class="final-t"><span>BOTA PRO FOGO</span><span>BOTA PRO FOGO</span><span>BOTA PRO FOGO</span></div></div>
+  <img class="fx-fire ff ff-1" src="img/fogo.webp" alt="" aria-hidden="true">
+  <img class="fx-fire ff ff-2" src="img/fogo.webp" alt="" aria-hidden="true">
+  <div class="wrap final-in">
+    <img class="sec-logo" src="img/logo.webp" alt="" width="110" height="120">
+    <h2 class="h2 h2-final">o rei está <em>perto de você</em></h2>
+    <p class="lead">Ache um restaurante, peça pelo app e leve o império para casa. Neste conceito, o botão leva ao site oficial.</p>
+    <a class="btn btn-red btn-lg" href="https://www.burgerking.com.br" target="_blank" rel="noopener" data-mag>Achar um restaurante</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="img/logo.webp" alt="Burger King" width="70" height="76">
+    <p><strong>Conceito não oficial para apresentação.</strong> Burger King é marca de seus titulares. Este site não tem ligação com a empresa, não vende nada e não coleta dados. Imagens do cardápio e ilustrações pertencem a seus titulares e foram usadas apenas para este conceito.</p>
+  </div>
+</footer>
+
+<dialog id="order" class="order">
+  <form method="dialog">
+    <h3>Pedido simulado</h3>
+    <p class="order-name" id="o-nome"></p>
+    <ul id="o-list"></ul>
+    <div class="order-tot"><span>Total estimado</span><strong id="o-price"></strong></div>
+    <p class="nota">Nada foi enviado nem cobrado. É só uma demonstração do fluxo.</p>
+    <button class="btn btn-red btn-lg">Fechar</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

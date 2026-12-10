@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Atacadão 3D | Conceito não oficial</title>
+<meta name="description" content="Conceito não oficial de supermercado 3D em primeira pessoa. Ande pelos corredores, pegue produtos e monte seu carrinho. Projeto de demonstração.">
+<meta name="theme-color" content="#072A66">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+
+<!-- ============ Cena 3D ============ -->
+<canvas id="gl" aria-label="Supermercado 3D em primeira pessoa" tabindex="0"></canvas>
+
+<!-- ============ Header glass ============ -->
+<header id="hdr">
+  <a class="logo" href="#" aria-label="Atacadão, conceito">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+      <path d="M6 6h19l9 9v19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#FF8A00"/>
+      <circle cx="12" cy="13" r="2.6" fill="#072A66"/>
+      <path d="M11 29l6-12 3 6 3-5 5 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="wm">Atacadão</span>
+    <span class="tag-concept">conceito</span>
+  </a>
+  <div class="hdr-right">
+    <div class="lang" role="group" aria-label="Idioma">
+      <button data-lang="pt" class="on" aria-pressed="true">PT</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+      <button data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <button id="muteBtn" class="icon-btn" aria-label="Silenciar" title="Som">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="w-off" d="m16 9 5 6M21 9l-5 6"/></svg>
+    </button>
+    <button id="cartBtn" class="cart-btn" aria-label="Abrir carrinho">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></svg>
+      <span class="cart-lbl" data-i18n="cart">Carrinho</span>
+      <span id="cartCount" class="cnt">0</span>
+      <span id="cartTotal" class="tot">R$ 0,00</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HUD ============ -->
+<div id="hud" hidden>
+  <div id="reticle" aria-hidden="true"><i></i></div>
+  <div id="tip" role="status" aria-live="polite">
+    <div class="tip-name"></div>
+    <div class="tip-meta"><span class="tip-weight"></span><span class="tip-price"></span></div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <aside id="mission" aria-label="Missão">
+    <div class="m-k" data-i18n="mission">Missão</div>
+    <div class="m-t" data-i18n="missionTitle">Encontre 3 ofertas</div>
+    <div class="m-dots"><i></i><i></i><i></i></div>
+    <div class="m-h" data-i18n="missionHint">Procure a etiqueta OFERTA nas prateleiras.</div>
+  </aside>
+
+  <div id="hint"><span id="hintTxt"></span></div>
+  <canvas id="minimap" width="252" height="324" aria-label="Minimapa"></canvas>
+  <div id="joy" aria-hidden="true"><i></i></div>
+</div>
+
+<div id="lockhint" hidden data-i18n="lockHint">Clique na cena para travar o mouse. Esc solta.</div>
+<div id="foot">Conceito não oficial, projeto de demonstração</div>
+
+<!-- ============ Painel do carrinho ============ -->
+<div id="scrim"></div>
+<aside id="cartPanel" aria-label="Carrinho" aria-hidden="true">
+  <div class="cp-head">
+    <h2 data-i18n="cartTitle">Seu carrinho</h2>
+    <button id="cartClose" class="icon-btn" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="cartList" class="cp-list"></div>
+  <div class="cp-foot">
+    <div class="cp-total"><span data-i18n="total">Total</span><strong id="cpTotal">R$ 0,00</strong></div>
+    <button id="checkoutBtn" class="btn-primary" data-i18n="checkout">Finalizar compra</button>
+    <p class="cp-note" data-i18n="disclaimer">Conceito não oficial, projeto de demonstração</p>
+  </div>
+</aside>
+
+<!-- ============ Modal de resumo ============ -->
+<div id="modal" aria-hidden="true">
+  <div class="md-card" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+    <div id="mdBody"></div>
+  </div>
+</div>
+
+<!-- ============ Loading ============ -->
+<div id="loader">
+  <div class="ld-stripe"></div>
+  <div class="ld-inner">
+    <div class="ld-logo">
+      <svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true">
+        <path d="M6 6h19l9 9v19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#FF8A00"/>
+        <circle cx="12" cy="13" r="2.6" fill="#072A66"/>
+        <path d="M11 29l6-12 3 6 3-5 5 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="ld-wm">Atacadão</span>
+    </div>
+    <p class="ld-tag" data-i18n="tagline">Suas compras de supermercado online com preço de atacado!</p>
+    <div class="ld-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="ldFill"></i></div>
+    <div class="ld-row"><span id="ldTxt" data-i18n="loading">Montando o galpão</span><span id="ldPct">0%</span></div>
+    <button id="enterBtn" class="btn-primary big" disabled data-i18n="enter">Entrar no mercado</button>
+    <p class="ld-note" data-i18n="disclaimer">Conceito não oficial, projeto de demonstração</p>
+  </div>
+</div>
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;padding:12px;background:#fff;color:#000">Este conceito 3D precisa de JavaScript e WebGL.</p></noscript>
+
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

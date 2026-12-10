@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FB373C">
+<title>havaianas | Hava Studio, personalize com pins (conceito)</title>
+<meta name="description" content="Conceito de fã, não oficial: escolha o seu chinelo Havaianas e personalize com os pins e charms do jeito que você quiser.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+
+<!-- Splash -->
+<div class="splash" id="splash" role="presentation">
+  <div class="sp-in">
+    <img class="sp-logo" src="img/logo.svg" alt="Havaianas" id="spLogo">
+    <p class="sp-t">original do brasil desde 1962</p>
+    <div class="sp-bar"><i id="spFill"></i></div>
+  </div>
+  <div class="sp-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<div class="promo"><span>conceito de fã, não oficial</span><span>frete grátis neste conceito 😎</span><span>monte o seu no hava studio</span></div>
+
+<header class="head" id="head">
+  <a class="logo" href="#topo" aria-label="Havaianas"><img src="img/logo.svg" alt="Havaianas"></a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#loja">chinelos</a>
+    <a href="#studio">hava studio</a>
+    <a href="#pins">pins e charms</a>
+    <a href="#como">como funciona</a>
+  </nav>
+  <div class="head-r">
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Abrir a sacola">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <b id="cartN">0</b>
+    </button>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true"><span class="big-logo"></span><i class="blob b1"></i><i class="blob b2"></i></div>
+    <div class="hero-txt">
+      <p class="kick"><i></i>hava studio</p>
+      <h1><span class="l"><span>seu chinelo,</span></span><span class="l"><span>do <em>seu jeito.</em></span></span></h1>
+      <p class="lead">Escolha o chinelo, abra a caixinha de pins e charms e monte uma Havaianas que só existe no seu pé.</p>
+      <div class="hero-btns">
+        <a class="btn red" href="#studio" data-go>Personalizar agora</a>
+        <a class="btn line" href="#loja" data-go>Ver os chinelos</a>
+      </div>
+      <ul class="hero-badges"><li><b>3</b><span>linhas de chinelo</span></li><li><b id="nPins">25</b><span>pins e charms</span></li><li><b>∞</b><span>combinações</span></li></ul>
+    </div>
+    <div class="hero-vis" id="heroVis" aria-hidden="true"></div>
+    <a class="scroll" href="#loja" aria-label="Rolar"><i></i></a>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="marq-t" id="marq"></div></div>
+
+  <!-- ============ LOJA ============ -->
+  <section class="sec loja" id="loja">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kick dark"><i></i>escolha a base</p><h2>qual é a sua <em>havaianas</em>?</h2></div>
+        <div class="filters" id="filters" role="tablist" aria-label="Linha"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ============ STUDIO ============ -->
+  <section class="sec studio" id="studio">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kick dark"><i></i>hava studio</p><h2>monte o <em>seu</em></h2></div>
+        <p class="sec-sub">Arraste um pin da caixinha até a correia do chinelo. Clique para selecionar, gire ou tire. Pode usar até <b id="maxPins">8</b>.</p>
+      </div>
+
+      <div class="lab">
+        <!-- caixinha de pins -->
+        <aside class="tray" aria-label="Caixinha de pins e charms">
+          <div class="tray-head"><h3>caixinha</h3><div class="tabs" id="trayTabs" role="tablist"></div></div>
+          <div class="tray-grid" id="trayGrid"></div>
+          <p class="tray-hint">arraste até a correia ou clique</p>
+        </aside>
+
+        <!-- palco -->
+        <div class="stage-wrap">
+          <div class="stage" id="stage" aria-label="Seu chinelo">
+            <div class="stage-bg" id="stageBg"></div>
+            <img class="base" id="baseImg" src="" alt="Chinelo Havaianas" draggable="false">
+            <div class="pinsLayer" id="pinsLayer"></div>
+            <div class="drop" id="dropHint">solte o pin aqui</div>
+            <div class="pfloat" id="pfloat" hidden><button type="button" data-a="rot-l" aria-label="Girar para a esquerda">↺</button><button type="button" data-a="rot-r" aria-label="Girar para a direita">↻</button><button type="button" data-a="del" class="del" aria-label="Tirar">✕</button></div>
+            <span class="stage-tag" id="stageTag">havaianas top · preto</span>
+          </div>
+          <div class="toolbar" id="toolbar" aria-label="Ajustes do pin selecionado">
+            <span class="sp"></span>
+            <button type="button" data-a="rand" class="alt">✨ surpreenda-me</button>
+            <button type="button" data-a="clear" class="alt">limpar</button>
+          </div>
+        </div>
+
+        <!-- painel -->
+        <aside class="panel" aria-label="Seu pedido">
+          <div class="p-box">
+            <h3>base</h3>
+            <div class="lines" id="lines" role="radiogroup" aria-label="Linha"></div>
+            <div class="swatches" id="swatches" role="radiogroup" aria-label="Cor"></div>
+            <p class="p-name" id="pName"></p>
+          </div>
+          <div class="p-box">
+            <h3>tamanho</h3>
+            <div class="sizes" id="sizes" role="radiogroup" aria-label="Tamanho"></div>
+          </div>
+          <div class="p-box sum">
+            <h3>resumo</h3>
+            <ul class="sum-list" id="sumList"></ul>
+            <div class="sum-total"><span>total</span><strong id="sumTotal">R$ 0,00</strong></div>
+            <button class="btn red big" id="addBtn" type="button">Adicionar à sacola</button>
+            <p class="p-note">conceito de fã: nenhuma compra é feita de verdade</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PINS ============ -->
+  <section class="sec pins" id="pins">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="kick dark"><i></i>pins e charms</p><h2>feitos para <em>grudar</em></h2></div>
+        <p class="sec-sub">Esmaltados, metálicos e de borracha: o que a Havaianas faz de verdade, vistos de perto.</p></div>
+      <div class="pin-rail" id="pinRail"></div>
+    </div>
+  </section>
+
+  <!-- ============ COMO FUNCIONA ============ -->
+  <section class="sec como" id="como">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="kick dark"><i></i>como funciona</p><h2>três passos, <em>zero</em> sapato</h2></div></div>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>escolha a base</h3><p>Top, Slim ou Brasil, em cores de verdade da linha da Havaianas.</p></li>
+        <li><span class="n">2</span><h3>abra a caixinha</h3><p>Arraste pins esmaltados, metálicos e charms para a tira, do jeito que quiser.</p></li>
+        <li><span class="n">3</span><h3>leve na sacola</h3><p>Veja o resumo, escolha o tamanho e adicione. O seu fica salvo na sacola.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <img class="foot-logo" src="img/logo.svg" alt="Havaianas">
+    <p>Conceito de fã, não oficial, feito para demonstração. Havaianas é marca de seus titulares. Nomes, preços e fotos de produtos vêm do site havaianas.com.br e pertencem à Alpargatas. Nenhuma venda real é feita aqui.</p>
+  </div>
+</footer>
+
+<!-- sacola -->
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Sacola" aria-hidden="true">
+  <div class="dr-head"><h3>sua sacola</h3><button type="button" id="drClose" aria-label="Fechar">✕</button></div>
+  <ul class="dr-list" id="drList"></ul>
+  <div class="dr-foot"><div class="dr-total"><span>total</span><strong id="drTotal">R$ 0,00</strong></div><button class="btn red big" id="checkBtn" type="button">Finalizar (conceito)</button></div>
+</aside>
+
+<div class="ghost" id="ghost" hidden><img alt="" draggable="false"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="stage3d.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

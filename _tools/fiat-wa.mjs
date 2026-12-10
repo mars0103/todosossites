@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.goto('http://127.0.0.1:5191/fiat/'); await p.waitForFunction(() => !document.body.classList.contains('is-loading')); await p.waitForTimeout(1500);
+await p.evaluate(() => { window.__opened = []; window.open = (u) => { window.__opened.push(u); }; window.FIAT_CONFIG.whatsappNumber = '5561999998888'; });
+await p.evaluate(() => __fiat.pickModel('strada')); await p.waitForTimeout(4000);
+await p.evaluate(() => { __fiat.changeVersion('bmy'); }); await p.waitForTimeout(2000);
+await p.evaluate(() => __fiat.goStep(1)); await p.waitForTimeout(800); await p.evaluate(() => __fiat.changeColor('979')); await p.waitForTimeout(1500);
+await p.evaluate(() => __fiat.goStep(5)); await p.waitForTimeout(800);
+await p.evaluate(() => document.querySelector('[data-a="50290171"]')?.click()); await p.waitForTimeout(500);
+await p.click('#btn-wa'); await p.waitForTimeout(300);
+const u = await p.evaluate(() => window.__opened[0]); console.log(decodeURIComponent(u));
+await b.close();

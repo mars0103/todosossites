@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-gpu'] });
+const p = await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push('PE '+e.message)); p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.type()+' '+m.text())});
+await p.goto('http://localhost:5174/ballena/?age=1&nosplash=1'); await p.waitForFunction('window.__bl&&window.__bl.ready'); await p.waitForTimeout(1000);
+await p.evaluate(()=>window.__bl.gotoT(92)); await p.waitForTimeout(1500);
+await p.mouse.move(886,450); await p.waitForTimeout(1500); await p.screenshot({path:'out/bl4-hover.png'});
+await p.mouse.click(886,450); await p.waitForTimeout(1500); await p.screenshot({path:'out/bl4-sel.png'});
+await p.mouse.move(600,450); await p.mouse.down(); await p.mouse.move(700,450,{steps:8}); await p.mouse.up(); await p.waitForTimeout(800); await p.screenshot({path:'out/bl4-drag.png'});
+console.log(errs.join('\n')||'no errors'); await b.close();

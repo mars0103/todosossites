@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Fit Lab | Provador virtual — Conceito Oakley</title>
+<meta name="description" content="Site conceito: provador virtual de óculos Oakley. Escolha o modelo, arraste, gire e dê zoom no rosto, troque lentes e armações e compare antes e depois.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bc-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/b-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading" data-tab="modelo">
+
+<div class="splash" id="splash" aria-hidden="true">
+  <svg class="splash-ico" viewBox="0 0 120 60"><use href="#ico-ellipse"/></svg>
+  <p>FIT LAB</p>
+  <i></i>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ico-ellipse" viewBox="0 0 120 60"><path fill-rule="evenodd" d="M60 3C27 3 3 14 3 30s24 27 57 27 57-11 57-27S93 3 60 3zm4 10c21 0 38 6.3 38 14.5S85 42 64 42 26 36 26 28 43 13 64 13z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5c0 6.2-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM12 3v18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 5h8v14h-8z" fill="currentColor" opacity=".35"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.6 4.7M5 4v5.5h5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v7.5h12V12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M8 16 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Fit Lab — início">
+    <svg class="logo" viewBox="0 0 120 60" aria-hidden="true"><use href="#ico-ellipse"/></svg>
+    <span class="wm">OAKLEY</span>
+    <span class="sep" aria-hidden="true"></span>
+    <h1>FIT <em>LAB</em><small>Provador virtual</small></h1>
+  </a>
+  <ol class="steps" aria-label="Etapas do provador">
+    <li><button type="button" data-go="modelo"><span>Modelos</span></button></li>
+    <li><button type="button" data-go="cor"><span>Lente e armação</span></button></li>
+    <li><button type="button" data-go="ajuste"><span>Ajuste</span></button></li>
+    <li><button type="button" data-go="comparar"><span>Comparar</span></button></li>
+  </ol>
+  <div class="util">
+    <button type="button" class="ghost" id="btnKeys" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-key"/></svg><span>Atalhos</span></button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" tabindex="0" role="img" aria-label="Provador virtual. Arraste os óculos para posicionar. Roda do mouse dá zoom, Shift com a roda gira os óculos."></canvas>
+
+  <div class="ov tl">
+    <p class="kick" id="stKick">Prizm™ · Polarizado</p>
+    <h2 id="stName">Holbrook™</h2>
+    <p class="sub" id="stSub">Armação Matte Black · Lente Prizm Ruby</p>
+  </div>
+
+  <div class="ov tr rail" role="toolbar" aria-label="Ferramentas do provador">
+    <button type="button" class="tool" id="btnCmp" aria-pressed="false" title="Antes e depois (B)"><svg aria-hidden="true"><use href="#i-split"/></svg><span>Antes / depois</span></button>
+    <button type="button" class="tool" id="btnEyes" title="Zoom nos olhos (O)"><svg aria-hidden="true"><use href="#i-eye"/></svg><span>Olhos</span></button>
+    <button type="button" class="tool" id="btnAuto" title="Ajuste automático (A)"><svg aria-hidden="true"><use href="#i-reset"/></svg><span>Auto-ajuste</span></button>
+    <button type="button" class="tool" id="btnSave" title="Baixar PNG (P)"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Baixar</span></button>
+    <button type="button" class="tool" id="btnShare" title="Compartilhar"><svg aria-hidden="true"><use href="#i-share"/></svg><span>Compartilhar</span></button>
+  </div>
+
+  <div class="divider" id="divider" hidden>
+    <i class="lbl l">ANTES</i><i class="lbl r">DEPOIS</i>
+    <button type="button" class="grip" id="grip" aria-label="Mover divisor antes e depois"><b></b></button>
+  </div>
+
+  <div class="ov bl">
+    <div class="faces" id="faces" role="radiogroup" aria-label="Rosto do manequim"></div>
+    <label class="upload" id="uploadLbl" title="Usar minha foto — processada só no seu navegador">
+      <input type="file" id="file" accept="image/*">
+      <svg aria-hidden="true"><use href="#i-cam"/></svg><span>Usar minha foto</span>
+    </label>
+  </div>
+
+  <div class="ov br">
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" id="zOut" aria-label="Diminuir zoom"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <input type="range" id="zoom" min="0" max="1000" value="0" aria-label="Zoom no rosto">
+      <button type="button" id="zIn" aria-label="Aumentar zoom"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <output id="zOut2" for="zoom">1.0×</output>
+    </div>
+    <p class="hint" id="hint">Arraste os óculos · Roda = zoom · Shift + roda = girar</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="busy" id="busy" hidden><i></i><span>Lendo seu rosto…</span></div>
+</main>
+
+<section class="side" id="side" aria-label="Óculos e personalização">
+  <div class="hero" id="hero">
+    <div class="hero-top">
+      <p class="code" id="cdCode">OO9102</p>
+      <h3 id="cdName">Holbrook™</h3>
+      <p class="tipo" id="cdTipo">Quadrado casual</p>
+    </div>
+    <div class="hero-gw"><div class="hero-g">
+      <canvas id="heroCv" width="1600" height="542" role="img" aria-label="Óculos selecionado em close"></canvas>
+      <div id="hots">
+        <button type="button" class="hot h1" aria-label="Tecnologia 1"><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i><em><b></b><span></span></em></button>
+        <button type="button" class="hot h2" aria-label="Tecnologia 2"><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i><em><b></b><span></span></em></button>
+        <button type="button" class="hot h3" aria-label="Tecnologia 3"><i><svg aria-hidden="true"><use href="#i-plus"/></svg></i><em><b></b><span></span></em></button>
+      </div>
+    </div></div>
+    <p class="hero-cap"><b id="hsName">Prizm Ruby</b><span id="hsFrame">Matte Black</span></p>
+    <div class="cws-wrap">
+      <h4 class="lab">Cores oficiais <span id="cwN"></span></h4>
+      <div class="cws" id="cws" role="radiogroup" aria-label="Cores oficiais do modelo"></div>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Painel de controle">
+    <div class="tabs" role="tablist" aria-label="Seções">
+      <button role="tab" id="tb-modelo" aria-controls="tp-modelo" aria-selected="true" data-tab="modelo">Modelos</button>
+      <button role="tab" id="tb-cor" aria-controls="tp-cor" aria-selected="false" data-tab="cor">Lente e armação</button>
+      <button role="tab" id="tb-ajuste" aria-controls="tp-ajuste" aria-selected="false" data-tab="ajuste">Ajuste</button>
+      <button role="tab" id="tb-comparar" aria-controls="tp-comparar" aria-selected="false" data-tab="comparar">Comparar<em id="cmpCount" hidden>0</em></button>
+    </div>
+
+    <div class="tabbody">
+      <section class="tp" id="tp-modelo" role="tabpanel" aria-labelledby="tb-modelo">
+        <div class="chips" id="filters" role="group" aria-label="Filtrar modelos"></div>
+        <ul class="grid" id="grid"></ul>
+      </section>
+
+      <section class="tp" id="tp-cor" role="tabpanel" aria-labelledby="tb-cor" hidden>
+        <div class="card">
+          <p class="desc" id="cdDesc"></p>
+          <ul class="tech" id="cdTech"></ul>
+        </div>
+        <h4 class="lab">Lente espelhada <small>simulação de cor</small></h4>
+        <div class="swatches" id="lensP" role="radiogroup" aria-label="Cor da lente"></div>
+        <h4 class="lab">Armação <small>simulação de cor</small></h4>
+        <div class="swatches" id="frameP" role="radiogroup" aria-label="Cor da armação"></div>
+      </section>
+
+      <section class="tp" id="tp-ajuste" role="tabpanel" aria-labelledby="tb-ajuste" hidden>
+        <p class="lead">Arraste os óculos no rosto e refine aqui o tamanho e o encaixe.</p>
+        <div class="slbox">
+          <div class="sl"><label for="sScale">Tamanho</label><input type="range" id="sScale" min="0.6" max="1.6" step="0.001" value="1"><output id="oScale">100%</output></div>
+          <div class="sl"><label for="sRoll">Giro</label><input type="range" id="sRoll" min="-25" max="25" step="0.1" value="0"><output id="oRoll">0°</output></div>
+          <div class="sl"><label for="sTilt">Inclinação</label><input type="range" id="sTilt" min="-30" max="30" step="0.1" value="0"><output id="oTilt">0°</output></div>
+          <div class="sl"><label for="sYaw">Perspectiva</label><input type="range" id="sYaw" min="-25" max="25" step="0.1" value="0"><output id="oYaw">0°</output></div>
+          <div class="sl"><label for="sY">Altura</label><input type="range" id="sY" min="-0.6" max="0.6" step="0.001" value="0"><output id="oY">0</output></div>
+        </div>
+        <div class="row2">
+          <button type="button" class="btn" id="bAuto">Auto-ajustar</button>
+          <button type="button" class="btn alt" id="bZero">Zerar ajuste</button>
+        </div>
+        <ul class="tips">
+          <li><b>Arrastar</b> nos óculos move; no fundo, desloca o zoom</li>
+          <li><b>Roda</b> dá zoom; <b>Ctrl + roda</b> escala; <b>Shift + roda</b> gira</li>
+          <li><b>Dois dedos</b> nos óculos: pinça escala, torção gira</li>
+          <li>Alça <b>redonda</b> gira, <b>quadrada</b> no canto escala</li>
+        </ul>
+      </section>
+
+      <section class="tp" id="tp-comparar" role="tabpanel" aria-labelledby="tb-comparar" hidden>
+        <h4 class="lab first">Comparar <span id="trayN">0/3</span></h4>
+        <ul class="tray" id="tray"></ul>
+        <button type="button" class="btn wide" id="bCompare" disabled>Ver lado a lado</button>
+        <h4 class="lab">Favoritos <span id="favN">0</span></h4>
+        <ul class="favs" id="favs"></ul>
+        <p class="empty" id="favEmpty">Toque no coração para guardar modelos.</p>
+      </section>
+    </div>
+
+    <div class="cta">
+      <button type="button" class="ico" id="bFav" aria-pressed="false" aria-label="Favoritar modelo"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+      <button type="button" class="ico" id="bTray" aria-pressed="false" aria-label="Adicionar à comparação"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <a class="go" id="bSite" href="https://www.oakley.com/pt-br" target="_blank" rel="noopener noreferrer"><span>Ver no site oficial</span><svg aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+    <p class="legal">Conceito sem vínculo oficial com a Oakley. Marcas e imagens pertencem aos titulares. Rostos de manequim gerados por IA. Fotos enviadas ficam só no seu navegador.</p>
+  </aside>
+</section>
+
+<dialog class="sheet" id="sbs" aria-label="Comparação lado a lado">
+  <div class="sbs-head"><h3>Lado a lado</h3><button type="button" class="ico" id="sbsClose" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="sbs-grid" id="sbsGrid"></div>
+</dialog>
+
+<dialog class="sheet keys" id="keys" aria-label="Atalhos de teclado">
+  <div class="sbs-head"><h3>Atalhos</h3><button type="button" class="ico" id="keysClose" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <dl>
+    <div><dt>← →</dt><dd>Modelo anterior / próximo</dd></div>
+    <div><dt>↑ ↓</dt><dd>Cor oficial anterior / próxima</dd></div>
+    <div><dt>1 – 4</dt><dd>Trocar de rosto</dd></div>
+    <div><dt>+ −  /  0</dt><dd>Zoom / zerar zoom</dd></div>
+    <div><dt>Q  E</dt><dd>Girar os óculos</dd></div>
+    <div><dt>W  S</dt><dd>Inclinação</dd></div>
+    <div><dt>Setas na tela</dt><dd>Com foco na imagem: mover os óculos (Shift = passo maior)</dd></div>
+    <div><dt>A</dt><dd>Auto-ajuste</dd></div>
+    <div><dt>B</dt><dd>Antes / depois</dd></div>
+    <div><dt>O</dt><dd>Zoom nos olhos</dd></div>
+    <div><dt>F</dt><dd>Favoritar</dd></div>
+    <div><dt>C</dt><dd>Adicionar à comparação</dd></div>
+    <div><dt>P</dt><dd>Baixar PNG</dd></div>
+  </dl>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

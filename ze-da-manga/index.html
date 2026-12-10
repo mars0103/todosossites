@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F29A2E">
+<title>Zé da Manga | Monte sua manga no pote (conceito)</title>
+<meta name="description" content="Site conceito: escolha a manga inteira, descasque, corte em tirinhas e monte o seu pote de manga temperada com calda, tempero e cobertura.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/LilitaOne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Nunito-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/", "gsap": "./vendor/gsap-esm.js" } }
+</script>
+</head>
+<body data-step="intro" class="loading">
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="sp-seal" id="sp-seal"></div>
+  <p>Descascando a primeira manga...</p>
+</div>
+
+<div id="scenery" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Zé da Manga, início">
+    <span class="brand-seal" id="brand-seal"></span>
+    <span class="brand-t"><b>Zé da Manga</b><i>manga no pote</i></span>
+  </a>
+  <nav class="top-r" aria-label="Opções">
+    <button class="pill" id="btn-sound" type="button" aria-pressed="false" aria-label="Ligar sons">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="sp-on" d="M4 9v6h4l5 4V5L8 9H4z M16 8.5a5 5 0 0 1 0 7 M18.8 5.7a9 9 0 0 1 0 12.6" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="sp-off" d="M4 9v6h4l5 4V5L8 9H4z M17 9l5 6 M22 9l-5 6" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Som <em id="sound-state">desligado</em></span>
+    </button>
+    <button class="pill" id="btn-credits" type="button"><span>Créditos</span></button>
+  </nav>
+</header>
+
+<main class="app" id="app">
+
+  <section class="stage" id="stage" aria-label="Cena do Zé da Manga">
+    <canvas id="gl" tabindex="0" aria-label="Cena 3D: arraste sobre a manga para descascar e passe a faca nas linhas para cortar. Enter faz uma ação por vez."></canvas>
+
+    <div class="hero" id="hero">
+      <div class="hero-seal" id="hero-seal"></div>
+      <h1>Monte sua <em>manga</em> no pote.</h1>
+      <p>Chegou inteirinha, com casca. Você descasca, corta em tirinhas e escolhe calda, tempero e crocância. O Zé só observa.</p>
+      <div class="hero-cta">
+        <button class="btn big" id="btn-start" type="button"><span>Monte sua manga</span></button>
+        <button class="btn ghost" id="btn-ze" type="button"><span>Zé escolhe pra mim</span></button>
+      </div>
+      <ul class="hero-chips" aria-label="Destaques"><li>Manga de verdade</li><li>Pote P, M ou G</li><li>Você manda no tempero</li></ul>
+    </div>
+
+    <div class="guide" id="guide" aria-live="polite">
+      <div class="bubble" id="bubble"><span id="bubble-t"></span></div>
+      <div class="guide-m" id="guide-m"></div>
+    </div>
+
+    <div class="tool" id="peeler" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><g transform="rotate(-35 60 60)"><rect x="52" y="52" width="16" height="64" rx="8" fill="#B5602A" stroke="#4A2511" stroke-width="4"/><path d="M34 52 C34 22 86 22 86 52 L78 52 C78 34 42 34 42 52Z" fill="#D8DDE2" stroke="#4A2511" stroke-width="4" stroke-linejoin="round"/><rect x="48" y="44" width="24" height="10" rx="3" fill="#F29A2E" stroke="#4A2511" stroke-width="3.5"/><path d="M42 40 L78 40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g></svg>
+    </div>
+    <div class="tool" id="knife" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><g transform="rotate(20 60 60)"><path d="M54 8 L72 8 Q76 60 66 92 L54 92Z" fill="#E4E9EE" stroke="#4A2511" stroke-width="4" stroke-linejoin="round"/><path d="M60 14 L60 80" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><rect x="50" y="90" width="24" height="26" rx="9" fill="#B5602A" stroke="#4A2511" stroke-width="4"/><circle cx="62" cy="103" r="2.6" fill="#4A2511"/></g></svg>
+    </div>
+
+    <div class="meter" id="meter" hidden>
+      <div class="meter-bar"><i id="meter-i"></i></div>
+      <b id="meter-t">0%</b>
+    </div>
+    <div class="fps" id="fps" hidden></div>
+    <div class="nogl" id="nogl" hidden><p>Seu navegador não conseguiu abrir o 3D. O fluxo continua funcionando: use os botões "rápido" para descascar e cortar.</p></div>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Montador">
+    <ol class="steps" id="steps" aria-label="Etapas">
+      <li data-s="manga"><b>1</b><span>Manga</span></li>
+      <li data-s="peel"><b>2</b><span>Descascar</span></li>
+      <li data-s="cut"><b>3</b><span>Cortar</span></li>
+      <li data-s="pot"><b>4</b><span>Pote</span></li>
+      <li data-s="build"><b>5</b><span>Montar</span></li>
+      <li data-s="summary"><b>6</b><span>Pedido</span></li>
+    </ol>
+
+    <div class="panes">
+      <!-- 1 MANGA -->
+      <section class="pane" data-pane="manga">
+        <h2>Escolha a manga</h2>
+        <p class="lead">Ela chega inteira, com casca. Cada tipo muda cor, sabor e preço.</p>
+        <div class="mcards" id="mcards" role="radiogroup" aria-label="Tipo de manga"></div>
+        <dl class="ficha" id="ficha"></dl>
+      </section>
+
+      <!-- 2 DESCASCAR -->
+      <section class="pane" data-pane="peel">
+        <h2>Descasque</h2>
+        <p class="lead" id="peel-lead">Arraste o descascador sobre a manga. A casca sai e a polpa aparece.</p>
+        <div class="progress" aria-hidden="true"><i id="peel-bar"></i></div>
+        <p class="big-num"><b id="peel-pct">0%</b> descascada</p>
+        <div class="row">
+          <button class="btn ghost" id="btn-peel-fast" type="button"><span>Descascar rápido</span></button>
+        </div>
+        <p class="hint">No celular, arraste com o dedo. No teclado, foque na cena e aperte Enter.</p>
+      </section>
+
+      <!-- 3 CORTAR -->
+      <section class="pane" data-pane="cut">
+        <h2>Corte em tirinhas</h2>
+        <p class="lead">Passe a faca de cima a baixo sobre cada linha pontilhada. Um toque na linha também corta. O caroço fica.</p>
+        <div class="progress" aria-hidden="true"><i id="cut-bar"></i></div>
+        <p class="big-num"><b id="cut-n">0</b> de 5 cortes</p>
+        <div class="row">
+          <button class="btn ghost" id="btn-cut-fast" type="button"><span>Cortar tudo</span></button>
+        </div>
+      </section>
+
+      <!-- 4 POTE -->
+      <section class="pane" data-pane="pot">
+        <h2>Pegue o potinho</h2>
+        <p class="lead">As tirinhas já estão entrando. Escolha o tamanho e deixe o pote com a sua cara.</p>
+        <h3>Tamanho</h3>
+        <div class="sizes" id="sizes" role="radiogroup" aria-label="Tamanho do pote"></div>
+        <h3>Cor da tampa</h3>
+        <div class="lids" id="lids" role="radiogroup" aria-label="Cor da tampa"></div>
+        <h3>Rótulo</h3>
+        <label class="field"><span>Nome no pote</span><input id="in-name" maxlength="14" placeholder="Ex.: Matheus" autocomplete="off"></label>
+        <label class="field"><span>Frase</span><input id="in-phrase" maxlength="30" placeholder="Ex.: sem dó, com limão" autocomplete="off"></label>
+        <div class="chips small" id="phrases"></div>
+      </section>
+
+      <!-- 5 MONTAR -->
+      <section class="pane" data-pane="build">
+        <h2>Monte o pote</h2>
+        <div class="row wrap">
+          <button class="btn mini" id="btn-surprise" type="button"><span>Surpreenda-me</span></button>
+          <button class="btn mini ghost" id="btn-clear" type="button"><span>Limpar</span></button>
+        </div>
+        <h3>Zé escolhe</h3>
+        <div class="combos" id="combos"></div>
+        <div class="tabs" id="tabs" role="tablist">
+          <button role="tab" data-t="caldas" aria-selected="true">Caldas <i id="n-caldas">0</i></button>
+          <button role="tab" data-t="temperos" aria-selected="false">Temperos <i id="n-temperos">0</i></button>
+          <button role="tab" data-t="coberturas" aria-selected="false">Crocantes <i id="n-coberturas">0</i></button>
+        </div>
+        <div class="ing" id="ing"></div>
+      </section>
+
+      <!-- 6 RESUMO -->
+      <section class="pane" data-pane="summary">
+        <h2>Seu pedido</h2>
+        <label class="field"><span>Seu nome (só nesta tela)</span><input id="in-client" maxlength="24" placeholder="Como o Zé te chama?" autocomplete="off"></label>
+        <div class="ticket" id="ticket"></div>
+        <div class="row wrap">
+          <button class="btn" id="btn-order" type="button"><span>Fazer pedido</span></button>
+          <a class="btn ghost" id="btn-wa" href="#" target="_blank" rel="noopener"><span>Enviar no WhatsApp</span></a>
+        </div>
+        <div class="row wrap">
+          <button class="btn mini ghost" id="btn-dl" type="button"><span>Baixar imagem</span></button>
+          <button class="btn mini ghost" id="btn-share" type="button"><span>Compartilhar</span></button>
+          <button class="btn mini ghost" id="btn-again" type="button"><span>Montar outra</span></button>
+        </div>
+        <p class="hint">Pedido de mentirinha: nada é enviado nem salvo. O link do WhatsApp só abre uma mensagem pronta.</p>
+      </section>
+    </div>
+
+    <footer class="pfoot" id="pfoot">
+      <div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+      <div class="nav">
+        <button class="btn ghost mini" id="btn-back" type="button"><span>Voltar</span></button>
+        <button class="btn" id="btn-next" type="button"><span id="next-t">Continuar</span></button>
+      </div>
+    </footer>
+  </aside>
+</main>
+
+<footer class="legal">Site conceito sem vínculo com qualquer estabelecimento real. Preços e produtos de exemplo. <button id="btn-credits2" type="button">Créditos</button></footer>
+
+<div id="fg" aria-hidden="true"></div>
+<div class="held" id="held" hidden aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="order" aria-labelledby="od-t">
+  <div class="dlg">
+    <div class="od-m" id="od-m"></div>
+    <h2 id="od-t">Pedido anotado!</h2>
+    <p id="od-p"></p>
+    <p class="hint">Simulação local. Nenhum dado foi enviado.</p>
+    <button class="btn" id="od-close" type="button"><span>Fechar</span></button>
+  </div>
+</dialog>
+
+<dialog id="credits" aria-labelledby="cr-t">
+  <div class="dlg">
+    <h2 id="cr-t">Créditos</h2>
+    <p>Site conceito, sem fins comerciais e sem coleta de dados. Existe um "Zé da Manga" real; este estudo não tem relação com ele.</p>
+    <ul>
+      <li><b>Logo e mascote:</b> o selo "Zé da Manga" enviado pelo cliente (Matheus) serviu de referência e foi redesenhado em SVG para este conceito.</li>
+      <li><b>Modelo 3D da manga:</b> "Mango" por bricks3dstudio (Sketchfab, sketchfab.com/3d-models/mango-6f2f60baa3434c53b49b60fc1db5d6c4), licença CC BY 4.0, fornecido pelo Matheus e usado com as texturas originais.</li>
+      <li><b>Pote, tirinhas, polpa, bisnagas, cena 3D, cenário, personagens e sons:</b> criados para este conceito (polpa e sons gerados por código). Nenhuma foto de terceiros foi incorporada.</li>
+      <li><b>Pesquisa de nicho:</b> arquivo NICHO.md na pasta do projeto, com as fontes consultadas.</li>
+      <li><b>Tipografia:</b> Lilita One (Juan Montoreano) e Nunito (Vernon Adams), licença SIL OFL, servidas localmente.</li>
+      <li><b>Bibliotecas:</b> Three.js r160 e GSAP 3.12.5, servidas localmente.</li>
+    </ul>
+    <button class="btn" id="cr-close" type="button"><span>Fechar</span></button>
+  </div>
+</dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

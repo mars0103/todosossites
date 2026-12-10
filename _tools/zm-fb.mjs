@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', args: ['--disable-3d-apis', '--disable-gpu'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const errs = [];
+p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+await p.goto('http://localhost:5174/ze-da-manga/'); await p.waitForTimeout(2500);
+await p.click('#btn-start'); await p.waitForTimeout(800); await p.click('#btn-next'); await p.click('#btn-peel-fast'); await p.waitForTimeout(800);
+await p.click('#btn-next'); await p.click('#btn-cut-fast'); await p.waitForTimeout(1500); await p.click('#btn-next'); await p.waitForTimeout(1200); await p.click('#btn-next'); await p.waitForTimeout(500);
+console.log('step', await p.evaluate(() => document.body.dataset.step), 'nogl visible', await p.evaluate(() => !document.querySelector('#nogl').hidden));
+await p.screenshot({ path: 'out/zm-fallback-d.png' });
+console.log([...new Set(errs)].slice(0, 4).join('\n').slice(0, 600) || 'sem erros'); await b.close();

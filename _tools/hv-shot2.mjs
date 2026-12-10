@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-gl=swiftshader','--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://localhost:5174/havaianas/'); await p.waitForFunction(()=>window.__hv&&window.__hv.S.pins.length>0); await p.waitForTimeout(3500);
+await p.evaluate(()=>window.scrollTo(0,document.getElementById('loja').offsetTop)); await p.waitForTimeout(1000);
+await p.click('#filters button:text-is("estampadas")'); await p.waitForTimeout(1200); await p.screenshot({ path: 'out/hv-est-loja.png' });
+await p.evaluate(()=>{const h=window.__hv; h.escolheBase(h.S.chin.filter(c=>c.linha==='Estampadas')[4],false); h.S.pins.filter(x=>x.cat==='pins').slice(6,9).forEach(x=>h.coloca(x,null));});
+await p.evaluate(()=>window.scrollTo(0,document.getElementById('studio').offsetTop+150)); await p.waitForTimeout(1800);
+await p.mouse.wheel(0,40); await p.waitForTimeout(1500); await p.screenshot({ path: 'out/hv-est-studio.png' }); console.log(errs);
+await b.close();

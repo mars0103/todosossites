@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport:{width:1440,height:900}, userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36', locale:'pt-BR' });
+await p.goto('https://www.caixa.gov.br/Paginas/home-caixa.aspx',{waitUntil:'domcontentloaded',timeout:60000}).catch(e=>console.log('goto',e.message));
+await p.waitForTimeout(6000);
+await p.screenshot({path:'out/cx-1.png'});
+await p.evaluate(()=>window.scrollTo(0,1000)); await p.waitForTimeout(1500);
+await p.screenshot({path:'out/cx-2.png'});
+await p.evaluate(()=>window.scrollTo(0,2200)); await p.waitForTimeout(1500);
+await p.screenshot({path:'out/cx-3.png'});
+const imgs = await p.evaluate(()=>[...document.images].map(i=>i.currentSrc||i.src).filter(Boolean).slice(0,80));
+console.log(p.url()); console.log(imgs.join('\n'));
+const css = await p.evaluate(()=>{const s=getComputedStyle(document.documentElement);return [...document.styleSheets].length+' sheets; font:'+getComputedStyle(document.body).fontFamily});
+console.log(css);
+await b.close();

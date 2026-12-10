@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu-rasterization', '--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://localhost:5174/suggar/'); await p.waitForTimeout(4500);
+await p.evaluate('__show.AUTO_S=9999'); if (process.argv[2]) await p.evaluate(process.argv[2]);
+await b.startTracing(p, { categories: ['devtools.timeline', 'disabled-by-default-devtools.timeline', 'blink', 'v8.execute'] });
+await p.click('.sh-slide[data-i="0"] .sh-go'); await p.waitForTimeout(3000);
+const buf = await b.stopTracing();
+const ev = JSON.parse(buf.toString()).traceEvents;
+const main = ev.filter(e => e.ph === 'X' && e.dur > 15000).sort((a, c) => c.dur - a.dur).slice(0, 25);
+const t0 = Math.min(...ev.filter(e => e.ts).map(e => e.ts));
+main.forEach(e => console.log(((e.ts - t0) / 1000).toFixed(0), (e.dur / 1000).toFixed(1) + 'ms', e.name, e.tid, JSON.stringify(e.args && (e.args.data ? { u: e.args.data.url, f: e.args.data.functionName, t: e.args.data.type } : '')).slice(0, 120)));
+await b.close();

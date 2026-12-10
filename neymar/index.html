@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neymar Jr — Conceito</title>
+<meta name="description" content="Conceito de site para Neymar Jr.: lances, camisas, Seleção e o Instituto. Projeto de design sem vínculo oficial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1411'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23f2ede3'%3E10%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/BigShouldersDisplay-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body class="is-loading">
+
+<!-- LOADER — 3 s -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-mark"><span class="ld-dim">NJR</span><span class="ld-fill" id="ldFill">NJR</span></div>
+  <div class="ld-pct label" id="ldPct">0%</div>
+</div>
+
+<!-- menu wipe -->
+<div id="wipe" aria-hidden="true"><i></i></div>
+
+<header class="hdr" id="hdr">
+  <a class="hdr-logo" href="#top" data-goto="#top" aria-label="Início">NJR<sup>10</sup></a>
+  <span class="hdr-name" id="hdrName">Neymar Jr</span>
+  <button class="hdr-burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<nav id="menu" aria-hidden="true">
+  <div class="mn-links">
+    <a href="#top" data-goto="#top">Início</a>
+    <a href="#lances" data-goto="#lances">Lances</a>
+    <a href="#manifesto" data-goto="#manifesto">Manifesto</a>
+    <a href="#camisas" data-goto="#camisas">Camisas</a>
+    <a href="#instituto" data-goto="#instituto">Instituto</a>
+    <a href="#selecao" data-goto="#selecao">Seleção</a>
+  </div>
+  <p class="mn-foot label">Conceito de design · sem vínculo oficial</p>
+</nav>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-ghost" aria-hidden="true"><span>NJR</span></div>
+    <!-- FOTO DO HERO: o caminho fica em js/hero-config.js (HERO.src), junto das coordenadas das íris -->
+    <div class="hero-photo slot" id="heroPhoto" data-slot="hero-retrato" data-size="2400×3000 (recortada, fundo transparente)">
+      <div class="hero-zoom" id="heroZoom"><div class="hero-frame" id="heroFrame"><img id="heroImg" alt=""></div></div>
+    </div>
+    <div class="hero-l">
+      <figure class="card card-sm hero-card" data-tilt>
+        <div class="card-frame"><img src="img/card-hero.webp" alt="Retrato de Neymar Jr. de boné, em 2016" data-credit="095"></div>
+      </figure>
+      <p class="hero-copy">Revelado pelo Santos, estreou como profissional em 07.03.2009. Depois vieram Barcelona, Paris, Riade — e a volta pra casa.</p>
+    </div>
+    <div class="hero-r">
+      <div class="script" id="heroScript" aria-hidden="true">ousadia</div>
+      <p class="hero-copy">De Mogi das Cruzes para o mundo. Camisa 10, drible curto e a alegria como método — dentro e fora de campo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LANCES (horizontal) ================= -->
+<section class="lances blade" id="lances">
+  <div class="ln-pin" id="lnPin">
+    <h2 class="giant tex-green" id="lnTitle">Lances eternos</h2>
+    <div class="ln-track" id="lnTrack">
+      <div class="ln-lines" id="lnLines"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto" id="manifesto">
+  <div class="mf-pin" id="mfPin">
+    <span class="label mf-label">Manifesto 10</span>
+    <h2 class="mf-text" id="mfText">O drible é um jeito de falar sem pedir licença.</h2>
+    <p class="mf-sub">Mais que gols e taças: a pedalada, a caneta, o chapéu e o sorriso no meio da marcação. Um estilo que atravessou Santos, Barcelona, Paris e Riade — e voltou pra casa.</p>
+    <div class="mf-stack" id="mfStack">
+      <figure class="polaroid"><img src="img/stack-1.webp" alt="" data-credit="108"></figure>
+      <figure class="polaroid"><img src="img/stack-2.webp" alt="" data-credit="072"></figure>
+      <figure class="polaroid"><img src="img/stack-3.webp" alt="" data-credit="024"></figure>
+      <figure class="polaroid"><img src="img/stack-4.webp" alt="" data-credit="090"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAMISAS (pinned, 3D) ================= -->
+<section class="camisas" id="camisas">
+  <div class="cm-pin" id="cmPin">
+    <h2 class="giant tex-green" id="cmTitle">Camisas</h2>
+    <div class="cm-shirt" id="crShirt" aria-hidden="true"></div>
+    <div class="cm-season" id="cmSeason" aria-live="polite"></div>
+    <div class="cm-info">
+      <div class="cm-dots" id="cmDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cm-texts" id="cmTexts"></div>
+    </div>
+    <a class="pill" href="#selecao" data-goto="#selecao">Ver números</a>
+    <div class="cm-marquee" aria-hidden="true"><div class="cm-mq" id="cmMq"></div></div>
+  </div>
+</section>
+
+<!-- ================= INSTITUTO ================= -->
+<section class="instituto blade-light" id="instituto">
+  <h2 class="ins-title">Legado em Praia Grande</h2>
+  <div class="ins-strip">
+    <figure class="ins-main slot" data-slot="instituto-principal" data-ratio="4:3" data-size="2400×1800">
+      <!-- SLOT FOTO OFICIAL: Instituto Projeto Neymar Jr. 4:3 (2400×1800). Trocar o fallback por <img src="img/instituto.webp" alt="..."> -->
+      <div class="ins-fb">
+        <span class="label">Instituto Projeto Neymar Jr.</span>
+        <b>2014</b>
+        <div class="ins-fb-row"><span>Praia Grande · SP</span><span>Educação · Cultura · Esporte · Saúde</span></div>
+      </div>
+    </figure>
+    <figure class="ins-col"><img src="img/col-1.webp" alt="" data-credit="092"></figure>
+    <figure class="ins-col"><img src="img/col-2.webp" alt="" data-credit="145"></figure>
+    <figure class="ins-col"><img src="img/col-3.webp" alt="" data-credit="045"></figure>
+    <figure class="ins-col"><img src="img/col-4.webp" alt="" data-credit="033"></figure>
+  </div>
+  <div class="ins-row">
+    <h3>Instituto Projeto Neymar Jr.</h3>
+    <p>Inaugurado em dezembro de 2014, perto de onde ele cresceu, atende mais de 3 mil crianças e jovens com educação, cultura, esporte e saúde.</p>
+    <span class="pill pill-dark">Desde 2014</span>
+  </div>
+
+  <div class="statement" id="selecao">
+    <span class="label">Seleção Brasileira</span>
+    <h2 class="st-text">80 gols. Ninguém fez mais pela Seleção.</h2>
+    <div class="st-nums">
+      <div><b data-count="130">130</b><span>jogos</span></div>
+      <div><b data-count="4">4</b><span>Copas do Mundo, de 2014 a 2026</span></div>
+      <div><b data-count="9">9</b><span>gols em Copas</span></div>
+      <div><b>08.09.23</b><span>passou os 77 de Pelé, contra a Bolívia</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot blade" id="foot">
+  <div class="ft-collage" id="ftCollage">
+    <figure class="polaroid"><img src="img/ft-1.webp" alt="" data-credit="081"></figure>
+    <figure class="polaroid"><img src="img/ft-2.webp" alt="" data-credit="023"></figure>
+    <figure class="polaroid"><img src="img/ft-3.webp" alt="" data-credit="016"></figure>
+    <figure class="polaroid"><img src="img/ft-4.webp" alt="" data-credit="057"></figure>
+  </div>
+  <div class="ft-main">
+    <div class="ft-menu">
+      <span class="ft-logo">NJR<sup>10</sup></span>
+      <a href="#top" data-goto="#top">Início</a>
+      <a href="#lances" data-goto="#lances">Lances</a>
+      <a href="#camisas" data-goto="#camisas">Camisas</a>
+      <a href="#instituto" data-goto="#instituto">Instituto</a>
+      <button id="creditsBtn">Créditos</button>
+    </div>
+    <div class="ft-center">
+      <div class="script script-sm" aria-hidden="true">alegria</div>
+      <h2 class="ft-big">O espetáculo continua.</h2>
+    </div>
+    <img class="ft-cut" src="img/footer-cut.webp" alt="Neymar Jr. de costas com a camisa 10 da Seleção" data-credit="031">
+  </div>
+  <div class="ft-legal">
+    <p>Conceito de design, sem vínculo oficial com Neymar Jr. ou seus representantes. Marcas e imagens pertencem aos titulares.</p>
+    <button class="ft-credits-link" id="creditsLink">Fotos: Wikimedia Commons, créditos</button>
+  </div>
+</footer>
+</main>
+
+<div id="credits" aria-hidden="true">
+  <div class="cr-box">
+    <button class="cr-close" id="crClose" aria-label="Fechar">×</button>
+    <span class="label">Fotos</span>
+    <h3>Wikimedia Commons — créditos</h3>
+    <ol id="crList"></ol>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const b = await chromium.launch({ channel:'chrome' });
+const p = await (await b.newContext({locale:'pt-BR'})).newPage();
+const hits=[];
+p.on('response', async r=>{ const ct=r.headers()['content-type']||''; if(ct.includes('json')){ try{ const t=await r.text(); if(/crispy/i.test(t)) { hits.push(r.url()); fs.writeFileSync('cib-raw/api-'+hits.length+'.json',t);} }catch(e){} } });
+await p.goto('https://chinainbox.com.br/cardapio',{waitUntil:'networkidle',timeout:60000}).catch(e=>console.log(String(e).slice(0,100)));
+await p.waitForTimeout(3000);
+console.log(hits.map(u=>u.split('?')[0]));
+await b.close();

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Pago — Receba, pague e cresça</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <style>
+    @font-face { font-family: 'Proxima Nova'; font-weight: 400; font-display: swap; src: url(assets/fonts/proximanova-regular.woff2) format('woff2'); }
+    @font-face { font-family: 'Proxima Nova'; font-weight: 600; font-display: swap; src: url(assets/fonts/proximanova-semibold.woff2) format('woff2'); }
+    @font-face { font-family: 'Proxima Nova'; font-weight: 700; font-display: swap; src: url(assets/fonts/proxima-nova-700.woff2) format('woff2'); }
+    @font-face { font-family: 'Proxima Nova'; font-weight: 800; font-display: swap; src: url(assets/fonts/proxima-nova-800.woff2) format('woff2'); }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Paleta Mercado Pago */
+      --yellow:   #FFE600;
+      --cyan:     #00BCFF;
+      --blue:     #009EE3;
+      --link:     #3483FA;
+      --indigo:   #434CE4;
+      --navy:     #272C96;
+      --bg:       #17181F;
+      --bg-mid:   #12165A;
+      --ink:      #282834;
+      --white:    #fff;
+      --gray-100: #EBEBEB;
+      --gray-400: #A9ADD6;
+      --gray-600: #6B6F9E;
+      --font: 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;
+      --mono: 'Roboto Mono', 'Courier New', monospace;
+
+    }
+
+    html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; } .lenis.lenis-stopped { overflow: hidden; }
+    body { font-family: var(--font); background: var(--bg); color: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+
+    /* ── ANNOUNCEMENT ── */
+    .announcement { background: var(--yellow); color: var(--ink); text-align: center; padding: 9px 20px; font-size: 13px; font-weight: 600; position: relative; z-index: 200; }
+    .announcement a { text-decoration: underline; font-weight: 700; }
+
+    /* ── NAV ── */
+    nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 68px; background: rgba(23,24,31,.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.07); }
+    .nav-logo img { height: 40px; display: block; }
+    .nav-pill { display: flex; gap: 2px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 50px; padding: 5px; list-style: none; }
+    .nav-pill a { display: block; padding: 8px 18px; border-radius: 50px; font-size: 14px; font-weight: 600; color: var(--gray-400); text-decoration: none; transition: all .2s; white-space: nowrap; }
+    .nav-pill a:hover, .nav-pill a.active { background: rgba(0,188,255,.22); color: #fff; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost { background: transparent; border: none; color: var(--gray-400); font: 600 14px var(--font); cursor: pointer; padding: 8px 16px; border-radius: 50px; transition: color .2s; }
+    .btn-ghost:hover { color: #fff; }
+    .btn-yellow { background: var(--yellow); color: var(--ink); border: none; font: 700 14px var(--font); cursor: pointer; padding: 10px 22px; border-radius: 50px; text-decoration: none; transition: all .2s; display: inline-block; }
+    .btn-yellow:hover { box-shadow: 0 0 24px rgba(255,230,0,.5); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero { position: relative; min-height: calc(100vh - 104px); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); align-items: center; gap: 2vw; padding: 0 6vw; background: #F5F5F5; color: var(--ink); overflow: hidden; }
+    .hero-text { position: relative; z-index: 2; max-width: 560px; padding: 56px 0; }
+    .hero-badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); background: var(--yellow); padding: 7px 14px; border-radius: 50px; margin-bottom: 22px; }
+    .hero-title { font-size: clamp(34px, 4.3vw, 62px); font-weight: 800; line-height: 1.04; letter-spacing: -1.5px; margin-bottom: 20px; }
+    .hero-title .line { display: block; white-space: nowrap; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+    .hero-title .line > span { display: block; }
+    .hero-title em { font-style: normal; color: var(--blue); }
+    .hero-subtitle { font-size: 19px; color: #5b5f86; line-height: 1.5; margin-bottom: 32px; max-width: 440px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cta-main { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow); color: var(--ink); font: 700 15px var(--font); padding: 15px 30px; border-radius: 50px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .cta-main:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(10,12,51,.28); }
+    .cta-ghost { display: inline-flex; align-items: center; color: var(--ink); font: 600 15px var(--font); padding: 15px 28px; border-radius: 50px; text-decoration: none; border: 2px solid var(--ink); transition: background .2s; }
+    .cta-ghost:hover { background: rgba(40,40,52,.07); }
+
+    .hero-stage::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(78%, 560px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--yellow); }
+    .hero-stage { position: relative; z-index: 1; height: min(80vh, 680px); min-height: 420px; }
+    .hero-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; outline: none; }
+    .hero-stage canvas:active { cursor: grabbing; }
+    .hero-shadow { position: absolute; left: 50%; bottom: 7%; width: 62%; height: 7%; translate: -50% 0; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(40,40,52,.35) 0%, rgba(40,40,52,0) 70%); pointer-events: none; }
+    .hero-hint { position: absolute; left: 50%; bottom: 0; translate: -50% 0; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #fff; background: var(--ink); padding: 8px 16px; border-radius: 50px; pointer-events: none; white-space: nowrap; }
+    .hero-hint svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-fallback { display: none; position: absolute; left: 50%; top: 50%; width: min(88%, 520px); translate: -50% -50%; filter: drop-shadow(0 30px 40px rgba(10,12,51,.4)); }
+    .hero-stage.no-webgl canvas { display: none; } .hero-stage.no-webgl .hero-fallback { display: block; }
+
+    /* ── SIMULADOR DA MAQUININHA (imersivo) ── */
+    .sim { position: relative; height: 250vh; background: #17181F; }
+    .sim__stage { position: sticky; top: 68px; height: calc(100vh - 68px); overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 2vw; padding: 12vh 4vw 3vh;
+      background: radial-gradient(ellipse 55% 60% at 50% 55%, rgba(255,230,0,.13) 0%, transparent 70%), #17181F; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--yellow); margin-bottom: 12px; }
+    .sim__copy { position: relative; z-index: 3; max-width: 400px; justify-self: start; will-change: transform, opacity; }
+    .sim__title { font-size: clamp(28px, 3.2vw, 46px); font-weight: 800; line-height: 1.06; letter-spacing: -1px; margin-bottom: 26px; }
+    .sim__title em { font-style: normal; color: var(--yellow); }
+    .sim__steps { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .sim__steps li { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: rgba(255,255,255,.42); padding: 8px 12px 8px 8px; border-radius: 50px; transition: color .35s, background .35s; }
+    .sim__steps li b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: rgba(255,255,255,.1); color: rgba(255,255,255,.6); transition: background .35s, color .35s, transform .35s; }
+    .sim__steps li.is-active { color: #fff; background: rgba(255,255,255,.08); }
+    .sim__steps li.is-active b { background: var(--yellow); color: var(--ink); transform: scale(1.12); }
+    .sim__steps li.is-done { color: rgba(255,255,255,.8); }
+    .sim__steps li.is-done b { background: #00A650; color: #fff; }
+
+    /* aparelho — 1em = 1/48 da altura */
+    .sim__device { --h: min(calc(100vh - 68px - 15vh), 840px); position: relative; z-index: 2; height: var(--h); width: calc(var(--h) * .5); font-size: calc(var(--h) / 48); will-change: transform; }
+    .pt-body { position: absolute; inset: 0; z-index: 2; border-radius: 3.2em; background: linear-gradient(160deg, #FFF06A 0%, #FFE600 38%, #F4D000 100%);
+      box-shadow: inset 0 .25em .35em rgba(255,255,255,.7), inset 0 -.5em 1em rgba(150,105,0,.4), inset .2em 0 .4em rgba(255,255,255,.25), 0 3em 5em rgba(0,0,0,.55), 0 0 0 0 rgba(0,188,255,0); transition: box-shadow .4s; }
+    .sim__device.is-near .pt-body { box-shadow: inset 0 .25em .35em rgba(255,255,255,.7), inset 0 -.5em 1em rgba(150,105,0,.4), 0 3em 5em rgba(0,0,0,.55), 0 0 0 .35em rgba(0,188,255,.55), 0 0 5em rgba(0,188,255,.45); }
+    .pt-head { position: absolute; left: 0; right: 0; top: 0; height: 7em; border-radius: 3.2em 3.2em 0 0; background: linear-gradient(180deg, #FFF58A 0%, #FFE600 100%); border-bottom: .08em solid rgba(120,90,0,.18); }
+    .pt-slot { position: absolute; left: 12%; width: 62%; top: 5.4em; height: .5em; border-radius: .3em; background: #3b3200; box-shadow: inset 0 .1em .15em rgba(0,0,0,.7), 0 .1em 0 rgba(255,255,255,.5); }
+    .pt-led { position: absolute; right: 2.6em; top: 2.4em; width: .7em; height: .7em; border-radius: 50%; background: #9a8a00; transition: background .3s, box-shadow .3s; }
+    .sim__device.is-ready .pt-led { background: var(--cyan); box-shadow: 0 0 1em var(--cyan); animation: led 1s ease-in-out infinite alternate; }
+    @keyframes led { from { opacity: .45; } to { opacity: 1; } }
+    .pt-mark { position: absolute; left: 2.2em; top: 1.8em; height: 2em; opacity: .9; }
+    .pt-bezel { position: absolute; left: 1.5em; right: 1.5em; top: 7.7em; bottom: 4.8em; padding: .55em; border-radius: 1.5em; background: #0e1018; box-shadow: inset 0 0 .6em #000, 0 .12em 0 rgba(255,255,255,.55); }
+    .pt-cam { position: absolute; left: 50%; top: .22em; width: .38em; height: .38em; margin-left: -.19em; border-radius: 50%; background: #2a2d3a; z-index: 3; }
+    .pt-screen { position: relative; width: 100%; height: 100%; border-radius: 1.05em; background: #fff; overflow: hidden; color: var(--ink); font-family: var(--font); }
+    .pt-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 5; background: linear-gradient(118deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 34%); }
+    .pt-chin { position: absolute; left: 0; right: 0; bottom: 0; height: 4.8em; display: grid; place-items: center; }
+    .pt-chin img { height: 2.3em; opacity: .85; }
+    .pt-side { position: absolute; z-index: 1; right: -1.1em; top: 17em; width: 2em; height: 20em; border-radius: .8em; background: linear-gradient(90deg, #FFE600, #F0C800); box-shadow: .2em .6em 1.4em rgba(0,0,0,.4), inset 0 .2em .2em rgba(255,255,255,.5); }
+
+    /* views da tela */
+    .v { position: absolute; inset: 0; display: flex; flex-direction: column; padding: .7em .9em .9em; visibility: hidden; opacity: 0; }
+    .v-status { display: flex; justify-content: space-between; align-items: center; font-size: .62em; font-weight: 600; color: #5b5f86; padding: 0 .2em; }
+    .v-status span:last-child { display: flex; gap: .5em; align-items: center; }
+    .v-status svg { width: 1.5em; height: 1.2em; fill: #5b5f86; }
+    .v-tabs { display: flex; margin-top: .7em; border-bottom: .06em solid #e6e8f2; }
+    .v-tabs span { flex: 1; text-align: center; font-size: .78em; font-weight: 600; padding: .65em 0; color: #9498b8; }
+    .v-tabs span.on { color: #3483FA; box-shadow: inset 0 -.16em 0 #3483FA; }
+    .v-amount-val { text-align: center; margin-top: .55em; font-size: 2.55em; font-weight: 400; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
+    .v-amount-val small { font-size: .5em; font-weight: 600; color: #6b6f9e; margin-right: .15em; }
+    .v-amount-val b { font-weight: 400; display: inline-block; }
+    .v-note { text-align: center; color: #3483FA; font-size: .76em; font-weight: 600; margin-top: .2em; }
+    .v-pad { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); border-top: .06em solid #eceef5; }
+    .v-pad button { font: 300 1.6em var(--font); color: var(--ink); background: transparent; border: 0; border-right: .04em solid #eceef5; border-bottom: .04em solid #eceef5; height: 2.35em; cursor: pointer; transition: background .12s, transform .12s; display: grid; place-items: center; }
+    .v-pad button:nth-child(3n) { border-right: 0; }
+    .v-pad button:active { background: #e8f2ff; transform: scale(.94); }
+    .v-pad button svg { width: .9em; height: .9em; stroke: var(--ink); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .v-pad button[data-k="plus"] { color: #3483FA; font-size: 1.6em; font-weight: 400; }
+    .v-charge { margin-top: .75em; height: 2.7em; border: 0; border-radius: .55em; background: #3483FA; color: #fff; font: 700 .95em var(--font); cursor: pointer; transition: opacity .25s, transform .15s, background .2s; }
+    .v-charge:hover:not(:disabled) { background: #2968c8; } .v-charge:active:not(:disabled) { transform: scale(.97); }
+    .v-charge:disabled { opacity: .4; cursor: default; }
+    .v-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1em; }
+    .v-center h4 { font-size: 1.05em; font-weight: 700; line-height: 1.3; }
+    .v-total { font-size: 2em; font-weight: 700; letter-spacing: -.02em; }
+    .v-link { background: none; border: 0; color: #3483FA; font: 600 .85em var(--font); padding: .8em; cursor: pointer; }
+    .v-nfc { position: relative; width: 6em; height: 6em; display: grid; place-items: center; }
+    .v-nfc i { position: absolute; inset: 0; border-radius: 50%; border: .22em solid #00BCFF; opacity: 0; animation: nfcWave 2s cubic-bezier(.2,.7,.2,1) infinite; }
+    .v-nfc i:nth-child(2) { animation-delay: .5s; } .v-nfc i:nth-child(3) { animation-delay: 1s; }
+    .v-nfc svg { width: 2.6em; height: 2.6em; stroke: #009EE3; fill: none; stroke-width: 2; stroke-linecap: round; position: relative; }
+    @keyframes nfcWave { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.15); opacity: 0; } }
+    .sim__device.is-near .v-nfc i { animation-duration: .9s; }
+    .v-spin { width: 4em; height: 4em; border-radius: 50%; border: .35em solid #e4e8f5; border-top-color: #3483FA; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .v-check { width: 6em; height: 6em; }
+    .v-check circle { fill: #00A650; } .v-check path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; }
+    .v-sub { font-size: .8em; color: #6b6f9e; font-weight: 600; }
+
+    /* recibo saindo do topo */
+    .pt-receipt { position: absolute; z-index: 0; left: 11%; width: 64%; height: 15.5em; bottom: calc(100% - 7.95em); padding: 1.1em 1.1em 1em; background: #fff; color: #333; font-size: .78em; line-height: 1.35; text-align: center; box-shadow: 0 .3em 1em rgba(0,0,0,.25); will-change: transform; }
+    .pt-receipt::before { content: ''; position: absolute; left: 0; right: 0; top: -.55em; height: .55em; background: linear-gradient(135deg, #fff 25%, transparent 25%) -.55em 0, linear-gradient(225deg, #fff 25%, transparent 25%) -.55em 0; background-size: 1.1em 1.1em; }
+    .pt-receipt img { height: 2.2em; margin-bottom: .6em; }
+    .pt-receipt .r-title { font-weight: 800; letter-spacing: .12em; font-size: .78em; color: #888; }
+    .pt-receipt .r-row { display: flex; justify-content: space-between; margin-top: .55em; font-size: .9em; }
+    .pt-receipt .r-row strong { font-size: 1.4em; letter-spacing: -.02em; }
+    .pt-receipt .r-ok { margin-top: .7em; font-weight: 800; color: #00A650; letter-spacing: .12em; }
+    .pt-receipt small { display: block; margin-top: .5em; color: #999; font-size: .72em; }
+
+    /* cartão arrastável */
+    .sim__tray { position: relative; z-index: 6; justify-self: end; display: flex; flex-direction: column; align-items: center; gap: 22px; width: clamp(220px, 22vw, 330px); will-change: transform, opacity; }
+    .tray-hint { font-size: 14px; font-weight: 700; color: rgba(255,255,255,.6); text-align: center; min-height: 40px; transition: color .3s; }
+    .tray-hint.is-ready { color: var(--yellow); }
+    .dragcard { position: relative; width: 100%; aspect-ratio: 1.586; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .dragcard.is-drag { cursor: grabbing; }
+    .dragcard-in { position: absolute; inset: 0; transition: filter .4s; filter: drop-shadow(0 22px 26px rgba(0,0,0,.55)) saturate(.55) brightness(.7); }
+    .dragcard.is-ready .dragcard-in { filter: drop-shadow(0 26px 30px rgba(0,0,0,.6)) saturate(1) brightness(1); }
+    .dragcard-in img { width: 100%; height: 100%; display: block; pointer-events: none; }
+    .dragcard-in::after { content: ''; position: absolute; inset: 0; border-radius: 3.6%; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.3) 46%, rgba(160,225,255,.2) 54%, transparent 70%) no-repeat; background-size: 260% 100%; background-position: var(--gx, 80%) 0; }
+    .dragcard.is-ready::before { content: ''; position: absolute; inset: -9px; border-radius: 6%; border: 2px solid var(--yellow); animation: ready 1.5s ease-out infinite; pointer-events: none; }
+    @keyframes ready { 0% { transform: scale(.96); opacity: .9; } 100% { transform: scale(1.08); opacity: 0; } }
+    .sim__toast { position: absolute; left: 50%; bottom: 4vh; translate: -50% 0; z-index: 20; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--yellow); padding: 10px 18px; border-radius: 50px; visibility: hidden; opacity: 0; box-shadow: 0 10px 30px rgba(0,0,0,.4); white-space: nowrap; }
+
+    /* ── PRODUTOS (fundo claro, continua o flash branco) ── */
+    .light { background: #F5F5F5; color: var(--ink); }
+    .section-features { padding: 110px 40px 40px; max-width: 1240px; margin: 0 auto; }
+    .section-eyebrow { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+    .section-title { text-align: center; font-size: clamp(28px, 3.8vw, 46px); font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin-bottom: 56px; }
+
+    /* bento */
+    .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(210px, auto); gap: 16px; }
+    .tile { position: relative; overflow: hidden; border-radius: 28px; padding: 28px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; isolation: isolate; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+    .tile::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0,158,227,.13), transparent 70%); }
+    .tile:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(39,44,150,.14); }
+    .tile:hover::before { opacity: 1; }
+    .tile h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.6px; line-height: 1.1; }
+    .tile p { font-size: 15px; line-height: 1.45; color: #5b5f86; }
+    .tile-tag { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--navy); background: var(--yellow); padding: 4px 11px; border-radius: 50px; }
+    .t-card { grid-column: span 2; grid-row: span 2; background: var(--bg); color: #fff; flex-direction: row; align-items: stretch; padding: 36px; gap: 8px; }
+    .t-card::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0,188,255,.22), transparent 70%); }
+    .t-card .tile-body { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; flex: 1; min-width: 0; z-index: 2; }
+    .t-card p { color: var(--gray-400); }
+    .card-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .card-chips li { font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 50px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); }
+    .card-chips li:first-child { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+    .t-card .mini-card-wrap { position: absolute; right: -4%; bottom: -6%; width: 62%; height: 78%; display: grid; place-items: center; perspective: 800px; }
+    .mini-3d { width: 100%; max-width: 380px; display: block; filter: drop-shadow(0 26px 24px rgba(0,0,0,.5)); will-change: transform; user-select: none; transform: rotate(-9deg); }
+    .t-rend { grid-column: span 2; background: var(--blue); color: #fff; }
+    .t-rend p { color: rgba(255,255,255,.9); }
+    .rend-rows { display: flex; flex-direction: column; gap: 14px; }
+    .rend-row { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 12px; font-size: 14px; font-weight: 700; }
+    .rend-row b { font-size: 30px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+    .bar { grid-column: 1 / -1; height: 10px; border-radius: 10px; background: rgba(255,255,255,.28); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 100%; border-radius: 10px; background: var(--yellow); transform-origin: left; transform: scaleX(0); }
+    .t-pix { background: #fff; }
+    .pixa { position: relative; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .pixa-p { position: relative; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: #E4F5FD; color: var(--navy); }
+    .pixa-to { background: var(--yellow); color: var(--ink); }
+    .pixa-line { position: absolute; left: 22px; right: 22px; top: 50%; height: 3px; margin-top: -1.5px; background: #E4F5FD; border-radius: 3px; }
+    .pixa-line i { position: absolute; inset: 0; background: var(--cyan); transform-origin: left; transform: scaleX(0); border-radius: 3px; }
+    .pixa-track { position: absolute; left: 22px; right: 22px; top: 0; bottom: 0; }
+    .pixa-dot { position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 6px rgba(0,188,255,.25); opacity: 0; }
+    .pixa-ok { position: absolute; right: 0; bottom: -6px; font-size: 12px; font-weight: 800; color: #00A650; background: #E7F8EE; padding: 4px 10px; border-radius: 50px; opacity: 0; }
+    .t-credit { background: var(--yellow); }
+    .t-credit p { color: rgba(40,40,52,.78); }
+    .inst { display: flex; gap: 6px; flex-wrap: wrap; }
+    .inst span { font-size: 13px; font-weight: 800; padding: 7px 11px; border-radius: 50px; background: #fff; color: var(--ink); }
+    .tile--mini { cursor: default; }
+    .tile--mini .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #E4F5FD; }
+    .tile--mini .ico svg { width: 24px; height: 24px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .tile--mini h3 { font-size: 20px; }
+    .tile--navy { background: var(--navy); color: #fff; } .tile--navy p { color: #c9ccf5; } .tile--navy .ico { background: rgba(255,255,255,.12); } .tile--navy .ico svg { stroke: var(--yellow); }
+
+    /* passo a passo */
+    .steps-sec { padding: 90px 40px 40px; max-width: 1240px; margin: 0 auto; }
+    .steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 34px; }
+    .steps-track { position: absolute; left: 4%; right: 4%; top: 22px; height: 4px; border-radius: 4px; background: #dfe2ee; }
+    .steps-fill { position: absolute; inset: 0; border-radius: 4px; background: var(--blue); transform-origin: left; transform: scaleX(0); }
+    .steps-dot { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 5px rgba(255,230,0,.35); opacity: 0; }
+    .step.on .step-num::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--blue); animation: stepRing 2.4s ease-out infinite; }
+    .step:nth-child(3) .step-num::after { animation-delay: .4s; } .step:nth-child(4) .step-num::after { animation-delay: .8s; } .step:nth-child(5) .step-num::after { animation-delay: 1.2s; }
+    @keyframes stepRing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.8); opacity: 0; } }
+    .hero-hint svg { animation: nudge 1.6s ease-in-out infinite; }
+    @keyframes nudge { 0%,100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+    .step { position: relative; background: #fff; border-radius: 24px; padding: 28px 24px 26px; opacity: .55; transition: opacity .4s, box-shadow .4s, transform .4s; }
+    .step.on { opacity: 1; box-shadow: 0 18px 40px rgba(39,44,150,.12); transform: translateY(-4px); }
+    .step-num { position: absolute; left: 24px; top: -34px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 800; background: #fff; color: var(--gray-600); border: 4px solid #dfe2ee; transition: background .3s, color .3s, border-color .3s; }
+    .step.on .step-num { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .step-body h3 { font-size: 20px; font-weight: 800; letter-spacing: -.4px; margin: 10px 0 8px; }
+    .step-body p { font-size: 15px; line-height: 1.5; color: #5b5f86; }
+
+    /* conta negócio */
+    .biz { padding: 90px 40px 110px; max-width: 1240px; margin: 0 auto; }
+    .biz-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+    .biz-head .section-eyebrow { text-align: left; } .biz-head .section-title { text-align: left; margin: 0; max-width: 620px; }
+    .biz-cta { color: #fff; background: var(--link); font: 700 14px var(--font); padding: 13px 26px; border-radius: 50px; text-decoration: none; }
+    .t-vend { grid-column: span 2; grid-row: span 2; background: var(--yellow); }
+    .t-vend p { color: rgba(40,40,52,.8); max-width: 300px; }
+    .biz-pos { position: absolute; right: 2%; bottom: -4%; width: 58%; filter: drop-shadow(0 24px 30px rgba(40,40,52,.3)); }
+    .biz-ok { position: absolute; right: 10%; top: 12%; font-size: 13px; font-weight: 800; color: #00A650; background: #fff; padding: 8px 14px; border-radius: 50px; box-shadow: 0 10px 24px rgba(0,0,0,.14); opacity: 0; }
+    .t-vend .tile-body { max-width: 52%; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }
+    .biz-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+    .biz-chips li { font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 50px; background: rgba(255,255,255,.75); }
+    .t-biz2 { grid-column: span 2; }
+
+    /* ── NÚMEROS + CTA FINAL ── */
+    .cta-band { background: var(--yellow); color: var(--ink); padding: 90px 40px; text-align: center; }
+    .cta-band h2 { font-size: clamp(30px, 4.4vw, 56px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 14px; }
+    .cta-band p { font-size: 18px; margin-bottom: 28px; }
+    .btn-dark { display: inline-block; background: var(--ink); color: #fff; font: 700 16px var(--font); padding: 15px 34px; border-radius: 50px; text-decoration: none; transition: transform .2s; }
+    .btn-dark:hover { transform: translateY(-2px); }
+    .stats { display: flex; justify-content: center; gap: clamp(24px, 6vw, 90px); margin-top: 52px; flex-wrap: wrap; }
+    .stats b { display: block; font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -1px; }
+    .stats span { font-size: 14px; font-weight: 600; opacity: .75; }
+
+    footer { padding: 36px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; background: var(--bg); border-top: 1px solid rgba(255,255,255,.06); }
+    footer img { height: 34px; }
+    .footer-links { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--gray-600); text-decoration: none; } .footer-links a:hover { color: var(--gray-400); }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.3); }
+
+    @media (max-width: 1000px) {
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      .t-card, .t-vend { grid-column: span 2; }
+    }
+    @media (max-width: 900px) {
+      .steps-dot { display: none; }
+      .section-features, .steps-sec, .biz { padding-left: 20px; padding-right: 20px; }
+      .section-features { padding-top: 80px; }
+      .steps { grid-template-columns: 1fr; padding: 0 0 0 36px; gap: 26px; }
+      .steps-track { left: 14px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; }
+      .steps-fill { transform-origin: top; transform: scaleY(0); }
+      .step-num { left: -36px; top: 18px; }
+      .t-card { flex-direction: column; min-height: 470px; } .t-card .mini-card-wrap { width: 86%; height: 50%; right: 7%; bottom: 0; }
+    }
+    @media (max-width: 600px) {
+      .bento { grid-template-columns: 1fr; }
+      .t-card, .t-rend, .t-vend, .t-biz2 { grid-column: auto; }
+      .t-vend { min-height: 460px; } .t-vend .tile-body { max-width: none; } .biz-pos { width: 64%; }
+    }
+    @media (max-width: 720px) {
+      nav { padding: 0 20px; } .nav-pill { display: none; }
+      footer { padding: 28px 20px; } .cta-band { padding: 70px 20px; }
+    }
+    @media (max-width: 900px) {
+      .sim { height: 200vh; }
+      .sim__stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; justify-items: center; padding: 3vh 16px 2vh; gap: 8px; }
+      .sim__copy { justify-self: center; text-align: center; } .sim__title { font-size: 24px; margin-bottom: 0; } .sim__steps, .eyebrow { display: none; }
+      .sim__device { --h: min(calc(100vh - 68px - 30vh), 560px); }
+      .sim__tray { justify-self: center; width: min(46vw, 210px); gap: 8px; } .tray-hint { min-height: 34px; font-size: 12px; }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 0 20px; gap: 0; }
+      .hero-text { padding: 44px 0 0; max-width: none; }
+      .hero-stage { height: 400px; min-height: 0; }
+    }
+    
+  </style>
+</head>
+<body>
+
+<div class="announcement">Receba na hora com a Point Pro 3 — maquininha sem mensalidade. <a href="#produtos">Conheça →</a></div>
+
+<nav>
+  <a class="nav-logo" href="#"><img src="assets/img/logo-v3-full.svg" alt="Mercado Pago"></a>
+  <ul class="nav-pill">
+    <li><a href="#" class="active">Início</a></li>
+    <li><a href="#pagamento">Pague com um toque</a></li>
+    <li><a href="#passos">Passo a passo</a></li>
+    <li><a href="#produtos">Conta Digital</a></li>
+    <li><a href="#negocio">Conta Negócio</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost">Entrar</button>
+    <a class="btn-yellow" href="#comece">Criar conta</a>
+  </div>
+</nav>
+
+<!-- HERO: cartão 3D (Three.js) -->
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Sem anuidade · Rende todo dia</div>
+    <h1 class="hero-title"><span class="line"><span>Seu dinheiro <em>rende</em>,</span></span><span class="line"><span>seu negócio cresce</span></span></h1>
+    <p class="hero-subtitle">Conta digital, cartão e maquininha em um só lugar. Pague, receba e acompanhe tudo pelo app.</p>
+    <div class="hero-ctas">
+      <a href="#comece" class="cta-main">Criar conta grátis →</a>
+      <a href="#pagamento" class="cta-ghost">Ver como funciona</a>
+    </div>
+  </div>
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-shadow" id="heroShadow"></div>
+    <canvas id="heroCanvas" aria-label="Cartão Mercado Pago em 3D. Arraste para girar." role="img"></canvas>
+    <img class="hero-fallback" src="assets/img/cartao-clean.png" alt="Cartão Mercado Pago">
+    <div class="hero-hint" id="heroHint"><svg viewBox="0 0 24 24"><path d="M4 12h16M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Arraste para girar</div>
+  </div>
+</section>
+
+<!-- SIMULADOR DA MAQUININHA -->
+<section class="sim" id="pagamento">
+  <div class="sim__stage">
+    <div class="sim__copy">
+      <p class="eyebrow">Simule uma venda</p>
+      <h2 class="sim__title">Digite o valor,<br><em>aproxime e pronto.</em></h2>
+      <ol class="sim__steps" id="simSteps">
+        <li class="is-active"><b>1</b>Digite o valor</li>
+        <li><b>2</b>Toque em Cobrar</li>
+        <li><b>3</b>Arraste o cartão até a maquininha</li>
+        <li><b>4</b>Pagamento aprovado</li>
+      </ol>
+    </div>
+
+    <div class="sim__device" id="pt">
+      <div class="pt-receipt" id="receipt">
+        <img src="assets/img/logo-v3-full.svg" alt="">
+        <div class="r-title">COMPROVANTE</div>
+        <div class="r-row"><span>Venda</span><strong id="rAmt">R$ 0,00</strong></div>
+        <div class="r-row"><span>VISA •••• 4821</span><span>Crédito</span></div>
+        <div class="r-ok">APROVADO</div>
+        <small id="rMeta"></small>
+      </div>
+      <div class="pt-side"></div>
+      <div class="pt-body">
+        <div class="pt-head"><img class="pt-mark" src="assets/img/logo-v3-collapsed.svg" alt=""><i class="pt-slot"></i><i class="pt-led"></i></div>
+        <div class="pt-bezel">
+          <i class="pt-cam"></i>
+          <div class="pt-screen" id="ptScreen">
+
+            <div class="v" data-v="amount">
+              <div class="v-status"><span>12:30</span><span><svg viewBox="0 0 24 18"><path d="M12 15.5l-3.2-3.9a5 5 0 0 1 6.4 0zM3 6.6a13 13 0 0 1 18 0l-2 2.4a9.8 9.8 0 0 0-14 0z"/></svg><svg viewBox="0 0 24 18"><rect x="3" y="4" width="16" height="10" rx="2"/><rect x="20" y="7" width="2" height="4" rx="1"/></svg></span></div>
+              <div class="v-tabs"><span class="on">Valor</span><span>Catálogo</span></div>
+              <div class="v-amount-val"><small>R$</small><b id="amtNum">0,00</b></div>
+              <div class="v-note">Adicionar descrição</div>
+              <div class="v-pad" id="pad">
+                <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+                <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+                <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+                <button data-k="back" aria-label="Apagar"><svg viewBox="0 0 24 24"><path d="M9 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-6-6z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>
+                <button data-k="0">0</button><button data-k="plus" aria-label="Somar">+</button>
+              </div>
+              <button class="v-charge" id="btnCharge" disabled>Cobrar</button>
+            </div>
+
+            <div class="v" data-v="wait">
+              <div class="v-status"><span>12:30</span><span></span></div>
+              <div class="v-center">
+                <div class="v-nfc"><i></i><i></i><i></i><svg viewBox="0 0 24 24"><path d="M6 8.3a7.4 7.4 0 0 1 0 7.4M9.5 6.2a11.8 11.8 0 0 1 0 11.6M13 4.1a15.9 15.9 0 0 1 0 15.8"/></svg></div>
+                <div class="v-total" id="waitAmt">R$ 0,00</div>
+                <h4>Aproxime, insira<br>ou passe o cartão</h4>
+              </div>
+              <button class="v-link" id="btnCancel">Cancelar</button>
+            </div>
+
+            <div class="v" data-v="proc">
+              <div class="v-status"><span>12:30</span><span></span></div>
+              <div class="v-center"><div class="v-spin"></div><h4>Processando…</h4><div class="v-sub">Não retire o cartão</div></div>
+            </div>
+
+            <div class="v" data-v="ok">
+              <div class="v-status"><span>12:30</span><span></span></div>
+              <div class="v-center">
+                <svg class="v-check" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>
+                <h4>Pagamento aprovado</h4>
+                <div class="v-total" id="okAmt">R$ 0,00</div>
+                <div class="v-sub">VISA •••• 4821 · Crédito</div>
+              </div>
+              <button class="v-charge" id="btnNew">Nova venda</button>
+            </div>
+
+          </div>
+        </div>
+        <div class="pt-chin"><img src="assets/img/logo-v3-collapsed.svg" alt=""></div>
+      </div>
+    </div>
+
+    <div class="sim__tray" id="tray">
+      <p class="tray-hint" id="trayHint">Primeiro digite um valor<br>e toque em Cobrar</p>
+      <div class="dragcard" id="dragcard"><div class="dragcard-in" id="dragcardIn"><img src="assets/img/cartao-clean.png" alt="Cartão Mercado Pago" draggable="false"></div></div>
+    </div>
+
+    <div class="sim__toast" id="simToast"></div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section class="light" id="produtos">
+  <div class="section-features">
+    <div class="section-eyebrow">Conta Digital</div>
+    <h2 class="section-title">A conta completa do banco digital<br>do Mercado Livre</h2>
+    <div class="bento">
+      <article class="tile t-card">
+        <div class="tile-body">
+          <span class="tile-tag">Cartão de crédito</span>
+          <div>
+            <h3>Liberdade para você e seu bolso</h3>
+            <p style="margin-top:10px;max-width:280px">Peça pelo app, acompanhe a fatura e pague por aproximação.</p>
+          </div>
+          <ul class="card-chips"><li>Sem anuidade</li><li>Até 18x sem juros</li><li>Cashback com Meli+</li></ul>
+        </div>
+        <div class="mini-card-wrap" data-tilt><img class="mini-3d" src="assets/img/cartao-clean.png" alt="Cartão Mercado Pago" draggable="false"></div>
+      </article>
+
+      <article class="tile t-rend">
+        <div><span class="tile-tag">Rendimentos</span><h3 style="margin-top:14px">Dinheiro que rende todo dia e está sempre disponível</h3></div>
+        <div class="rend-rows">
+          <div class="rend-row"><span>Dinheiro na conta · até</span><b><span data-count="105">0</span>% do CDI</b><div class="bar"><i data-to="0.75"></i></div></div>
+          <div class="rend-row"><span>Cofrinhos · até</span><b><span data-count="140">0</span>% do CDI</b><div class="bar"><i data-to="1"></i></div></div>
+        </div>
+      </article>
+
+      <article class="tile t-pix">
+        <div><h3>Pix</h3><p style="margin-top:8px">Pague, receba e transfira sem taxas.</p></div>
+        <div class="pixa"><div class="pixa-line"><i></i></div><div class="pixa-p">Você</div><div class="pixa-track"><span class="pixa-dot"></span></div><div class="pixa-p pixa-to">Ana</div><span class="pixa-ok">✓ Enviado</span></div>
+      </article>
+
+      <article class="tile t-credit">
+        <div><h3>Linha de crédito</h3><p style="margin-top:8px">Compre parcelado sem ter um cartão.</p></div>
+        <div class="inst"><span>1x</span><span>3x</span><span>6x</span><span>12x</span></div>
+      </article>
+
+      <article class="tile tile--mini tile--navy">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h13M13 6l6 6-6 6"/></svg></div>
+        <div><h3>Portabilidade</h3><p style="margin-top:6px">Traga seu salário para liberar cartão de crédito e Meli+.</p></div>
+      </article>
+      <article class="tile tile--mini">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></div>
+        <div><h3>Cartão de débito</h3><p style="margin-top:6px">Use o saldo da sua conta onde estiver.</p></div>
+      </article>
+      <article class="tile tile--mini">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></div>
+        <div><h3>Investimentos</h3><p style="margin-top:6px">Faça seu dinheiro trabalhar para você.</p></div>
+      </article>
+      <article class="tile tile--mini">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h6"/></svg></div>
+        <div><h3>Contas e serviços</h3><p style="margin-top:6px">Pague boletos pelo app e fuja das filas.</p></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="steps-sec" id="passos">
+    <div class="section-eyebrow">Passo a passo</div>
+    <h2 class="section-title">Do app ao cartão<br>na sua mão</h2>
+    <div class="steps">
+      <div class="steps-track"><div class="steps-fill"></div><span class="steps-dot"></span></div>
+      <div class="step"><div class="step-num">1</div><div class="step-body"><h3>Abra sua conta</h3><p>Baixe o app e crie sua conta grátis em poucos minutos.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><h3>Peça o cartão</h3><p>Você só precisa pedir o cartão pelo app.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><h3>Aguarde a resposta</h3><p>Avisamos você assim que a análise terminar.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><h3>Pague por aproximação</h3><p>Aproximou, pagou. E acompanhe tudo em tempo real.</p></div></div>
+    </div>
+  </div>
+
+  <div class="biz" id="negocio">
+    <div class="biz-head">
+      <div><div class="section-eyebrow">Conta Negócio</div><h2 class="section-title">Soluções para seu<br>negócio ganhar</h2></div>
+      <a class="biz-cta" href="#comece">Conhecer Conta Negócio</a>
+    </div>
+    <div class="bento">
+      <article class="tile t-vend">
+        <div class="tile-body">
+          <span class="tile-tag" style="background:#fff">Vendas</span>
+          <h3>Maquininha, Link de pagamento, Pix e Tap to Pay com as menores taxas</h3>
+          <ul class="biz-chips"><li>Point</li><li>Point Tap</li><li>Link de pagamento</li><li>Pix</li></ul>
+        </div>
+        <span class="biz-ok">✓ R$ 89,90 aprovado</span>
+        <img class="biz-pos" src="assets/img/maquininha.png" alt="Maquininha Point">
+      </article>
+      <article class="tile t-biz2">
+        <span class="tile-tag">Crédito</span>
+        <div><h3>Empréstimo e cartão com limite que aumenta conforme o uso</h3></div>
+      </article>
+      <article class="tile t-biz2 tile--navy">
+        <span class="tile-tag">Gestão</span>
+        <div><h3>Ferramentas de gestão para evoluir seu negócio</h3><p style="margin-top:8px">Acompanhe vendas e recebimentos em um só lugar.</p></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="cta-band" id="comece">
+    <h2>Comece a receber<br>hoje mesmo.</h2>
+    <p>Crie sua conta em minutos, direto no app.</p>
+    <a class="btn-dark" href="#">Criar conta grátis</a>
+    <div class="stats">
+      <div><b>R$ 0</b><span>de anuidade</span></div>
+      <div><b>Na hora</b><span>dinheiro na conta</span></div>
+      <div><b>24h</b><span>de suporte no app</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/img/logo-v3-full.svg" alt="Mercado Pago">
+  <ul class="footer-links"><li><a href="#">Termos e condições</a></li><li><a href="#">Privacidade</a></li><li><a href="#">Segurança</a></li><li><a href="#">Ajuda</a></li></ul>
+  <div class="footer-copy">Site conceito. Marca e ativos © Mercado Pago.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/cartao-data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

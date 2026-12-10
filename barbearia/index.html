@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASS Barbearia | Corte, barba na navalha e spa facial</title>
+<meta name="description" content="CASS Barbearia: corte na tesoura, barba na navalha quente e spa facial. Escolha o serviço, o barbeiro e o horário em menos de um minuto.">
+<meta name="theme-color" content="#d8d8d8">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="stamp" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="9" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="speck"/>
+      <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -26 17.4" result="holes"/>
+      <feComposite in="rough" in2="holes" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-top"><span>CASS</span><span>Barbearia autoral</span></div>
+  <div class="pre-count"><b id="preN">000</b><i>%</i></div>
+  <div class="pre-bar"><span id="preBar"></span></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><i></i><span></span></div>
+
+<header class="nav" id="nav">
+  <div class="nav-l">
+    <a href="#top" class="logo" data-cursor="Topo">CASS</a>
+    <nav class="links" aria-label="Principal">
+      <a href="#processo">Processo</a><a href="#servicos">Serviços</a><a href="#cortes">Cortes</a><a href="#equipe">Equipe</a><a href="#unidade">Unidade</a>
+    </nav>
+  </div>
+  <a href="#agendar" class="pill mag" data-cursor="Agendar">Agendar horário</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="menu" id="menu">
+  <a href="#processo">Processo</a><a href="#servicos">Serviços</a><a href="#cortes">Cortes</a><a href="#equipe">Equipe</a><a href="#unidade">Unidade</a><a href="#agendar" class="o">Agendar</a>
+</div>
+
+<main>
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="word w-barber" data-depth="0.35"><h1 aria-label="Barber Shop"><span class="ln"><span class="in" aria-hidden="true">BARBER</span></span></h1></div>
+    <img class="man" data-depth="0.8" src="img/hero-cut.webp" alt="Homem barbado de perfil com cabelo penteado para trás e barba cheia" width="1434" height="1792" fetchpriority="high">
+    <div class="word w-shop" data-depth="1.3" aria-hidden="true"><span class="ln"><span class="in">SHOP</span></span></div>
+    <figure class="side s1" data-depth="1.6" data-cursor="Navalha"><img src="img/razor.webp" alt="Barbeiro de luvas pretas aparando a barba com navalha" width="1400" height="1400"><figcaption>01 Barba</figcaption></figure>
+    <figure class="side s2" data-depth="1.1" data-cursor="Tesoura"><img src="img/shop.webp" alt="Barbeiro cortando o cabelo de um cliente na cadeira" width="1200" height="1631"><figcaption>02 Corte</figcaption></figure>
+    <p class="about" data-depth="0.5">Barbearia autoral. Cortes precisos, barba na navalha quente e cuidado com o rosto, num ambiente feito para você desacelerar.</p>
+    <div class="book" data-depth="0.9">
+      <p>Corte na tesoura, navalha e acabamento sem pressa.</p>
+      <a href="#agendar" class="big mag" data-cursor="Agendar">Agendar serviço <i>→</i></a>
+    </div>
+    <div class="scrollhint"><span></span>Role</div>
+  </div>
+</section>
+
+<!-- 2. MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="wrap">
+    <p class="eyebrow">Manifesto</p>
+    <p class="mtext" id="mtext">Aqui ninguém corta com pressa. Cada fio tem uma linha certa, cada barba pede um desenho e a navalha só sai da toalha quente quando você está pronto para se ver no espelho.</p>
+  </div>
+</section>
+
+<!-- 3. PROCESSO (pinned WebGL) -->
+<section class="proc" id="processo">
+  <div class="proc-pin">
+    <div class="proc-top"><span class="eyebrow">Processo</span><span class="proc-count"><b id="pc">01</b> / 03</span></div>
+    <div class="proc-grid">
+      <div class="proc-txt">
+        <div class="step on" data-i="0"><h2><span class="mask"><span>Toalha quente</span></span></h2><p>Dois minutos de vapor abrem o poro e amolecem o pelo. É aqui que a barba começa a obedecer.</p></div>
+        <div class="step" data-i="1"><h2><span class="mask"><span>Navalha</span></span></h2><p>Lâmina nova a cada cliente, passada a favor do fio, com a pele esticada e a mão firme.</p></div>
+        <div class="step" data-i="2"><h2><span class="mask"><span>Acabamento</span></span></h2><p>Linha, contorno e hidratação. O detalhe final que separa um corte bom de um corte seu.</p></div>
+        <div class="proc-bar"><span id="procBar"></span></div>
+      </div>
+      <div class="proc-frame" id="frame" data-cursor="Mova">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <img class="gl-fallback" src="img/razor.webp" alt="Navalha em close sobre a barba" width="1400" height="1400">
+        <div class="razor-line" id="razor"></div>
+        <span class="tag">Fig. <b id="fig">01</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SERVIÇOS (horizontal pinned) -->
+<section class="serv" id="servicos">
+  <div class="serv-pin">
+    <div class="serv-head">
+      <div><p class="eyebrow">Serviços e preços</p><h2>O que a cadeira faz</h2></div>
+      <p class="serv-note">Preço fechado, sem taxa escondida. Todos incluem lavagem e finalização.</p>
+    </div>
+    <div class="track" id="strack">
+      <article class="card" data-cursor="Arraste"><span class="n">01</span><h3>Corte</h3><p>Tesoura ou máquina, com lavagem e finalização. Cerca de 40 minutos.</p><div class="pr"><small>R$</small><b>60</b></div></article>
+      <article class="card" data-cursor="Arraste"><span class="n">02</span><h3>Barba na navalha</h3><p>Toalha quente, óleo pré barba, navalha e bálsamo. Cerca de 30 minutos.</p><div class="pr"><small>R$</small><b>50</b></div></article>
+      <article class="card hot" data-cursor="Arraste"><span class="n">03</span><h3>Corte e barba</h3><p>O combo completo, no mesmo horário e com o mesmo barbeiro. Cerca de 1 hora.</p><div class="pr"><small>R$</small><b>100</b></div><em>Mais pedido</em></article>
+      <article class="card" data-cursor="Arraste"><span class="n">04</span><h3>Spa facial</h3><p>Limpeza, esfoliação, vapor e máscara hidratante. Cerca de 40 minutos.</p><div class="pr"><small>R$</small><b>80</b></div></article>
+      <article class="card" data-cursor="Arraste"><span class="n">05</span><h3>Pezinho e acabamento</h3><p>Manutenção entre um corte e outro, para o desenho não perder a linha.</p><div class="pr"><small>R$</small><b>30</b></div></article>
+      <a class="card end mag" href="#agendar" data-cursor="Agendar"><span>Escolheu?</span><h3>Agende agora</h3><i>→</i></a>
+    </div>
+    <div class="serv-prog"><span id="sprog"></span></div>
+  </div>
+</section>
+
+<!-- 5. MARQUEE -->
+<section class="marq" aria-hidden="true">
+  <div class="mrow"><div class="mt"><span>Corte</span><span>Barba</span><span>Navalha</span><span>Spa</span><span>Estilo</span><span>Corte</span><span>Barba</span><span>Navalha</span><span>Spa</span><span>Estilo</span></div></div>
+  <div class="mrow alt"><div class="mt"><span>Sem pressa</span><span>Hora marcada</span><span>Café na casa</span><span>Sem pressa</span><span>Hora marcada</span><span>Café na casa</span></div></div>
+</section>
+
+<!-- 6. GALERIA -->
+<section class="gal" id="cortes">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Galeria</p><h2>Cortes que saem da cadeira</h2></div><p>Passe o mouse sobre as fotos. Cada uma tem o desenho que o barbeiro assina.</p></div>
+    <div class="masonry">
+      <figure class="g g-a" data-cursor="Ver"><div class="gi"><img loading="lazy" src="img/hair.webp" alt="Cabelo penteado para trás com acabamento lateral" width="1400" height="1303"></div><figcaption><b>Pompadour clássico</b><span>Tesoura e pente</span></figcaption></figure>
+      <figure class="g g-b" data-cursor="Ver"><div class="gi"><img loading="lazy" src="img/beard.webp" alt="Degradê da barba perto da orelha" width="1288" height="1008"></div><figcaption><b>Degradê de barba</b><span>Navalha e máquina</span></figcaption></figure>
+      <figure class="g g-c" data-cursor="Ver"><div class="gi"><img loading="lazy" src="img/face.webp" alt="Perfil de barba cheia desenhada" width="800" height="1000"></div><figcaption><b>Barba cheia</b><span>Desenho e hidratação</span></figcaption></figure>
+      <figure class="g g-d" data-cursor="Ver"><div class="gi"><img loading="lazy" src="img/barber.webp" alt="Barbeiro de gravata cortando cabelo na tesoura" width="720" height="820"></div><figcaption><b>Corte social</b><span>Tesoura</span></figcaption></figure>
+      <figure class="g g-e" data-cursor="Ver"><div class="gi"><img loading="lazy" src="img/tattoo.webp" alt="Pescoço tatuado com acabamento de nuca limpo" width="920" height="780"></div><figcaption><b>Nuca limpa</b><span>Máquina zero</span></figcaption></figure>
+      <figure class="g g-f" data-cursor="Ver"><div class="gi"><img loading="lazy" src="img/hands.webp" alt="Navalha e mão de luva em close" width="1280" height="1080"></div><figcaption><b>Linha da barba</b><span>Navalha</span></figcaption></figure>
+      <figure class="g g-g" data-cursor="Ver"><div class="gi"><img loading="lazy" src="img/chair.webp" alt="Cadeira de barbeiro com capa listrada" width="880" height="968"></div><figcaption><b>Sua vez</b><span>Cadeira e capa</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. EQUIPE -->
+<section class="team" id="equipe">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Equipe</p><h2>Quem segura a navalha</h2></div><p>Quatro barbeiros, quatro assinaturas. Você escolhe no agendamento.</p></div>
+    <div class="tgrid">
+      <article class="t" data-cursor="Conhecer"><div class="ti"><img loading="lazy" src="img/team-1.webp" alt="Rafa Cass, barbeiro, de braços cruzados com avental" width="900" height="1117"></div><div class="tb"><span>Sócio fundador</span><h3>Rafa Cass</h3><p>Barba cheia e desenho. 12 anos de cadeira.</p></div></article>
+      <article class="t" data-cursor="Conhecer"><div class="ti"><img loading="lazy" src="img/team-4.webp" alt="Teca Alves, barbeira, segurando tesoura e pente" width="900" height="1117"></div><div class="tb"><span>Corte clássico</span><h3>Teca Alves</h3><p>Tesoura, social e pompadour.</p></div></article>
+      <article class="t" data-cursor="Conhecer"><div class="ti"><img loading="lazy" src="img/team-3.webp" alt="Duda Reis, barbeiro grisalho com navalha" width="900" height="1117"></div><div class="tb"><span>Navalha e spa</span><h3>Duda Reis</h3><p>Toalha quente e cuidado facial.</p></div></article>
+      <article class="t" data-cursor="Conhecer"><div class="ti"><img loading="lazy" src="img/team-2.webp" alt="Biel Nunes, barbeiro tatuado com máquina de corte" width="900" height="1117"></div><div class="tb"><span>Degradê e fade</span><h3>Biel Nunes</h3><p>Máquina zero e acabamento limpo.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. NÚMEROS + UNIDADE -->
+<section class="place" id="unidade">
+  <div class="wrap pgrid">
+    <div class="pl">
+      <p class="eyebrow">Unidade</p>
+      <h2>Venha conhecer a casa</h2>
+      <div class="pinfo">
+        <div><small>Endereço</small><p>Rua Augusta, 842, Centro</p></div>
+        <div><small>Horário</small><p>Terça a sábado, das 10h às 20h</p></div>
+        <div><small>Por conta da casa</small><p>Café, água e cerveja gelada para quem espera</p></div>
+      </div>
+      <div class="stats">
+        <div><b data-n="12">0</b><small>anos de casa</small></div>
+        <div><b data-n="18">0</b><small>barbeiros</small></div>
+        <div><b data-n="30" data-s="mil">0</b><small>cortes feitos</small></div>
+      </div>
+    </div>
+    <div class="pr-photo" data-cursor="Ver"><img loading="lazy" src="img/shop.webp" alt="Interior da barbearia com espelho e cadeira" width="1200" height="1631"></div>
+  </div>
+</section>
+
+<!-- 9. AGENDAMENTO -->
+<section class="book-sec" id="agendar">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Agendamento</p><h2>Seu horário em quatro passos</h2></div><p>Sem cadastro e sem ligação. Você recebe a confirmação no WhatsApp.</p></div>
+    <div class="bk" id="bk">
+      <ol class="bk-steps" id="bkSteps">
+        <li class="on"><b>01</b>Serviço</li><li><b>02</b>Barbeiro</li><li><b>03</b>Horário</li><li><b>04</b>Dados</li>
+      </ol>
+      <div class="bk-bar"><span id="bkBar"></span></div>
+      <div class="bk-body">
+        <div class="bk-panel on" data-p="0">
+          <div class="opts" data-key="svc">
+            <button type="button" data-v="Corte" data-pr="60"><b>Corte</b><span>40 min</span><i>R$ 60</i></button>
+            <button type="button" data-v="Barba na navalha" data-pr="50"><b>Barba na navalha</b><span>30 min</span><i>R$ 50</i></button>
+            <button type="button" data-v="Corte e barba" data-pr="100"><b>Corte e barba</b><span>1 h</span><i>R$ 100</i></button>
+            <button type="button" data-v="Spa facial" data-pr="80"><b>Spa facial</b><span>40 min</span><i>R$ 80</i></button>
+          </div>
+        </div>
+        <div class="bk-panel" data-p="1">
+          <div class="opts four" data-key="bar">
+            <button type="button" data-v="Rafa Cass"><b>Rafa Cass</b><span>Barba cheia</span></button>
+            <button type="button" data-v="Teca Alves"><b>Teca Alves</b><span>Corte clássico</span></button>
+            <button type="button" data-v="Duda Reis"><b>Duda Reis</b><span>Navalha e spa</span></button>
+            <button type="button" data-v="Biel Nunes"><b>Biel Nunes</b><span>Degradê</span></button>
+          </div>
+        </div>
+        <div class="bk-panel" data-p="2">
+          <p class="lbl">Dia</p>
+          <div class="days" id="days"></div>
+          <p class="lbl">Horário</p>
+          <div class="times" id="times"></div>
+        </div>
+        <div class="bk-panel" data-p="3">
+          <form id="bkForm" class="bk-form" novalidate>
+            <label>Nome<input id="fName" required autocomplete="name" placeholder="Como te chamamos"></label>
+            <label>WhatsApp<input id="fTel" required type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000 0000"></label>
+            <p class="err" id="bkErr" role="alert"></p>
+          </form>
+        </div>
+        <div class="bk-panel done" data-p="4">
+          <p class="eyebrow">Confirmado</p>
+          <h3 id="doneT">Tudo certo.</h3>
+          <p id="doneP"></p>
+        </div>
+      </div>
+      <div class="bk-foot" id="bkFoot">
+        <div class="sum" id="sum"><small>Resumo</small><span id="sumT">Escolha um serviço para começar</span></div>
+        <div class="bk-nav"><button type="button" class="back" id="bkBack">Voltar</button><button type="button" class="big mag" id="bkNext" data-cursor="Seguir" disabled>Continuar <i>→</i></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="frow">
+      <p>Rua Augusta, 842, Centro<br>Terça a sábado, 10h às 20h</p>
+      <p><a href="#agendar" data-cursor="Agendar">Agendar</a><a href="#servicos" data-cursor="Ver">Serviços</a><a href="#equipe" data-cursor="Ver">Equipe</a><a href="#" data-cursor="Instagram">Instagram</a></p>
+      <p class="fsmall">© 2026 CASS Barbearia.<br>Projeto de demonstração.</p>
+    </div>
+    <div class="fbig" aria-hidden="true"><span>CASS</span></div>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="webgl.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+[
+ {
+  "id": 0,
+  "linha": "Top",
+  "cor": "Vermelho Apache",
+  "preco": 39.99,
+  "img": "img/chinelos/00.webp",
+  "h": "chinelo-havaianas-top-4000029-1440",
+  "w": 877,
+  "ht": 1100
+ },
+ {
+  "id": 1,
+  "linha": "Top",
+  "cor": "Vermelho Rubi",
+  "preco": 29.99,
+  "img": "img/chinelos/01.webp",
+  "h": "chinelo-havaianas-top-4000029-2090",
+  "w": 851,
+  "ht": 1069
+ },
+ {
+  "id": 2,
+  "linha": "Top",
+  "cor": "Cinza Aço",
+  "preco": 29.99,
+  "img": "img/chinelos/02.webp",
+  "h": "chinelo-havaianas-top-4000029-5178",
+  "w": 898,
+  "ht": 1100
+ },
+ {
+  "id": 3,
+  "linha": "Top",
+  "cor": "Rosa Ballet",
+  "preco": 29.99,
+  "img": "img/chinelos/03.webp",
+  "h": "chinelo-havaianas-top-4000029-0076",
+  "w": 840,
+  "ht": 1047
+ },
+ {
+  "id": 4,
+  "linha": "Top",
+  "cor": "Rose Gold",
+  "preco": 39.99,
+  "img": "img/chinelos/04.webp",
+  "h": "chinelo-havaianas-top-4000029-3581",
+  "w": 845,
+  "ht": 1050
+ },
+ {
+  "id": 5,
+  "linha": "Top",
+  "cor": "Verde Pátria",
+  "preco": 29.99,
+  "img": "img/chinelos/05.webp",
+  "h": "chinelo-havaianas-top-4000029-2703",
+  "w": 843,
+  "ht": 1057
+ },
+ {
+  "id": 6,
+  "linha": "Top",
+  "cor": "Rosa Flux",
+  "preco": 29.99,
+  "img": "img/chinelos/06.webp",
+  "h": "chinelo-havaianas-top-4000029-5784",
+  "w": 863,
+  "ht": 1068
+ },
+ {
+  "id": 7,
+  "linha": "Top",
+  "cor": "Azul Naval",
+  "preco": 29.99,
+  "img": "img/chinelos/07.webp",
+  "h": "chinelo-havaianas-top-4000029-2711",
+  "w": 857,
+  "ht": 1062
+ },
+ {
+  "id": 8,
+  "linha": "Top",
+  "cor": "Amarelo Pop",
+  "preco": 39.99,
+  "img": "img/chinelos/08.webp",
+  "h": "chinelo-havaianas-top-4000029-1740",
+  "w": 844,
+  "ht": 1062
+ },
+ {
+  "id": 9,
+  "linha": "Top",
+  "cor": "Turquesa",
+  "preco": 39.99,
+  "img": "img/chinelos/09.webp",
+  "h": "chinelo-havaianas-top-4000029-0212",
+  "w": 844,
+  "ht": 1066
+ },
+ {
+  "id": 10,
+  "linha": "Top",
+  "cor": "Azul Marinho",
+  "preco": 29.99,
+  "img": "img/chinelos/10.webp",
+  "h": "chinelo-havaianas-top-4000029-0555",
+  "w": 838,
+  "ht": 1048
+ },
+ {
+  "id": 11,
+  "linha": "Top",
+  "cor": "Preto",
+  "preco": 29.99,
+  "img": "img/chinelos/11.webp",
+  "h": "chinelo-havaianas-top-4000029-0090",
+  "w": 848,
+  "ht": 1051
+ },
+ {
+  "id": 12,
+  "linha": "Top",
+  "cor": "Branco",
+  "preco": 29.99,
+  "img": "img/chinelos/12.webp",
+  "h": "chinelo-havaianas-top-4000029-0001",
+  "w": 844,
+  "ht": 1058
+ },
+ {
+  "id": 13,
+  "linha": "Slim",
+  "cor": "Brisa Lilás",
+  "preco": 39.99,
+  "img": "img/chinelos/13.webp",
+  "h": "chinelo-havaianas-slim-4000030-5020",
+  "w": 857,
+  "ht": 1073
+ },
+ {
+  "id": 14,
+  "linha": "Slim",
+  "cor": "Ferrugem",
+  "preco": 39.99,
+  "img": "img/chinelos/14.webp",
+  "h": "chinelo-havaianas-slim-4000030-9385",
+  "w": 848,
+  "ht": 1061
+ },
+ {
+  "id": 15,
+  "linha": "Slim",
+  "cor": "Bronze",
+  "preco": 39.99,
+  "img": "img/chinelos/15.webp",
+  "h": "chinelo-havaianas-slim-4000030-1856",
+  "w": 842,
+  "ht": 1058
+ },
+ {
+  "id": 16,
+  "linha": "Slim",
+  "cor": "Verde Matcha",
+  "preco": 39.99,
+  "img": "img/chinelos/16.webp",
+  "h": "chinelo-havaianas-slim-4000030-9307",
+  "w": 848,
+  "ht": 1076
+ },
+ {
+  "id": 18,
+  "linha": "Slim",
+  "cor": "Rosa Flux",
+  "preco": 49.99,
+  "img": "img/chinelos/18.webp",
+  "h": "chinelo-havaianas-slim-4000030_6002",
+  "w": 864,
+  "ht": 1100
+ },
+ {
+  "id": 21,
+  "linha": "Brasil",
+  "cor": "Rosa Flux",
+  "preco": 59.99,
+  "img": "img/chinelos/21.webp",
+  "h": "chinelo-havaianas-brasil-4000032-6002",
+  "w": 870,
+  "ht": 1100
+ },
+ {
+  "id": 22,
+  "linha": "Brasil",
+  "cor": "Preto",
+  "preco": 59.99,
+  "img": "img/chinelos/22.webp",
+  "h": "chinelo-havaianas-brasil-4000032-0090",
+  "w": 832,
+  "ht": 1059
+ },
+ {
+  "id": 23,
+  "linha": "Brasil",
+  "cor": "Branco",
+  "preco": 59.99,
+  "img": "img/chinelos/23.webp",
+  "h": "chinelo-havaianas-brasil-4000032-0001",
+  "w": 846,
+  "ht": 1073
+ },
+ {
+  "id": 24,
+  "linha": "Brasil",
+  "cor": "Azul Escuro",
+  "preco": 59.99,
+  "img": "img/chinelos/24.webp",
+  "h": "chinelo-havaianas-brasil-4000032-2711",
+  "w": 841,
+  "ht": 1061
+ },
+ {
+  "id": 25,
+  "linha": "Brasil",
+  "cor": "Marinho",
+  "preco": 59.99,
+  "img": "img/chinelos/25.webp",
+  "h": "chinelo-havaianas-brasil-4000032-0555",
+  "w": 845,
+  "ht": 1058
+ },
+ {
+  "id": 26,
+  "linha": "Estampadas",
+  "cor": "Tropical Vermelho",
+  "preco": 71.99,
+  "img": "img/chinelos/e26.webp",
+  "h": "chinelo-havaianas-slim-tropical-4122111_1184",
+  "w": 860,
+  "ht": 1100
+ },
+ {
+  "id": 27,
+  "linha": "Estampadas",
+  "cor": "Margaridas",
+  "preco": 79.99,
+  "img": "img/chinelos/e27.webp",
+  "h": "chinelo-havaianas-slim-tropical-4122111_9256",
+  "w": 864,
+  "ht": 1100
+ },
+ {
+  "id": 28,
+  "linha": "Estampadas",
+  "cor": "Tropical Laranja",
+  "preco": 53.99,
+  "img": "img/chinelos/e28.webp",
+  "h": "chinelo-havaianas-slim-tropical-4122111-9260",
+  "w": 845,
+  "ht": 1072
+ },
+ {
+  "id": 29,
+  "linha": "Estampadas",
+  "cor": "Zebra",
+  "preco": 53.99,
+  "img": "img/chinelos/e29.webp",
+  "h": "chinelo-havaianas-slim-animals-4103352_1112",
+  "w": 869,
+  "ht": 1100
+ },
+ {
+  "id": 30,
+  "linha": "Estampadas",
+  "cor": "Onça",
+  "preco": 47.99,
+  "img": "img/chinelos/e30.webp",
+  "h": "chinelo-havaianas-slim-animals-4103352-6516",
+  "w": 849,
+  "ht": 1071
+ },
+ {
+  "id": 31,
+  "linha": "Estampadas",
+  "cor": "Náutico Listrado",
+  "preco": 51.99,
+  "img": "img/chinelos/e31.webp",
+  "h": "chinelo-havaianas-slim-nautical-4137125-8430",
+  "w": 776,
+  "ht": 984
+ },
+ {
+  "id": 32,
+  "linha": "Estampadas",
+  "cor": "Tucano e Onça",
+  "preco": 45.49,
+  "img": "img/chinelos/e32.webp",
+  "h": "chinelo-havaianas-slim-summer-bliss-4149813-4622",
+  "w": 840,
+  "ht": 1068
+ },
+ {
+  "id": 33,
+  "linha": "Estampadas",
+  "cor": "Flores Azul",
+  "preco": 51.99,
+  "img": "img/chinelos/e33.webp",
+  "h": "chinelo-havaianas-slim-summer-bliss-4149813_3504",
+  "w": 867,
+  "ht": 1100
+ },
+ {
+  "id": 34,
+  "linha": "Estampadas",
+  "cor": "Aloha Branco",
+  "preco": 54.99,
+  "img": "img/chinelos/e34.webp",
+  "h": "chinelo-havaianas-aloha-4111355_9252",
+  "w": 864,
+  "ht": 1100
+ },
+ {
+  "id": 35,
+  "linha": "Estampadas",
+  "cor": "Aloha Palmeiras",
+  "preco": 54.99,
+  "img": "img/chinelos/e35.webp",
+  "h": "chinelo-havaianas-aloha-4111355_1275",
+  "w": 861,
+  "ht": 1100
+ },
+ {
+  "id": 36,
+  "linha": "Estampadas",
+  "cor": "Náutico Breeze",
+  "preco": 62.99,
+  "img": "img/chinelos/e36.webp",
+  "h": "chinelo-havianas-top-nautical-breeze-4150522_0555",
+  "w": 881,
+  "ht": 1100
+ },
+ {
+  "id": 37,
+  "linha": "Estampadas",
+  "cor": "Gatinhos",
+  "preco": 59.99,
+  "img": "img/chinelos/e37.webp",
+  "h": "chinelo-havaianas-slim-pets-4132567_3190",
+  "w": 863,
+  "ht": 1100
+ },
+ {
+  "id": 38,
+  "linha": "Estampadas",
+  "cor": "Pastel Tie Dye",
+  "preco": 48.99,
+  "img": "img/chinelos/e38.webp",
+  "h": "chinelo-havaianas-top-fashion-4137258_5559",
+  "w": 881,
+  "ht": 1100
+ },
+ {
+  "id": 39,
+  "linha": "Estampadas",
+  "cor": "Pôr do Sol",
+  "preco": 51.99,
+  "img": "img/chinelos/e39.webp",
+  "h": "chinelo-havaianas-top-surfer-i-4149971_7345",
+  "w": 869,
+  "ht": 1100
+ },
+ {
+  "id": 40,
+  "linha": "Estampadas",
+  "cor": "Orgânico Floral",
+  "preco": 47.99,
+  "img": "img/chinelos/e40.webp",
+  "h": "chinelo-havaianas-slim-organic-4132823_2718",
+  "w": 864,
+  "ht": 1100
+ }
+]

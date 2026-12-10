@@ -1,0 +1,26 @@
+import { chromium } from 'playwright';
+const [,, w='390', h='844', tag='m'] = process.argv;
+const b = await chromium.launch({ channel:'chrome' });
+const ctx = await b.newContext({ viewport:{ width:+w, height:+h }, deviceScaleFactor:2, hasTouch:true, isMobile:+w<700 });
+const p = await ctx.newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://127.0.0.1:5174/gelada/',{waitUntil:'networkidle'});
+const sh = n => p.screenshot({path:`out/gel-${tag}-${n}.png`});
+await p.waitForTimeout(500); await sh('0-splash');
+await p.waitForTimeout(3600); await sh('1-quente');
+const r = await p.locator('#app').boundingBox();
+async function zig(y0,y1,n){ await p.mouse.move(r.x+r.width*.1,y0); await p.mouse.down(); for(let i=0;i<n;i++){ await p.mouse.move(r.x+r.width*(i%2?.9:.1), y0+(y1-y0)*i/n, {steps:6}); } await p.mouse.up(); }
+await zig(r.y+r.height*.3, r.y+r.height*.5, 4); await p.waitForTimeout(500); await sh('2-limpando-a');
+await zig(r.y+r.height*.5, r.y+r.height*.8, 8); await p.waitForTimeout(500); await sh('3-limpando-b');
+await zig(r.y+r.height*.08, r.y+r.height*.35, 8); await zig(r.y+r.height*.7, r.y+r.height*.95, 8);
+await p.waitForTimeout(900); await sh('4-esfriando'); await p.waitForTimeout(2200); await sh('5-abrir');
+console.log('fase', await p.evaluate(()=>document.querySelector('#app').dataset.fase), 'temp', await p.textContent('#temp-n'));
+await p.click('#bottle'); await p.waitForTimeout(350); await sh('6-abrindo'); await p.waitForTimeout(1500); await sh('7-servindo'); await p.waitForTimeout(2600); await sh('8-cheio');
+console.log('fase', await p.evaluate(()=>document.querySelector('#app').dataset.fase));
+const g = await p.locator('#glass').boundingBox();
+await p.mouse.move(g.x+g.width/2, g.y+g.height/2); await p.mouse.down(); await p.waitForTimeout(1000); await sh('9-bebendo'); await p.waitForTimeout(1800); await sh('10-fim');
+await p.mouse.up();
+console.log('fase', await p.evaluate(()=>document.querySelector('#app').dataset.fase));
+await p.click('#again'); await p.waitForTimeout(700); await sh('11-reinicio');
+console.log('fase', await p.evaluate(()=>document.querySelector('#app').dataset.fase), 'erros', JSON.stringify(errs));
+await b.close();

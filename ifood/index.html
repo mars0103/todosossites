@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>iFood Mercado 3D | Conceito não oficial</title>
+<meta name="description" content="Conceito não oficial de mercado 3D em primeira pessoa com identidade inspirada no iFood. Projeto de demonstração. iFood é marca de seus titulares.">
+<meta name="theme-color" content="#EA1D2C">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+
+<!-- ============ Cena 3D do mercado ============ -->
+<canvas id="gl" aria-label="Mercado 3D em primeira pessoa" tabindex="0"></canvas>
+
+<!-- ============ Header glass (dentro do mercado) ============ -->
+<header id="hdr">
+  <div class="logo-wrap">
+    <img class="logo-img" src="img/logo-ifood-branco.svg" alt="iFood, conceito" width="84" height="44">
+    <span class="tag-concept">conceito</span>
+  </div>
+  <div class="addr" title="Endereço fictício">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+    <span class="addr-txt">Av. dos Autonomistas, 1496</span>
+  </div>
+  <div class="hdr-right">
+    <div class="lang" role="group" aria-label="Idioma">
+      <button data-lang="pt" class="on" aria-pressed="true">PT</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+      <button data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <button id="muteBtn" class="icon-btn" aria-label="Silenciar" title="Som">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="w-off" d="m16 9 5 6M21 9l-5 6"/></svg>
+    </button>
+    <button id="cartBtn" class="cart-btn" aria-label="Abrir sacola">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span id="cartTotal" class="tot">R$ 0,00</span>
+      <span id="cartCount" class="cnt">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HUD ============ -->
+<div id="hud" hidden>
+  <div id="reticle" aria-hidden="true"><i></i></div>
+  <div id="tip" role="status" aria-live="polite">
+    <div class="tip-name"></div>
+    <div class="tip-meta"><span class="tip-weight"></span><span class="tip-price"></span></div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <aside id="mission" aria-label="Missão">
+    <div class="m-k" data-i18n="mission">Missão</div>
+    <div class="m-t" data-i18n="missionTitle">Encontre 3 ofertas</div>
+    <div class="m-dots"><i></i><i></i><i></i></div>
+    <div class="m-h" data-i18n="missionHint">Procure a etiqueta OFERTA nas prateleiras.</div>
+  </aside>
+
+  <div id="hint"><span id="hintTxt"></span></div>
+  <canvas id="minimap" width="252" height="324" aria-label="Minimapa"></canvas>
+  <div id="joy" aria-hidden="true"><i></i></div>
+</div>
+
+<div id="lockhint" hidden data-i18n="lockHint">Clique na cena para travar o mouse. Esc solta.</div>
+<div id="foot"><span data-i18n="disclaimer">Conceito não oficial, projeto de demonstração. iFood é marca de seus titulares.</span> · <button class="credits-link" type="button" data-i18n="credits">Créditos</button></div>
+
+<!-- ============ Sacola (painel lateral) ============ -->
+<div id="scrim"></div>
+<aside id="cartPanel" aria-label="Sacola" aria-hidden="true">
+  <div class="cp-head">
+    <h2 data-i18n="cartTitle">Sua sacola</h2>
+    <button id="cartClose" class="icon-btn" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="cpInfo" class="cp-info"></div>
+  <div id="cartList" class="cp-list"></div>
+  <div class="cp-foot">
+    <div class="cp-total"><span data-i18n="total">Total</span><strong id="cpTotal">R$ 0,00</strong></div>
+    <button id="checkoutBtn" class="btn-primary" data-i18n="checkout">Fazer pedido</button>
+    <p class="cp-note"><span data-i18n="disclaimer">Conceito não oficial, projeto de demonstração. iFood é marca de seus titulares.</span> <button class="credits-link dark" type="button" data-i18n="credits">Créditos</button></p>
+  </div>
+</aside>
+
+<!-- ============ Modal de resumo ============ -->
+<div id="modal" aria-hidden="true">
+  <div class="md-card" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+    <div id="mdBody"></div>
+  </div>
+</div>
+
+<!-- ============ Tela inicial estilo app ============ -->
+<section id="home" aria-label="Início">
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <header class="h-top">
+    <button class="h-addr" type="button" aria-label="Endereço de entrega">
+      <span class="h-pin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
+      <span class="h-addr-t"><small data-i18n="deliverTo">Entregar em</small><b>Av. dos Autonomistas, 1496</b></span>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="h-right">
+      <div class="lang" role="group" aria-label="Idioma">
+        <button data-lang="pt" class="on" aria-pressed="true">PT</button>
+        <button data-lang="en" aria-pressed="false">EN</button>
+        <button data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button class="bell" type="button" aria-label="Notificações">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+        <i></i>
+      </button>
+    </div>
+  </header>
+
+  <nav class="h-tabs" aria-label="Categorias">
+    <span class="tab on" data-i18n="tabHome">Início</span>
+    <span class="tab off" aria-disabled="true" data-i18n="tabRest">Restaurantes</span>
+    <button class="tab go" id="tabMarket" type="button" data-i18n="tabMarket">Mercados</button>
+    <span class="tab off" aria-disabled="true" data-i18n="tabDrinks">Bebidas</span>
+    <span class="tab off" aria-disabled="true" data-i18n="tabPharm">Farmácias</span>
+  </nav>
+
+  <main class="h-main">
+    <div class="h-hero">
+      <div class="stage"><canvas id="homeGl" aria-label="Logo 3D flutuando"></canvas></div>
+      <h1 data-i18n="heroTitle">Pede iFood já</h1>
+      <p data-i18n="tagline">Pede mercado com cupom de até R$ 30 e recebe em casa.</p>
+    </div>
+
+    <div class="h-side">
+      <button id="goMarket" class="card market" type="button" disabled>
+        <span class="bubble"></span>
+        <svg class="ill" viewBox="0 0 180 150" aria-hidden="true">
+          <ellipse cx="92" cy="138" rx="62" ry="8" fill="rgba(120,10,20,.18)"/>
+          <g class="cart-ill">
+            <path d="M14 20h22l8 18" fill="none" stroke="#B8101E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M38 36h118l-14 56a10 10 0 0 1-10 8H64a10 10 0 0 1-10-8z" fill="#EA1D2C"/>
+            <path d="M44 52h106l-5 20H49z" fill="#ff5b68" opacity=".55"/>
+            <circle cx="72" cy="122" r="12" fill="#3E3E3E"/><circle cx="72" cy="122" r="5" fill="#fff"/>
+            <circle cx="132" cy="122" r="12" fill="#3E3E3E"/><circle cx="132" cy="122" r="5" fill="#fff"/>
+            <g class="goods">
+              <path d="M62 36c0-14 10-20 20-20s20 6 20 20z" fill="#FFC83D"/>
+              <circle cx="116" cy="26" r="15" fill="#4CB85A"/><path d="M116 11c2-7 8-8 10-6-1 6-5 9-10 6z" fill="#2f8e3c"/>
+              <rect x="128" y="8" width="20" height="28" rx="6" fill="#fff"/><rect x="128" y="18" width="20" height="9" fill="#EA1D2C"/>
+              <circle cx="92" cy="28" r="5" fill="#fff"/><circle cx="82" cy="30" r="2.6" fill="#B8101E"/>
+            </g>
+            <circle cx="82" cy="70" r="4" fill="#fff"/><circle cx="96" cy="70" r="4" fill="#fff"/>
+            <path d="M84 80q6 7 12 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="m-body">
+          <b class="m-name" data-i18n="marketName">Mercado</b>
+          <span class="m-sub" data-i18n="marketSub">Cupom de até R$ 30</span>
+          <span class="m-cta"><span id="goTxt" data-i18n="preparing">Preparando o mercado</span><em id="goPct">0%</em></span>
+        </span>
+        <span class="m-prog"><i id="goFill"></i></span>
+      </button>
+
+      <div class="mini-cards" aria-label="Em breve">
+        <div class="card mini off" aria-disabled="true">
+          <svg viewBox="0 0 64 64" class="ill2"><ellipse cx="32" cy="22" rx="22" ry="12" fill="#FFC83D"/><rect x="10" y="26" width="44" height="7" rx="3.5" fill="#4CB85A"/><rect x="10" y="33" width="44" height="8" rx="4" fill="#8a4b2a"/><path d="M10 44h44a0 0 0 0 1 0 0 8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#FFC83D"/></svg>
+          <b data-i18n="rest">Restaurantes</b><span class="soon" data-i18n="soon">Em breve</span>
+        </div>
+        <div class="card mini off" aria-disabled="true">
+          <svg viewBox="0 0 64 64" class="ill2"><rect x="8" y="22" width="48" height="30" rx="9" fill="#fff" stroke="#EA1D2C" stroke-width="4"/><path d="M32 29v16M24 37h16" stroke="#EA1D2C" stroke-width="6" stroke-linecap="round"/><path d="M20 22v-5a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v5" fill="none" stroke="#EA1D2C" stroke-width="4"/></svg>
+          <b data-i18n="pharm">Farmácia</b><span class="soon" data-i18n="soon">Em breve</span>
+        </div>
+        <div class="card mini off" aria-disabled="true">
+          <svg viewBox="0 0 64 64" class="ill2"><ellipse cx="32" cy="42" rx="14" ry="11" fill="#b8722e"/><circle cx="14" cy="28" r="6" fill="#b8722e"/><circle cx="25" cy="18" r="6" fill="#b8722e"/><circle cx="39" cy="18" r="6" fill="#b8722e"/><circle cx="50" cy="28" r="6" fill="#b8722e"/></svg>
+          <b data-i18n="pet">Pet</b><span class="soon" data-i18n="soon">Em breve</span>
+        </div>
+        <div class="card mini off" aria-disabled="true">
+          <svg viewBox="0 0 64 64" class="ill2"><path d="M18 12h28l-4 40a6 6 0 0 1-6 5H28a6 6 0 0 1-6-5z" fill="#fff" stroke="#EA1D2C" stroke-width="4" stroke-linejoin="round"/><path d="M21 28h22l-1.6 22a4 4 0 0 1-4 3.6H26.6a4 4 0 0 1-4-3.6z" fill="#EA1D2C"/><path d="M36 6l-4 18" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/></svg>
+          <b data-i18n="drinks">Bebidas</b><span class="soon" data-i18n="soon">Em breve</span>
+        </div>
+      </div>
+
+      <div class="promo">
+        <span class="notch l"></span><span class="notch r"></span>
+        <div class="promo-t"><b data-i18n="promoTitle">Mercados com cupom de até R$30</b><span data-i18n="promoSub">Use PEDE30 no seu pedido e ganhe entrega rápida.</span></div>
+        <div class="promo-code">PEDE30</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="h-foot"><span data-i18n="disclaimer">Conceito não oficial, projeto de demonstração. iFood é marca de seus titulares.</span> · <button class="credits-link" type="button" data-i18n="credits">Créditos</button></footer>
+</section>
+
+<!-- ============ Cortina de transição ============ -->
+<div id="curtain" aria-hidden="true"><img src="img/logo-ifood-branco.svg" alt="" width="360" height="190"></div>
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;padding:12px;background:#fff;color:#000">Este conceito 3D precisa de JavaScript e WebGL.</p></noscript>
+
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

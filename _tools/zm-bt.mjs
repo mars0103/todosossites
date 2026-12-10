@@ -1,0 +1,11 @@
+import { open } from './zm-lib.mjs';
+const [w, h, pre] = process.argv[2] === 'm' ? [390, 844, 'm'] : [1440, 900, 'd'];
+const { b, p, errs } = await open({ w, h, mobile: pre === 'm' });
+await p.evaluate(() => { __zm.S.stripsIn = true; __zm.go('build', { instant: true }); });
+await p.waitForTimeout(1500);
+await p.evaluate(() => { const st = __zm.stage, f = (a, i) => a.find(x => x.id === i); st.pot.layers.clearAll();
+  st.instantPour('sauce', { id: 'chamoy', cor: '#B3231B', op: .82 }, 2); st.instantPour('sauce', { id: 'condensado', cor: '#FFF1CC', op: .9 }, 1); st.instantPour('powder', { id: 'tajin', cor: '#D8421E', cor2: '#7FA52C' }, 3); st.invalidate(); });
+await p.waitForTimeout(800);
+await p.screenshot({ path: `out/zm-bisnaga-estado-${pre}.png` });
+console.log([...new Set(errs)].slice(0, 5).join('\n').slice(0, 800) || 'sem erros');
+await b.close();

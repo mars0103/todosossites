@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport:{ width:1440, height:900 } });
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://127.0.0.1:5174/oakberry/',{waitUntil:'networkidle'});
+await p.evaluate(()=>{document.querySelector('#builder').hidden=false;});
+await p.click('#m-go').catch(()=>{});
+await p.waitForTimeout(5000);
+await p.click('.ing[data-id=banana]',{force:true}); await p.waitForTimeout(1500);
+console.log(await p.evaluate(()=>{const g=id=>{const e=document.querySelector(id); if(!e) return null; const r=e.getBoundingClientRect(); const c=getComputedStyle(e); return {x:r.x|0,y:r.y|0,w:r.width|0,h:r.height|0,tr:e.style.transform,bg:c.backgroundImage.slice(0,60), op:c.opacity}}; return JSON.stringify({fill:g('#cup-fill'),surf:g('#cup-surf'),bands:g('#cup-bands'),inn:g('.cup-in'),seg:g('.seg'),bowl:g('#b-bowl')},null,1)}));
+console.log(errs);
+await b.close();

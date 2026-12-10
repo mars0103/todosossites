@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Miguel Vaz – Conheça todos os meus livros</title>
+<meta name="description" content="Livraria do escritor Miguel Vaz: o lançamento Conversa de Doido, a Coleção Pensar e os romances. Redesign conceito, sem vínculo oficial.">
+<meta name="theme-color" content="#f3ecdd">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/HankenGrotesk-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header id="hdr" class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#/" aria-label="Miguel Vaz, página inicial"><img src="img/assinatura.webp" width="1171" height="449" alt="Miguel Vaz"></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#/loja" data-nav="loja">Loja</a>
+      <a href="#/loja/pensar" data-nav="pensar">Coleção Pensar</a>
+      <a href="#/loja/romances" data-nav="romances">Romances</a>
+      <a href="#/sobre" data-nav="sobre">Sobre o autor</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Abrir carrinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div id="view"></div></main>
+
+<footer class="ftr" id="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="ftr-sign">
+        <img src="img/assinatura.webp" width="1171" height="449" alt="Miguel Vaz" loading="lazy">
+        <p>Escritor, compositor, jornalista e auxiliador dessa incrível jornada chamada vida.</p>
+      </div>
+      <div class="ftr-col">
+        <h4>Loja</h4>
+        <a href="#/loja">Todos os livros</a>
+        <a href="#/livro/conversa-de-doido">Conversa de Doido</a>
+        <a href="#/loja/pensar">Coleção Pensar</a>
+        <a href="#/loja/romances">Romances</a>
+      </div>
+      <div class="ftr-col">
+        <h4>Autor</h4>
+        <a href="#/sobre">Sobre Miguel Vaz</a>
+        <a data-store href="https://colecaopensar.com.br/" target="_blank" rel="noopener">Loja oficial ↗</a>
+      </div>
+      <div class="ftr-col">
+        <h4>Contato</h4>
+        <p class="ftr-note">Atendimento e pedidos pela loja oficial em <a data-store href="https://colecaopensar.com.br/" target="_blank" rel="noopener">colecaopensar.com.br</a>.</p>
+      </div>
+    </div>
+    <div class="ftr-bot">
+      <span>© 2026 Miguel Vaz</span>
+      <span class="ftr-concept">Redesign conceito, sem vínculo oficial · <button type="button" class="linklike" id="creditsBtn">Créditos</button></span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" data-lenis-prevent>
+  <div class="drawer-head"><h2 id="drawerTitle">Seu carrinho</h2><button class="x" type="button" id="drawerClose" aria-label="Fechar carrinho">×</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="modal" id="credits" role="dialog" aria-modal="true" aria-labelledby="credTitle" aria-hidden="true" hidden>
+  <div class="modal-card" data-lenis-prevent>
+    <button class="x" type="button" id="creditsClose" aria-label="Fechar créditos">×</button>
+    <h2 id="credTitle">Créditos</h2>
+    <p>Este site é um <strong>redesign conceito</strong> da loja do escritor Miguel Vaz, feito para estudo de design e <strong>sem vínculo oficial</strong>. Nenhum pedido é processado aqui e nenhum dado pessoal é coletado.</p>
+    <p>Capas, textos, sinopses, nomes e demais conteúdos dos livros pertencem ao autor <strong>Miguel Vaz</strong> e à editora <strong>Vazante</strong>, e foram reproduzidos apenas a título de demonstração a partir da loja colecaopensar.com.br e do material do lançamento Conversa de Doido.</p>
+    <p>Os botões “Comprar” levam à loja oficial. O preço de Conversa de Doido é um valor conceito, ainda não cadastrado na loja. As capas dos romances são ilustrações tipográficas provisórias.</p>
+    <p class="muted">Tipografia: Fraunces e Hanken Grotesk (SIL Open Font License). Animação: GSAP e Lenis.</p>
+  </div>
+</div>
+
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

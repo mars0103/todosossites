@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const W=+process.argv[2]||1440,H=+process.argv[3]||900;
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=d3d11','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-gpu'] });
+const p = await (await b.newContext({viewport:{width:W,height:H}})).newPage();
+const errs=[]; p.on('requestfailed',r=>errs.push('RF '+r.url()+' '+r.failure()?.errorText)); p.on('response',r=>{if(r.status()>=400)errs.push('HTTP '+r.status()+' '+r.url())}); p.on('pageerror',e=>errs.push('PE '+e.message)); p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.type()+' '+m.text())});
+await p.goto('http://localhost:5174/vonixx/',{waitUntil:'load'});
+await p.waitForTimeout(1500); await p.screenshot({path:`D:/sites/out/vx/s-splash-${W}.png`});
+await p.waitForTimeout(3200);
+console.log(await p.evaluate(()=>JSON.stringify(window.__splash)));
+await p.waitForTimeout(1500); await p.screenshot({path:`D:/sites/out/vx/s-choose-${W}.png`});
+console.log(errs.join('\n'));
+await b.close();

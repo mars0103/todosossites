@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR" data-fs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govinho: atendimento do conceito gov.br fácil</title>
+<meta name="description" content="Conceito independente: o Govinho atende você no balcão e leva ao serviço certo. Não é o portal oficial.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/rawline-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rawline-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/govinho.css">
+<link rel="stylesheet" href="css/scene.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="ribbon" role="note"><span class="ribbon-dot"></span><b>Conceito independente.</b> Não é o portal gov.br oficial.</div>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#/" aria-label="Início">
+      <img src="assets/img/govbr-colorido-b.png" alt="gov.br" width="122" height="44">
+    </a>
+    <div class="tools" role="group" aria-label="Acessibilidade e som">
+      <button class="tool" id="fs-minus" aria-label="Diminuir fonte" title="Diminuir fonte">A−</button>
+      <button class="tool" id="fs-plus" aria-label="Aumentar fonte" title="Aumentar fonte">A+</button>
+      <button class="tool" id="hc" aria-pressed="false" aria-label="Alto contraste" title="Alto contraste"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <button class="tool" id="snd" aria-pressed="false" aria-label="Som (desligado)" title="Som"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on-only" d="M16 9a4 4 0 0 1 0 6M18.5 6.500a8 8 0 0 1 0 11"/><path class="off-only" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+    </div>
+    <div class="auth" id="auth"></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/img/govbr-colorido-b.png" alt="gov.br" width="122" height="44">
+    <p class="foot-legal">Conceito de design independente, sem vínculo oficial com o Governo Federal. Não é o portal gov.br. Os serviços e links levam ao site oficial. Marcas pertencem aos titulares.</p>
+    <p class="foot-small">Conferido em 28/11/2026. Confirme valores e prazos no site oficial. Sem login real e sem coleta de dados. Fonte Rawline (Padrão Digital de Governo).</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="js/data.js"></script>
+<script src="js/search.js"></script>
+<script src="js/art.js"></script>
+<script src="js/govinho.js"></script>
+<script src="js/app.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

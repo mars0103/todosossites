@@ -1,0 +1,31 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel:'chrome', args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const errs=[];
+const wait = (p,ms)=>p.waitForTimeout(ms);
+const sh = (p,n)=>p.screenshot({path:`out/cityarcade-${n}.png`});
+const go = async (p,sel,off=0)=>{ await p.evaluate(([s,o])=>window.scrollTo(0,document.querySelector(s).getBoundingClientRect().top+scrollY+o),[sel,off]); };
+async function mk(w,h,q){
+  const p = await (await b.newContext({ viewport:{ width:w, height:h } })).newPage();
+  p.on('pageerror',e=>errs.push('PE '+String(e).slice(0,300)));
+  p.on('console',m=>{ if(m.type()==='error' && !/ReadPixels/.test(m.text())) errs.push('CE '+m.text().slice(0,300))});
+  await p.goto(`http://localhost:5174/cityarcade/${q?'?q='+q:''}`,{waitUntil:'domcontentloaded'});
+  await p.waitForFunction('window.__ca',{timeout:30000});
+  return p;
+}
+const p = await mk(1440,900,'high');
+await wait(p,8000);
+await go(p,'#feat',-40); await wait(p,4500); await sh(p,'f1-cards');
+const top = await p.evaluate(()=>document.querySelector('#montagem').getBoundingClientRect().top+scrollY);
+await p.evaluate(y=>window.scrollTo(0,y),top); await wait(p,2500);
+await p.evaluate(()=>window.__ca.setExplode(0.5)); await wait(p,3500); await sh(p,'f2-xp50');
+await p.evaluate(()=>window.__ca.setExplode(0.85)); await wait(p,3000);
+await p.evaluate(()=>{window.__ca.hover(null);window.__ca.select('ground')}); await wait(p,5000); await sh(p,'f3-select-ground');
+await p.evaluate(()=>{window.__ca.select(null);window.__ca.hover(null);window.__ca.setExplode(0)});
+await go(p,'#why',-20); await wait(p,4000); await sh(p,'f4-why');
+await p.context().close();
+const m = await mk(390,844,null);
+await wait(m,8000); await sh(m,'f5-m-hero');
+await go(m,'#why',-20); await wait(m,3500); await sh(m,'f6-m-why');
+console.log('hscroll',await m.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]));
+console.log('ERRS',JSON.stringify(errs));
+await b.close();

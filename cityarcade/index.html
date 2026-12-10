@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City Arcade — O Futuro do Morar</title>
+<meta name="description" content="City Arcade: plataforma imobiliária e casas modulares de cápsulas de vidro. Conceito de design, marca fictícia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M4 22V12.5L10 5l4 4.5L18 5l6 7.5V22Z%22 fill=%22none%22 stroke=%22%230b0b0d%22 stroke-width=%222.4%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+</head>
+<body class="is-loading">
+
+<!-- PRELOADER -->
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-top"><span>CITY ARCADE</span><span>FUTURE OF LIVING / 2026</span></div>
+  <div class="pre-count"><span id="preNum">000</span><i>%</i></div>
+  <div class="pre-bot"><span id="preMsg">MONTANDO MÓDULOS</span><div class="pre-line"><b id="preLine"></b></div></div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#home" class="logo" aria-label="City Arcade — início" data-cursor="">
+    <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V12.5L10 5l4 4.5L18 5l6 7.5V22"/><path d="M4 22h20"/></svg>
+  </a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#home" class="on">INÍCIO</a><i></i>
+    <a href="#imoveis">IMÓVEIS</a><i></i>
+    <a href="#configurador">COMPRAR</a><i></i>
+    <a href="#why">ALUGAR</a><i></i>
+    <a href="#faq">AGENTES</a><i></i>
+    <a href="#contact">CONTATO</a>
+  </nav>
+  <div class="nav-r">
+    <button class="nav-search mag" aria-label="Buscar"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 4 4"/></svg></button>
+    <a href="#contact" class="pill-btn mag"><svg viewBox="0 0 20 20" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="7" r="3.2"/><path d="M3.5 17c.8-3.4 3.3-5 6.5-5s5.7 1.6 6.5 5"/></svg>ENTRAR</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <a href="#home">INÍCIO</a><a href="#imoveis">IMÓVEIS</a><a href="#configurador">COMPRAR</a><a href="#why">ALUGAR</a><a href="#faq">AGENTES</a><a href="#contact">CONTATO</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1 class="hero-title" aria-label="City Arcade">
+    <span class="hl l1"><span class="hi">CITY</span></span>
+    <span class="hl l2"><span class="hi">ARCADE</span></span>
+  </h1>
+  <div class="hero-left">
+    <span class="pill-tag">MELHOR IMOBILIÁRIA</span>
+    <p class="mono">ENCONTRE A CASA DOS SONHOS, EXPLORE IMÓVEIS PREMIUM E INVISTA COM CONFIANÇA COM A CITY ARCADE. SEU PARCEIRO NO MERCADO IMOBILIÁRIO MODERNO.</p>
+  </div>
+  <ul class="hero-stats">
+    <li><b data-count="10" data-suffix="K">10K</b><span class="mono">CLIENTES FELIZES</span></li>
+    <li><b data-count="5" data-suffix="K">5K</b><span class="mono">IMÓVEIS VENDIDOS</span></li>
+    <li><b data-count="15" data-suffix="+">15+</b><span class="mono">CIDADES ATENDIDAS</span></li>
+  </ul>
+  <div class="hero-panel" id="heroPanel">
+    <div class="hero-bg"><div class="hero-sun"></div><div class="hero-road"></div></div>
+    <div class="hero-canvas"><canvas id="cHero" aria-label="Casa modular de cápsulas de vidro em 3D interativo" role="img"></canvas></div>
+    <p class="hero-cap mono">O FUTURO DO MORAR<br>COM A CITY ARCADE</p>
+    <div class="hero-hint mono"><i></i>MOVA O MOUSE &mdash; GIRE A CASA</div>
+    <a href="#montagem" class="hero-go mono mag" data-cursor="DESMONTAR">DESMONTAR A CASA <span>&darr;</span></a>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in mono">
+  <span>CASAS MODULARES</span><span>&bull;</span><span>VIDRO TRIPLO</span><span>&bull;</span><span>ENERGIA SOLAR</span><span>&bull;</span><span>MONTAGEM EM 11 DIAS</span><span>&bull;</span><span>ZERO OBRA</span><span>&bull;</span>
+  <span>CASAS MODULARES</span><span>&bull;</span><span>VIDRO TRIPLO</span><span>&bull;</span><span>ENERGIA SOLAR</span><span>&bull;</span><span>MONTAGEM EM 11 DIAS</span><span>&bull;</span><span>ZERO OBRA</span><span>&bull;</span>
+</div></div>
+
+<!-- STATEMENT -->
+<section class="statement" id="statement">
+  <p class="st" id="st">
+    <span class="st-l" style="--ml:0%">UMA PLATAFORMA IMOBILIÁRIA MODERNA,</span>
+    <span class="st-l" style="--ml:14%">A CITY ARCADE REÚNE</span>
+    <span class="st-l" style="--ml:0%">FERRAMENTAS DIGITAIS AVANÇADAS E</span>
+    <span class="st-l" style="--ml:10%">CONFIÁVEL</span>
+    <span class="st-l" style="--ml:26%">EXPERIÊNCIA LOCAL</span>
+  </p>
+</section>
+
+<!-- FEATURES + 3D P&B -->
+<section class="feat" id="feat">
+  <div class="feat-cards">
+    <a class="fc" href="#imoveis" data-az="-0.7" data-cursor="VER">
+      <h3>BUSCA<br>INSTANTÂNEA</h3>
+      <p class="mono">DESCUBRA CASAS E APARTAMENTOS COM POUCOS CLIQUES</p>
+      <svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <a class="fc dark" href="#imoveis" data-az="0.1" data-cursor="VER">
+      <h3>ANÚNCIOS<br>VERIFICADOS</h3>
+      <p class="mono">DADOS 100% VERIFICADOS E ATUALIZADOS</p>
+      <svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <a class="fc" href="#configurador" data-az="0.9" data-cursor="VER">
+      <h3>INVESTIMENTO<br>INTELIGENTE</h3>
+      <p class="mono">RECOMENDAÇÕES PERSONALIZADAS PARA FAZER SEU PATRIMÔNIO CRESCER</p>
+      <svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <a class="fc" href="#contact" data-az="-0.2" data-cursor="VER">
+      <h3>NOVIDADES<br>EM TEMPO REAL</h3>
+      <p class="mono">RECEBA ALERTAS DE NOVOS IMÓVEIS E MUDANÇAS DE PREÇO</p>
+      <svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </div>
+  <div class="feat-3d"><canvas id="cMono" aria-label="Versão monocromática da casa girando" role="img"></canvas><span class="mono feat-tag">P&amp;B / 360&deg;</span></div>
+</section>
+
+<!-- EXPLODED VIEW -->
+<section class="xp" id="montagem">
+  <div class="xp-pin" id="xpPin">
+    <canvas id="cXp" aria-label="Vista desmontável 3D da casa modular" role="img"></canvas>
+    <svg class="xp-lines" id="xpLines" aria-hidden="true"></svg>
+    <div class="xp-hud">
+      <p class="mono kick">03 / VISTA DESMONTÁVEL</p>
+      <h2>DESMONTE<br>A CASA</h2>
+      <p class="mono desc">ROLE PARA SEPARAR AS 6 CAMADAS. PASSE O MOUSE NAS PEÇAS, CLIQUE PARA APROXIMAR, ARRASTE PARA ORBITAR.</p>
+      <div class="xp-read mono"><span id="xpPct">000</span>% EXPLODIDO</div>
+    </div>
+    <ol class="xp-index mono" id="xpIndex"></ol>
+    <div id="xpLabels"></div>
+    <div class="xp-card" id="xpCard" role="status" aria-live="polite"></div>
+    <div class="xp-bar mono">
+      <button id="xpToggle" class="xb">EXPLODE</button>
+      <label class="xr"><span>ASSEMBLE</span><input type="range" id="xpRange" min="0" max="100" value="0" aria-label="Nível de explosão"><span>EXPLODE</span></label>
+      <button id="xpCut" class="xb" aria-pressed="false">PLANTA / CORTE</button>
+      <button id="xpReset" class="xb ghost">&#8634; VISTA</button>
+    </div>
+    <p class="xp-hint mono">ARRASTE &middot; ORBITAR &nbsp;&nbsp; HOVER &middot; DETALHES &nbsp;&nbsp; CLIQUE &middot; APROXIMAR</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-head">
+    <div class="why-img"><div class="why-img-bg"></div><canvas id="cWhy" aria-hidden="true"></canvas></div>
+    <div class="why-t">
+      <h2 class="rv">POR QUE<br>CITY ARCADE?</h2>
+      <a href="#contact" class="pill-btn mag" data-cursor="">POR QUE ESCOLHER</a>
+      <p class="mono">FIQUE POR DENTRO DE AVALIAÇÕES E TENDÊNCIAS DO MERCADO</p>
+    </div>
+  </div>
+  <div class="why-grid">
+    <article class="wc"><span class="mono n">01</span><h3>CORRESPONDÊNCIA<br>INTELIGENTE</h3><p class="mono">ALGORITMO QUE CRUZA SEU PERFIL, ORÇAMENTO E LOCALIZAÇÃO COM IMÓVEIS VERIFICADOS EM TEMPO REAL.</p><b class="big" data-count="98" data-suffix="%">98%</b></article>
+    <article class="wc"><span class="mono n">02</span><h3>MONTAGEM<br>EM 11 DIAS</h3><p class="mono">MÓDULOS FABRICADOS EM LINHA DE PRODUÇÃO, TRANSPORTADOS E ENCAIXADOS NO TERRENO SEM OBRA SUJA.</p><b class="big" data-count="11" data-suffix=" D">11 D</b></article>
+    <article class="wc"><span class="mono n">03</span><h3>ENERGIA<br>POSITIVA</h3><p class="mono">TELHADO SOLAR DE 14 kWp GERA MAIS DO QUE A CASA CONSOME. BATERIA E CARREGADOR EV OPCIONAIS.</p><b class="big" data-count="140" data-suffix="%">140%</b></article>
+    <article class="wc"><span class="mono n">04</span><h3>GARANTIA<br>DE 25 ANOS</h3><p class="mono">ESTRUTURA, VEDAÇÃO E VIDRO COBERTOS. REVENDA ASSISTIDA POR AGENTES CITY ARCADE.</p><b class="big" data-count="25" data-suffix=" A">25 A</b></article>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section class="list" id="imoveis">
+  <div class="sec-head">
+    <p class="mono kick">05 / IMÓVEIS</p>
+    <h2 class="rv">IMÓVEIS<br>DISPONÍVEIS</h2>
+  </div>
+  <div class="filters">
+    <div class="fgroup" role="group" aria-label="Tipo" id="fType">
+      <button class="chip on" data-v="all">TODOS</button><button class="chip" data-v="capsula">CÁPSULA</button><button class="chip" data-v="loft">LOFT</button><button class="chip" data-v="villa">VILLA</button><button class="chip" data-v="studio">ESTÚDIO</button>
+    </div>
+    <div class="fgroup" role="group" aria-label="Preço" id="fPrice">
+      <button class="chip on" data-v="all">QUALQUER PREÇO</button><button class="chip" data-v="a">ATÉ R$ 600 MIL</button><button class="chip" data-v="b">R$ 600 MIL &ndash; 1 MI</button><button class="chip" data-v="c">ACIMA DE R$ 1 MI</button>
+    </div>
+    <span class="mono count" id="lCount">9 IMÓVEIS</span>
+  </div>
+  <div class="lgrid" id="lGrid"></div>
+</section>
+
+<!-- CONFIGURATOR -->
+<section class="cfg" id="configurador">
+  <div class="cfg-stage">
+    <canvas id="cCfg" aria-label="Configurador 3D da casa" role="img"></canvas>
+    <span class="mono cfg-tag">ARRASTE PARA GIRAR</span>
+    <div class="cfg-mod mono" id="cfgBadge"></div>
+  </div>
+  <div class="cfg-panel">
+    <p class="mono kick">06 / CONFIGURADOR</p>
+    <h2 class="rv">MONTE A<br>SUA CASA</h2>
+    <div class="ctl">
+      <div class="ctl-h mono"><span>MÓDULOS</span><b id="cfgN">4</b></div>
+      <div class="seg" id="cfgMods" role="group" aria-label="Número de módulos"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-h mono"><span>MOLDURA</span><b id="cfgFrameName">GRAFITE</b></div>
+      <div class="sw" id="cfgFrame" role="group" aria-label="Cor da moldura"></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-h mono"><span>VIDRO</span><b id="cfgGlassName">CLARO</b></div>
+      <div class="seg" id="cfgGlass" role="group" aria-label="Tipo de vidro"><button data-v="clear" class="on">CLARO</button><button data-v="smoke">FUMÊ</button><button data-v="bronze">BRONZE</button><button data-v="frost">FOSCO</button></div>
+    </div>
+    <div class="ctl">
+      <div class="ctl-h mono"><span>TELHADO SOLAR 14 kWp</span><b id="cfgSolarTxt">INCLUÍDO</b></div>
+      <button class="tog on" id="cfgSolar" role="switch" aria-checked="true" aria-label="Telhado solar"><i></i></button>
+    </div>
+    <div class="price">
+      <p class="mono">ESTIMATIVA</p>
+      <div class="price-v">R$ <b id="cfgPrice">0</b></div>
+      <div class="price-m mono"><span><i id="cfgArea">0</i> M²</span><span><i id="cfgDays">0</i> DIAS DE MONTAGEM</span><span>120X <i id="cfgPmt">0</i></span></div>
+      <a href="#contact" class="btn-dark mag" data-cursor="">AGENDAR VISITA <span>&nearr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="tst" id="tst">
+  <p class="mono kick">07 / CLIENTES</p>
+  <div class="tst-wrap">
+    <div class="tst-track" id="tstTrack">
+      <figure class="tq on"><blockquote>&ldquo;ENTREGARAM A CASA EM ONZE DIAS. NO DOZE JÁ ESTÁVAMOS TOMANDO CAFÉ NA VARANDA DE VIDRO.&rdquo;</blockquote><figcaption class="mono">MARINA COSTA &mdash; CÁPSULA 4M, FLORIANÓPOLIS</figcaption></figure>
+      <figure class="tq"><blockquote>&ldquo;O CONFIGURADOR MOSTROU O PREÇO FINAL ANTES DA VISITA. ZERO SURPRESA, ZERO PLANILHA.&rdquo;</blockquote><figcaption class="mono">RAFAEL TORRES &mdash; INVESTIDOR, CURITIBA</figcaption></figure>
+      <figure class="tq"><blockquote>&ldquo;A CONTA DE LUZ VIROU CRÉDITO. A CASA PRODUZ MAIS ENERGIA DO QUE A GENTE USA.&rdquo;</blockquote><figcaption class="mono">LUÍSA ANDRADE &mdash; VILLA 5M, CAMPINAS</figcaption></figure>
+    </div>
+    <div class="tst-nav mono"><button id="tPrev" aria-label="Anterior" class="mag">&larr;</button><span id="tNum">01 / 03</span><button id="tNext" aria-label="Próximo" class="mag">&rarr;</button></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-l"><p class="mono kick">08 / FAQ</p><h2 class="rv">PERGUNTAS<br>FREQUENTES</h2></div>
+  <div class="faq-r" id="faqList">
+    <div class="fq"><button aria-expanded="false"><span>QUANTO TEMPO LEVA PARA MONTAR?</span><i></i></button><div class="fa"><p class="mono">DE 7 A 14 DIAS NO TERRENO, DEPENDENDO DO NÚMERO DE MÓDULOS. A FABRICAÇÃO LEVA ENTRE 8 E 12 SEMANAS EM PARALELO À PREPARAÇÃO DA FUNDAÇÃO.</p></div></div>
+    <div class="fq"><button aria-expanded="false"><span>O VIDRO ISOLA TEMPERATURA E RUÍDO?</span><i></i></button><div class="fa"><p class="mono">SIM. VIDRO LAMINADO TRIPLO COM BAIXA EMISSIVIDADE, U = 0,9 W/M²K E ISOLAMENTO ACÚSTICO DE ATÉ 38 dB.</p></div></div>
+    <div class="fq"><button aria-expanded="false"><span>POSSO AMPLIAR DEPOIS?</span><i></i></button><div class="fa"><p class="mono">O SISTEMA É ENCAIXÁVEL: ACRESCENTE MÓDULOS EM QUALQUER ANDAR SEM DEMOLIÇÃO. A ESTRUTURA JÁ É DIMENSIONADA PARA ATÉ 5 MÓDULOS.</p></div></div>
+    <div class="fq"><button aria-expanded="false"><span>HÁ FINANCIAMENTO?</span><i></i></button><div class="fa"><p class="mono">TRABALHAMOS COM BANCOS PARCEIROS EM ATÉ 120 PARCELAS. O CONFIGURADOR JÁ MOSTRA UMA PARCELA ESTIMADA.</p></div></div>
+    <div class="fq"><button aria-expanded="false"><span>QUAIS TERRENOS SÃO COMPATÍVEIS?</span><i></i></button><div class="fa"><p class="mono">TERRENOS PLANOS OU COM ATÉ 12% DE DECLIVE, ACESSO PARA CAMINHÃO DE 14 M E LIGAÇÃO DE ÁGUA OU CISTERNA. NÓS AVALIAMOS TUDO NA VISITA.</p></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-l">
+    <p class="mono kick">09 / CONTATO</p>
+    <h2 class="rv">AGENDE UMA<br>VISITA</h2>
+    <p class="mono">VISITE UM MÓDULO-MODELO, TOQUE NO VIDRO E CONVERSE COM UM AGENTE CITY ARCADE. RESPOSTA EM ATÉ 24 H.</p>
+  </div>
+  <form class="form" id="form" novalidate>
+    <label><span class="mono">NOME</span><input name="nome" type="text" placeholder="SEU NOME" required autocomplete="name"></label>
+    <label><span class="mono">E-MAIL</span><input name="email" type="email" placeholder="VOCE@EMAIL.COM" required autocomplete="email"></label>
+    <div class="row2">
+      <label><span class="mono">INTERESSE</span><select name="tipo"><option>CÁPSULA 2M</option><option>CÁPSULA 3M</option><option selected>CÁPSULA 4M</option><option>VILLA 5M</option></select></label>
+      <label><span class="mono">DATA</span><input name="data" type="date"></label>
+    </div>
+    <label><span class="mono">MENSAGEM</span><textarea name="msg" rows="3" placeholder="CONTE SOBRE SEU TERRENO"></textarea></label>
+    <button class="btn-dark mag" type="submit" data-cursor="">ENVIAR PEDIDO <span>&nearr;</span></button>
+    <p class="form-ok mono" id="formOk" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-cols mono">
+    <div><b>CITY ARCADE</b><p>RUA DAS CÁPSULAS, 1200<br>FLORIANÓPOLIS &middot; SC</p></div>
+    <div><b>NAVEGAR</b><a href="#home">INÍCIO</a><a href="#montagem">VISTA DESMONTÁVEL</a><a href="#imoveis">PROPERTIES</a><a href="#configurador">CONFIGURADOR</a></div>
+    <div><b>CONTATO</b><a href="#contact">HELLO@CITYARCADE.EXAMPLE</a><a href="#contact">+55 48 0000-0000</a></div>
+    <div><b>SOCIAL</b><a href="#home">INSTAGRAM</a><a href="#home">LINKEDIN</a><a href="#home">YOUTUBE</a></div>
+  </div>
+  <div class="foot-word" aria-hidden="true">CITY ARCADE</div>
+  <p class="foot-note mono">Conceito de design, marca fictícia. &copy; 2026 &mdash; nenhum imóvel real é ofertado.</p>
+</footer>
+
+<script src="./vendor/gsap.min.js"></script>
+<script src="./vendor/ScrollTrigger.min.js"></script>
+<script src="./vendor/lenis.min.js"></script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

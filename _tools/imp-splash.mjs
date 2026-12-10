@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu-rasterization', '--ignore-gpu-blocklist', '--enable-gpu'] });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.addInitScript(() => { const mo = new MutationObserver(() => { if (!document.getElementById('splash') && document.body && !window.__splashGone) window.__splashGone = performance.now(); }); window.__lt=[]; new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__lt.push([Math.round(e.startTime),Math.round(e.duration)]))).observe({type:'longtask',buffered:true}); document.addEventListener('DOMContentLoaded', () => { window.__splashSeen = !!document.getElementById('splash'); mo.observe(document.body, { childList: true }); }); });
+await p.goto('http://localhost:5174/imperio/', { waitUntil: 'commit' });
+await p.waitForTimeout(1500);
+const vis = await p.evaluate(() => { const a = document.getAnimations().find(a => a.animationName === 'spOut'); const t = a.effect.getComputedTiming(); return 'op=' + getComputedStyle(document.getElementById('splash')).opacity + ' animEndsAt=' + Math.round(a.startTime + t.endTime) + ' now=' + Math.round(performance.now()); });
+await p.screenshot({ path: process.argv[2] });
+await p.waitForTimeout(3500);
+console.log('splash opacity @~1.5s:', vis, 'removed at', await p.evaluate(() => window.__splashGone));
+console.log(JSON.stringify(await p.evaluate(()=>window.__lt))); await b.close();

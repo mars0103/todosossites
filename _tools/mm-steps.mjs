@@ -1,0 +1,33 @@
+import { chromium } from 'playwright';
+const mode=process.argv[2]||'d'; const [W,H]= mode==='m'?[390,844]:[1440,900];
+const flavor=process.argv[3]||'cacau';
+const b = await chromium.launch({ channel:'chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:mode==='m'?2:1,hasTouch:mode==='m'})).newPage();
+const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(['error'].includes(m.type()))errs.push(m.text())});
+await p.goto('http://localhost:5174/milkymoo/',{waitUntil:'networkidle'}); await p.waitForTimeout(4500);
+const out=`D:/sites/_tools/out/mm-${mode}-`;
+await p.screenshot({path:out+'hero.png'});
+await p.evaluate(()=>{document.querySelector('#montar').scrollIntoView()}); await p.waitForTimeout(1200);
+await p.screenshot({path:out+'s0-empty.png'});
+await p.evaluate(f=>window.__mm.pickFlavor(f,false),flavor); await p.waitForTimeout(2200);
+await p.screenshot({path:out+'s0-flavor.png'});
+await p.evaluate(()=>window.__mm.setStep(1)); await p.waitForTimeout(600);
+await p.evaluate(()=>window.__mm.armCalda('chocolate')); await p.waitForTimeout(300);
+// arrastar calda sobre o copo
+const r = await p.evaluate(()=>{const a=document.querySelector('#anchor-build').getBoundingClientRect(); const [x,y]=window.__mm.domeXY(); return {x,y,w:a.width,h:a.height}});
+await p.mouse.move(r.x-r.w*0.25,r.y); await p.mouse.down();
+for(let i=0;i<=60;i++){const t=i/60, a=t*Math.PI*5; const rad=r.w*(0.36-0.26*t); await p.mouse.move(r.x+Math.cos(a)*rad, r.y+Math.sin(a)*rad*0.5, {steps:1}); await p.waitForTimeout(16);}
+await p.screenshot({path:out+'s1-squeezing.png'});
+await p.mouse.up(); await p.waitForTimeout(2500);
+await p.screenshot({path:out+'s1-calda.png'});
+await p.evaluate(()=>window.__mm.setStep(2)); await p.waitForTimeout(400);
+await p.evaluate(()=>{const m=window.__mm; m.setTop('chantilly',3); }); await p.waitForTimeout(900);
+await p.screenshot({path:out+'s2-piping.png'}); await p.waitForTimeout(2500);
+await p.evaluate(()=>{const m=window.__mm; m.setTop('granulado',3); m.setTop('cereja',1); m.setTop('farelo',1);m.setTop('suspiro',1);m.setTop('cornflakes',1);m.setTop('coco',1)}); await p.waitForTimeout(1800); await p.evaluate(()=>window.__mm.cup.settleNow()); await p.waitForTimeout(600);
+await p.screenshot({path:out+'s2-tops.png'});
+await p.evaluate(()=>window.__mm.setStep(3)); await p.evaluate(()=>{document.querySelectorAll('#straws button')[3].click()}); await p.waitForTimeout(1200);
+await p.screenshot({path:out+'s3-straw.png'});
+await p.evaluate(()=>window.__mm.setStep(4)); await p.waitForTimeout(600);
+await p.screenshot({path:out+'s4-order.png'});
+console.log('errs',JSON.stringify(errs.slice(0,8)));
+await b.close();

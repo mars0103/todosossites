@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+const b = await chromium.connectOverCDP('http://localhost:9341');
+const p = b.contexts()[0].pages()[0];
+const urls=[]; p.on('response',r=>{const u=r.url(); if(/content\/dam|fcalatam|\.json/.test(u)&&!/google|teads|facebook/.test(u)) urls.push(r.status()+' '+u)});
+await p.goto(process.argv[2],{waitUntil:'domcontentloaded'}); await p.waitForTimeout(7000);
+urls.length=0;
+const btn = p.getByText('VER 360°').first();
+await btn.click().catch(e=>console.log('noclick',e.message)); await p.waitForTimeout(8000);
+await p.screenshot({path:'out/fiat-explore.png'});
+console.log(urls.join('\n').slice(0,6000));
+process.exit(0);

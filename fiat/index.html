@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monte o seu Fiat · Conceito de concessionária</title>
+<meta name="description" content="Conceito de design: monte o seu Fiat Strada, Pulse ou Mobi com versões, cores e acessórios do site oficial, veja o total e fale com a concessionária. Sem vínculo oficial.">
+<meta name="theme-color" content="#18131f">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/FuturaPTExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/FuturaPTBook.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<div id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <img class="pre-logo" src="assets/brand/logo_header.svg" alt="" width="174" height="69">
+    <div class="pre-bar"><i></i></div>
+    <div class="pre-n"><span id="pre-n">0</span>%</div>
+  </div>
+</div>
+
+<header id="top">
+  <a id="brand" href="./" aria-label="Fiat, conceito de concessionária, início">
+    <img src="assets/brand/logo_header.svg" alt="Fiat" width="174" height="69">
+  </a>
+  <div id="top-mid"><span id="top-label">Concessionária</span></div>
+  <div id="top-right">
+    <button id="btn-swap" class="pill ghost" type="button" hidden>Trocar modelo</button>
+    <button id="btn-wa" class="pill wa" type="button" hidden aria-label="Falar com a concessionária pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 00-8.5 14.9L2 22l5.25-1.4A9.9 9.9 0 1012.04 2zm5.8 14c-.25.7-1.45 1.33-2 1.4-.53.07-1.2.1-1.93-.12a17.4 17.4 0 01-1.75-.65c-3.07-1.33-5.07-4.43-5.22-4.63-.15-.2-1.25-1.67-1.25-3.17s.8-2.25 1.07-2.55c.28-.3.6-.37.8-.37h.58c.18 0 .43-.07.67.52.25.6.85 2.07.93 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.32.38-.45.5-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.1 1.32 2.4 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.82 2.02.97.3.15.5.22.57.35.08.12.08.72-.17 1.42z"/></svg><span>Falar com a concessionária</span></button>
+    <div id="total" hidden aria-live="polite">
+      <span class="t-lab">Total estimado</span>
+      <strong id="total-v">R$ 0</strong>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <!-- Escolha do modelo -->
+  <section id="hero" aria-label="Escolha o modelo">
+    <div class="hero-head">
+      <p class="eyebrow">Concessionária Fiat · Conceito</p>
+      <h1>Monte o seu Fiat.</h1>
+      <p class="hero-sub">Escolha o modelo, gire o carro, troque a cor e some os acessórios. Preços de tabela do site oficial.</p>
+    </div>
+    <div id="cards" role="list"></div>
+  </section>
+
+  <!-- Montador -->
+  <section id="build" hidden aria-label="Montador">
+    <div id="stage">
+      <div id="st-bg" aria-hidden="true">
+        <div id="st-tint"></div>
+        <div id="st-word"><span></span></div>
+        <div id="st-floor"><i></i><i></i></div>
+      </div>
+      <canvas id="car" aria-label="Seu carro. Arraste para girar." role="img"></canvas>
+      <div id="hot" aria-hidden="true"></div>
+      <div id="interior" aria-hidden="true"><figure class="in-card"><img alt=""><figcaption>Foto do material oficial da Fiat</figcaption></figure></div>
+      <div id="callout" aria-hidden="true"><div class="co-img"><img alt=""></div><div class="co-t"><b></b><span></span></div></div>
+      <p id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12H3m0 0l3-3m-3 3l3 3M17 12h4m0 0l-3-3m3 3l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg><span>Arraste para girar</span></p>
+      <label id="plate-ui"><span class="pl-lab">Sua placa</span><span class="pl-box"><i class="pl-strip"><b>BRASIL</b></i><input id="plate-in" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="Escreva o texto da placa do seu carro" placeholder="SEU NOME"></span></label>
+      <div id="st-ui">
+        <div id="views" role="group" aria-label="Ângulos do carro">
+          <button type="button" data-view="front">Frente</button>
+          <button type="button" data-view="side">Lateral</button>
+          <button type="button" data-view="rear">Traseira</button>
+          <button type="button" data-view="spin" class="spin" aria-label="Giro de 360 graus">360°</button>
+        </div>
+        <div id="dock" aria-label="Acessórios escolhidos"></div>
+      </div>
+      <div id="st-cap" aria-live="polite"><b id="cap-n"></b><span id="cap-s"></span></div>
+    </div>
+
+    <aside id="panel" aria-label="Opções">
+      <nav id="steps" aria-label="Etapas"><ol></ol></nav>
+      <div id="p-scroll">
+        <div id="p-body">
+          <p class="kicker" id="p-kick"></p>
+          <h2 id="p-title"></h2>
+          <p id="p-desc"></p>
+          <div id="p-opts"></div>
+        </div>
+      </div>
+      <div id="p-foot">
+        <button id="btn-prev" class="btn ghost" type="button" aria-label="Voltar uma etapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="btn-next" class="btn red" type="button"><span id="next-t">Próximo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer id="foot">Conceito de design, sem vínculo oficial com a Fiat. Marcas e imagens pertencem aos titulares.</footer>
+
+<div id="cursor" aria-hidden="true"><span>Arraste</span></div>
+<div id="wipe" aria-hidden="true"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/plates.js"></script>
+<script src="js/turntable.js"></script>
+<script src="js/stk.js"></script>
+<script src="js/stickers.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
