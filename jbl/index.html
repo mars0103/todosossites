@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jbl partybox 710 | conceito</title>
+  <meta name="description" content="conceito de design: partybox 710 em 3d, com o grave movendo a caixa e a tela. sem vínculo oficial com a jbl.">
+  <link rel="icon" href="assets/jbl-logo.svg" type="image/svg+xml">
+  <link rel="preload" href="models/jbl_partybox_710.glb" as="fetch" crossorigin>
+  <link rel="preload" href="assets/fonts/Montserrat-normal-400_900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="rings"><i></i><i></i><i></i></div>
+    <img src="assets/jbl-logo.svg" alt="">
+    <p>partybox 710</p>
+    <div class="bar"><b></b></div>
+  </div>
+  <script>
+    // splash de 3 s contados a partir do primeiro quadro desenhado
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      setTimeout(function () { document.getElementById('splash').classList.add('out'); }, 2600);
+      setTimeout(function () { document.getElementById('splash').remove(); document.body.classList.add('ready'); }, 3000);
+    }); });
+  </script>
+
+  <canvas id="gl" aria-label="modelo 3d da jbl partybox 710"></canvas>
+
+  <!-- as seções só dão altura ao scroll; o conteúdo fica preso nos cantos inferiores -->
+  <main aria-hidden="true">
+    <div id="inicio" class="space" style="--h:1"></div>
+    <div id="som" class="space" style="--h:1.6"></div>
+    <div id="detalhes" class="space" style="--h:5"></div>
+    <div id="luz" class="space" style="--h:1.6"></div>
+    <div id="ficha" class="space" style="--h:2"></div>
+    <div id="fim" class="space" style="--h:1"></div>
+  </main>
+
+  <div id="ui">
+    <svg id="spot" aria-hidden="true">
+      <path id="spot-line" />
+      <g id="spot-dot"><circle class="halo" r="13" /><circle class="core" r="4" /></g>
+    </svg>
+
+    <a href="#inicio" class="logo"><img src="assets/jbl-logo.svg" alt="JBL" width="46" height="39"></a>
+
+    <div class="quick">
+      <button class="key sm" data-act="play" data-idle="tocar" aria-pressed="false"><span class="lbl">tocar</span></button>
+      <button class="key sm" data-act="mute" aria-pressed="false"><span class="lbl">mudo</span></button>
+      <button class="key sm" data-act="shake" aria-pressed="true"><span class="lbl">tremor ligado</span></button>
+    </div>
+
+    <p id="loading" role="status">carregando a caixa</p>
+
+    <section class="panel on" data-for="inicio">
+      <div class="bl">
+        <p class="kicker">jbl partybox 710</p>
+        <h1>grave que mexe<br>com tudo.</h1>
+        <p>aperte o play: os woofers trabalham, as luzes respondem e a tela treme no ritmo.</p>
+        <button class="key white" data-act="play" data-idle="ligar o som" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M7 4l13 8-13 8z"/><path class="p2" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          <span class="lbl">ligar o som</span>
+        </button>
+      </div>
+      <div class="br">
+        <dl class="stats">
+          <div><dt>800 W</dt><dd>rms</dd></div>
+          <div><dt>2 × 8"</dt><dd>woofers</dd></div>
+          <div><dt>ipx4</dt><dd>respingos</dd></div>
+        </dl>
+        <nav>
+          <a href="#som">volume</a>
+          <a href="#detalhes">a caixa</a>
+          <a href="#luz">luzes</a>
+          <a href="#ficha">ficha técnica</a>
+        </nav>
+        <p class="hint">role para baixo</p>
+      </div>
+    </section>
+
+    <section class="panel" data-for="som">
+      <div class="bl">
+        <h2>aumente o volume</h2>
+        <p>três faixas originais, feitas na hora pelo navegador.</p>
+        <div class="tracks" role="group" aria-label="faixas">
+          <button class="key track" aria-pressed="true"><b>paredão</b><span>funk, 130 bpm</span></button>
+          <button class="key track" aria-pressed="false"><b>subsolo</b><span>trap, 140 bpm</span></button>
+          <button class="key track" aria-pressed="false"><b>pista acesa</b><span>house, 124 bpm</span></button>
+        </div>
+        <div class="row">
+          <button class="key white" data-act="play" data-idle="tocar" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M7 4l13 8-13 8z"/><path class="p2" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            <span class="lbl">tocar</span>
+          </button>
+          <label class="key file">usar minha música<input type="file" id="file" accept="audio/*"></label>
+        </div>
+        <p id="file-msg" role="status"></p>
+      </div>
+      <div class="br">
+        <canvas id="spectrum" width="240" height="40" aria-hidden="true"></canvas>
+        <label class="vol" for="volume-range"><span>volume</span><output id="volume-out">70%</output></label>
+        <input type="range" id="volume-range" min="0" max="100" value="70">
+        <button id="boost" class="key" aria-pressed="false"><span>bass boost</span><em class="state">desligado</em></button>
+        <div class="row">
+          <button class="key sm" data-act="mute" aria-pressed="false"><span class="lbl">mudo</span></button>
+          <button class="key sm" data-act="shake" aria-pressed="true"><span class="lbl">tremor ligado</span></button>
+        </div>
+        <div class="meter"><span>força do tremor</span><div><i id="meter-fill"></i></div></div>
+      </div>
+    </section>
+
+    <section class="panel" data-for="detalhes" data-step="0">
+      <div class="bl"><h3>dois woofers de<br>8 polegadas</h3><p>é daqui que vem o peso. sem a grade, dá para ver cada cone avançar a cada batida.</p></div>
+      <div class="br"><p class="fact">35 Hz</p><p>até 20 kHz (-6 dB) de resposta</p><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+    <section class="panel" data-for="detalhes" data-step="1">
+      <div class="bl"><h3>dois tweeters de<br>2,75 polegadas</h3><p>no alto da frente, cuidam da voz e do brilho para o grave não engolir o resto.</p></div>
+      <div class="br"><p class="fact">2 × 2,75"</p><p>tweeters</p><div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+    </section>
+    <section class="panel" data-for="detalhes" data-step="2">
+      <div class="bl"><h3>painel no topo</h3><p>controles à mão e entradas para microfone e guitarra, com ajuste de nível.</p></div>
+      <div class="br"><p class="fact">mic + guitarra</p><p>a festa vira karaokê ou ensaio</p><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
+    </section>
+    <section class="panel" data-for="detalhes" data-step="3">
+      <div class="bl"><h3>rodas e alça</h3><p>vai rolando até onde a festa estiver. sem bateria interna: ela liga na tomada.</p></div>
+      <div class="br"><p class="fact">27,8 kg</p><p>sobre duas rodas</p><div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div></div>
+    </section>
+    <section class="panel" data-for="detalhes" data-step="4">
+      <div class="bl"><h3>do seu jeito</h3><p>usb, entrada auxiliar e tws para juntar duas caixas. no app jbl partybox você ajusta o som e as luzes.</p></div>
+      <div class="br"><p class="fact">bluetooth 5.1</p><p>sem fio</p><div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div></div>
+    </section>
+
+    <section class="panel" data-for="luz">
+      <div class="bl">
+        <h2>modo de luz</h2>
+        <p>a sala escurece e você escolhe a cor da noite. anéis, brilho e ondas mudam juntos.</p>
+        <p class="note">simulação deste conceito. os efeitos reais são controlados no app jbl partybox.</p>
+      </div>
+      <div class="br">
+        <p class="label" id="lbl-cor">cor</p>
+        <div class="swatches" role="group" aria-labelledby="lbl-cor">
+          <button class="swatch" data-color="#ff3300" style="--c:#ff3300" aria-pressed="true" aria-label="laranja jbl"></button>
+          <button class="swatch" data-color="#00c8ff" style="--c:#00c8ff" aria-pressed="false" aria-label="ciano"></button>
+          <button class="swatch" data-color="#ff1493" style="--c:#ff1493" aria-pressed="false" aria-label="rosa"></button>
+          <button class="swatch" data-color="#7a2cff" style="--c:#7a2cff" aria-pressed="false" aria-label="roxo"></button>
+          <button class="swatch" data-color="#22e06a" style="--c:#22e06a" aria-pressed="false" aria-label="verde"></button>
+          <button class="swatch" data-color="#ffffff" style="--c:#ffffff" aria-pressed="false" aria-label="branco"></button>
+          <label class="custom" title="escolher outra cor"><input type="color" id="custom" value="#ffb000" aria-label="outra cor"></label>
+        </div>
+        <p class="label" id="lbl-efeito">efeito</p>
+        <div class="row wrap" role="group" aria-labelledby="lbl-efeito">
+          <button class="key sm pattern" data-pattern="pulso" aria-pressed="true">pulso no grave</button>
+          <button class="key sm pattern" data-pattern="onda" aria-pressed="false">onda</button>
+          <button class="key sm pattern" data-pattern="fixo" aria-pressed="false">fixo</button>
+          <button class="key sm" id="cycle" aria-pressed="false">trocar cores devagar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel spec" data-for="ficha" data-step="0">
+      <div class="bl">
+        <h2>ficha técnica <small>1/2</small></h2>
+        <dl>
+          <div><dt>potência</dt><dd>800 W rms (iec 60268)</dd></div>
+          <div><dt>woofers</dt><dd>2 × 8 polegadas</dd></div>
+          <div><dt>tweeters</dt><dd>2 × 2,75 polegadas</dd></div>
+        </dl>
+      </div>
+      <div class="br">
+        <dl>
+          <div><dt>resposta</dt><dd>35 Hz a 20 kHz (-6 dB)</dd></div>
+          <div><dt>bluetooth</dt><dd>5.1</dd></div>
+          <div><dt>entradas</dt><dd>mic, guitarra, aux, usb</dd></div>
+        </dl>
+        <p class="note">role para ver o resto</p>
+      </div>
+    </section>
+    <section class="panel spec" data-for="ficha" data-step="1">
+      <div class="bl">
+        <h2>ficha técnica <small>2/2</small></h2>
+        <dl>
+          <div><dt>entre caixas</dt><dd>tws</dd></div>
+          <div><dt>proteção</dt><dd>ipx4, respingos</dd></div>
+          <div><dt>energia</dt><dd>tomada, sem bateria</dd></div>
+        </dl>
+      </div>
+      <div class="br">
+        <dl>
+          <div><dt>transporte</dt><dd>rodas e alça</dd></div>
+          <div><dt>medidas</dt><dd>39,9 × 90,5 × 43,6 cm</dd></div>
+          <div><dt>peso</dt><dd>27,8 kg</dd></div>
+        </dl>
+        <p class="note">dados de fontes públicas. confira no fabricante antes de comprar.</p>
+      </div>
+    </section>
+
+    <footer class="panel" data-for="fim">
+      <div class="bl">
+        <h2>conceito de design, sem vínculo oficial com a jbl.</h2>
+        <a class="key white sm" href="#inicio">voltar ao começo</a>
+      </div>
+      <div class="br">
+        <p>jbl e partybox são marcas de seus respectivos donos. músicas sintetizadas para este conceito.</p>
+        <p>modelo 3d "jbl partybox 710" por <a href="https://sketchfab.com/3d-models/jbl-partybox-710-9c7467268bf34ada8e57429736dfba19" rel="noopener" target="_blank">polyman</a>, licença <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">cc by 4.0</a>, com animação e materiais ajustados.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="vendor/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

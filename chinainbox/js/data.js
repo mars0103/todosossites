@@ -2,10 +2,10 @@
    China in Box — conceito · dados centralizados
    Campanha: Bowls Colecionáveis · Mistérios do Zodíaco.
    Para mudar o valor do Bowl Colecionável, altere SÓ PRECO_BOWL.
-   (R$ 15,90 é provisório: o cliente ainda não passou preço nem mecânica.)
+   (R$ 16,90 é provisório: o cliente ainda não passou preço nem mecânica.)
    ========================================================= */
 window.CIB = {
-  PRECO_BOWL: 15.90,
+  PRECO_BOWL: 16.90,
   CUPOM: 'MATEUS20',
   COLECAO_KEY: 'cib-bowls',
 

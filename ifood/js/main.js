@@ -22,6 +22,9 @@
 import * as THREE from 'three';
 import { PRODUCTS, AISLES, I18N } from './data.js';
 import { SVGLoader } from '../vendor/SVGLoader.js';
+import { L } from './layout.js';
+import { buildDecor, floorAO } from './decor.js';
+import { createCrowd } from './crowd.js';
 
 const WORLD = { x0: -21, x1: 21, z0: -42, z1: 12, h: 6 };
 const AISLE_X = [-14, -7, 0, 7, 14];          // eixo de cada gôndola
@@ -255,20 +258,30 @@ function backWallTex() {
   });
 }
 function floorTex() {
-  const W = 1024, H = 1316;
+  const W = 2048, H = 2632, k = W / 1024;
   return canvasTex(W, H, (g) => {
     g.fillStyle = '#fdf0f1'; g.fillRect(0, 0, W, H);
     const px = W / 42, tile = 1.5 * px;
     for (let y = 0; y < H; y += tile) for (let x = 0; x < W; x += tile) { const v = ((x / tile + y / tile) % 2) ? 0.015 : 0; g.fillStyle = `rgba(234,29,44,${0.025 + v})`; g.fillRect(x, y, tile, tile); }
-    g.strokeStyle = 'rgba(170,70,80,.22)'; g.lineWidth = 1.2; g.beginPath();
+    // variação suave de brilho para quebrar a repetição do piso
+    for (let i = 0; i < 60; i++) { const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); const cx = Math.random() * W, cy = Math.random() * H, r = (90 + Math.random() * 260) * k; g.save(); g.translate(cx, cy); g.scale(r, r); gr.addColorStop(0, `rgba(255,255,255,${0.05 + Math.random() * 0.08})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); }
+    g.strokeStyle = 'rgba(170,70,80,.22)'; g.lineWidth = 1.2 * k; g.beginPath();
     for (let x = 0; x <= W; x += tile) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = 0; y <= H; y += tile) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke();
     const X = (x) => (x - WORLD.x0) * px, Z = (z) => (z - WORLD.z0) * px;
-    // faixas de circulação azul e laranja ao longo dos corredores
+    // faixas de circulação ao longo dos corredores
     const aisles = [-17.5, -10.5, -3.5, 3.5, 10.5, 17.5];
-    aisles.forEach((ax) => { g.fillStyle = 'rgba(234,29,44,.10)'; g.fillRect(X(ax) - 18, Z(-37), 36, Z(12) - Z(-37)); g.fillStyle = 'rgba(255,200,61,.55)'; g.fillRect(X(ax) - 2, Z(-37), 4, Z(-9) - Z(-37)); });
+    aisles.forEach((ax) => { g.fillStyle = 'rgba(234,29,44,.10)'; g.fillRect(X(ax) - 18 * k, Z(-37), 36 * k, Z(12) - Z(-37)); g.fillStyle = 'rgba(255,200,61,.55)'; g.fillRect(X(ax) - 2 * k, Z(-37), 4 * k, Z(-9) - Z(-37)); });
     AISLE_X.forEach((gx) => { g.fillStyle = 'rgba(138,11,22,.20)'; g.fillRect(X(gx - 1.05), Z(-36.4), 2.1 * px, Z(-9.6) - Z(-36.4)); });
-    g.fillStyle = 'rgba(255,200,61,.28)'; g.fillRect(0, Z(-9.7), W, 10);
-    ISLANDS.forEach((s) => { g.fillStyle = 'rgba(255,200,61,.22)'; g.beginPath(); g.roundRect(X(s.x - 2.4), Z(s.z - 1.6), 4.8 * px, 3.2 * px, 20); g.fill(); });
+    g.fillStyle = 'rgba(255,200,61,.28)'; g.fillRect(0, Z(-9.7), W, 10 * k);
+    ISLANDS.forEach((s) => { g.fillStyle = 'rgba(255,200,61,.22)'; g.beginPath(); g.roundRect(X(s.x - 2.4), Z(s.z - 1.6), 4.8 * px, 3.2 * px, 20 * k); g.fill(); });
+    // sombras de contato (AO falso) sob gôndolas, ilhas, caixas e expositores
+    if ('filter' in g) {
+      g.save(); g.filter = `blur(${Math.round(9 * k)}px)`;
+      floorAO(AISLE_X, G, ISLANDS).forEach(([x0, x1, z0, z1, a]) => { g.fillStyle = `rgba(96,24,36,${a})`; g.fillRect(X(x0 - 0.18), Z(z0 - 0.18), (x1 - x0 + 0.36) * px, (z1 - z0 + 0.36) * px); });
+      // encontro das paredes com o piso
+      g.fillStyle = 'rgba(96,24,36,.22)'; g.fillRect(-20, -20, W + 40, 0.55 * px + 20); g.fillRect(-20, H - 0.45 * px, W + 40, 0.45 * px + 20); g.fillRect(-20, -20, 0.5 * px + 20, H + 40); g.fillRect(W - 0.5 * px, -20, 0.5 * px + 20, H + 40);
+      g.restore();
+    }
   }, { aniso: 8 });
 }
 function glowTex() {
@@ -374,9 +387,14 @@ function box(w, h, d, mat, x, y, z, parent = scene, shadow = true) {
 
 function buildShell() {
   // piso levemente reflexivo
-  const floorMat = new THREE.MeshStandardMaterial({ map: floorTex(), roughness: 0.26, metalness: 0.08, envMap: envTex, envMapIntensity: 0.55 });
+  const floorMat = new THREE.MeshStandardMaterial({ map: floorTex(), roughness: 0.26, metalness: 0.08, envMap: envTex, envMapIntensity: 0.55, transparent: true });
+  floorMat.onBeforeCompile = (sh) => { // reflexo mais forte em ângulo rasante (Fresnel), mostra a cena espelhada abaixo do piso
+    sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
+      float frn = pow(1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0), 3.0);
+      gl_FragColor.a = mix(0.97, 0.68, frn);`);
+  };
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(42, 54), floorMat);
-  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -15); floor.receiveShadow = true; scene.add(floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -15); floor.receiveShadow = true; floor.userData.noMirror = true; floor.renderOrder = 0; scene.add(floor);
 
   // paredes + faixas de cor da marca
   const wallMat = stdMat('#fff6f6', { roughness: 0.9 });
@@ -387,14 +405,23 @@ function buildShell() {
     { w: 0.2, d: lz, x: WORLD.x0, z: cz, nx: 1, nz: 0 }, { w: 0.2, d: lz, x: WORLD.x1, z: cz, nx: -1, nz: 0 },
   ];
   walls.forEach((wl) => {
-    box(wl.w, WORLD.h, wl.d, wallMat, wl.x, WORLD.h / 2, wl.z, scene, false);
     const ox = wl.nx * 0.12, oz = wl.nz * 0.12;
-    const band = (y, hh, mat) => box(wl.nx ? 0.04 : wl.w, hh, wl.nz ? 0.04 : wl.d, mat, wl.x + ox, y, wl.z + oz, scene, false);
-    band(0.55, 1.1, deep); band(1.15, 0.12, orange); band(3.55, 0.9, blue); band(4.08, 0.1, orange);
+    // paredes laterais têm vão de porta (entrada à esquerda, saída à direita)
+    const dr = wl.nx > 0 ? L.entry : wl.nx < 0 ? L.exit : null;
+    const zr0 = wl.z - wl.d / 2, zr1 = wl.z + wl.d / 2;
+    const segs = dr ? [[zr0, dr.z - dr.half], [dr.z + dr.half, zr1]] : null;
+    const part = (hh, y, mat, thick, off, lowCut) => {
+      if (!segs || !lowCut) box(wl.nx ? thick : wl.w, hh, wl.nz ? thick : wl.d, mat, wl.x + (wl.nx ? off : 0), y, wl.z + (wl.nz ? off : 0), scene, false);
+      else segs.forEach(([a, b]) => box(thick, hh, b - a, mat, wl.x + off, y, (a + b) / 2, scene, false));
+    };
+    part(WORLD.h, WORLD.h / 2, wallMat, wl.nx ? wl.d * 0 + 0.2 : 0.2, 0, true);
+    if (dr) box(0.2, WORLD.h - 2.65, dr.half * 2, wallMat, wl.x, 2.65 + (WORLD.h - 2.65) / 2, dr.z, scene, false);
+    const band = (y, hh, mat, cut) => part(hh, y, mat, 0.04, wl.nx ? ox : oz, cut);
+    band(0.55, 1.1, deep, true); band(1.15, 0.12, orange, true); band(3.55, 0.9, blue, false); band(4.08, 0.1, orange, false);
   });
   // letreiro na parede do fundo
-  const bw = new THREE.Mesh(new THREE.PlaneGeometry(22, 5.5), new THREE.MeshBasicMaterial({ map: backWallTex(), fog: true }));
-  bw.position.set(0, 3.0, WORLD.z0 + 0.16); scene.add(bw);
+  const bw = new THREE.Mesh(new THREE.PlaneGeometry(14.4, 3.6), new THREE.MeshBasicMaterial({ map: backWallTex(), fog: true }));
+  bw.position.set(0, 4.05, WORLD.z0 + 0.16); scene.add(bw);
   // banners de categorias reais nas paredes laterais
   CATS.forEach((c, i) => {
     const left = i % 2 === 0, z = 2 - Math.floor(i / 2) * 8.5 - (left ? 0 : 4.2);
@@ -423,6 +450,7 @@ function buildShell() {
     q.setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)); mtx.compose(new THREE.Vector3(x, 0.012, z), q, one); streaks.setMatrixAt(k, mtx); q.identity(); k++;
     box(0.03, 0.7, 0.03, rodMat, x, WORLD.h - 0.4, z - 1.6, scene, false); box(0.03, 0.7, 0.03, rodMat, x, WORLD.h - 0.4, z + 1.6, scene, false);
   }));
+  glows.renderOrder = 2; streaks.renderOrder = 3; glows.userData.noMirror = streaks.userData.noMirror = true;
   scene.add(lamps, glows, streaks);
   buildLogos();
 }
@@ -588,6 +616,23 @@ function buildInstances() {
     kd.items.forEach((it, i) => kd.badge.setMatrixAt(i, it.bm)); kd.badge.count = kd.items.length || 1; kd.badge.instanceMatrix.needsUpdate = true; kd.badge.computeBoundingSphere(); scene.add(kd.badge);
   });
   kinds.forEach((kd) => { kd.mesh.count = kd.items.length || 1; kd.mesh.instanceMatrix.needsUpdate = true; kd.mesh.computeBoundingSphere(); scene.add(kd.mesh); });
+}
+
+/* Reflexo no piso: cópias espelhadas (escala Y -1) da cena estática, vistas através do piso translúcido */
+let crowd = null;
+function buildMirror() {
+  const list = scene.children.filter((o) => o.isMesh && !o.userData.noMirror && !o.userData.dynamic && !occluders.includes(o) && o !== hlOutline && o !== hlGlow);
+  list.forEach((o) => {
+    let mm;
+    if (o.isInstancedMesh) { mm = new THREE.InstancedMesh(o.geometry, o.material, o.count); mm.instanceMatrix = o.instanceMatrix; if (o.instanceColor) mm.instanceColor = o.instanceColor; mm.count = o.count; }
+    else mm = new THREE.Mesh(o.geometry, o.material);
+    mm.scale.y = -1; mm.updateMatrix(); mm.matrixAutoUpdate = false; mm.userData.noMirror = true; mm.userData.keep = true; mm.renderOrder = o.renderOrder; scene.add(mm);
+  });
+}
+function crowdBeep(x, z, paid) {
+  if (!audio.ctx || state.muted) return;
+  const d = Math.hypot(x - state.pos.x, z - state.pos.z), v = Math.max(0, 1 - d / 18) * 0.05;
+  if (v > 0.002) tone(paid ? 1319 : 2093, 0, 0.07, v, 'square');
 }
 
 /* ---------- 08 Carrinho 3D ---------- */
@@ -1026,6 +1071,7 @@ function drawMini() {
   let cur = '';
   AISLE_X.forEach((gx, i) => { if (Math.abs(state.pos.x - gx) < 3.5 && state.pos.z < G.z0 && state.pos.z > G.z1) cur = `${AISLES[i].n} ${AISLES[i].name}`; });
   if (cur) { mg.fillStyle = 'rgba(138,11,22,.9)'; mg.fillRect(0, 0, W, 34); mg.fillStyle = '#fff'; mg.font = '800 18px Nunito, sans-serif'; mg.textAlign = 'center'; mg.fillText(cur, W / 2, 18, W - 10); }
+  if (crowd) crowd.agents.forEach((a) => { if (!a.active) return; mg.fillStyle = a.kind === 'shopper' || a.kind === 'kid' ? 'rgba(47,111,237,.85)' : BRAND.blueDD; mg.beginPath(); mg.arc(X(a.x), Z(a.z), a.kind === 'kid' ? 2.4 : 3.4, 0, 7); mg.fill(); });
   // jogador: cone de visão + seta
   const px = X(state.pos.x), pz = Z(state.pos.z);
   mg.save(); mg.translate(px, pz); mg.rotate(-state.yaw);
@@ -1043,6 +1089,7 @@ function frame(now) {
     updateMove(dt);
     if (frameN % 3 === 0 && !state.uiOpen) setAim(computeAim());
     if (frameN % 3 === 0) drawMini();
+    if (crowd) crowd.update(dt, now / 1000, state.pos.x, state.pos.z);
     if (state.aimed) if (hlOutline.material.uniforms) hlOutline.material.uniforms.col.value.set(1, 0.72 + Math.sin(now / 160) * 0.1, 0.2);
   } else if (!state.started) return; // tela inicial cobre o mercado: não gasta GPU
   if (hangLogo) { hangLogo.rotation.y = Math.sin(now / 2600) * 0.35; hangLogo.rotation.x = Math.sin(now / 3100) * 0.04; hangLogo.updateMatrix(); hangLogo.updateMatrixWorld(); }
@@ -1135,13 +1182,15 @@ async function boot() {
   await makeKinds((f) => progress(18 + f * 18)); progress(36); await tick();
   buildShell(); progress(55); await tick();
   buildGondolas(); progress(70); await tick();
-  buildIslands(); progress(80); await tick();
+  buildIslands(); buildDecor({ scene, stdMat, box, colliders, canvasTex, hangSign, promoSignTex, BRAND, WORLD, AISLE_X, G, SHELF_Y, rng }); progress(80); await tick();
   buildInstances(); pickables = [...kinds.map((k) => k.mesh), ...occluders]; progress(92); await tick();
   buildCart(); renderCart();
   mergeStatic();
   scene.updateMatrixWorld(true);
   scene.traverse((o) => { if (o !== sun.target && !o.isLight && !o.userData.dynamic) { o.matrixAutoUpdate = false; } });
   hlOutline.matrixAutoUpdate = hlGlow.matrixAutoUpdate = false;
+  buildMirror();
+  crowd = createCrowd({ scene, colliders, rng, AISLE_X, ISLANDS, onScan: crowdBeep });
   renderer.shadowMap.needsUpdate = true;
   progress(100); await tick();
   running = true; raf = requestAnimationFrame(frame);
@@ -1152,6 +1201,8 @@ async function boot() {
 window.__ifood = {
   enter: () => enterMarket(null), isReady: () => ready,
   state, cart, kinds, camera, CART, cartPivot,
+  placeAt(x, z, yaw, pitch) { state.pos.set(x, EYE, z); state.vel.set(0, 0, 0); state.yaw = yaw; state.pitch = pitch || 0; },
+  crowd: () => crowd, colliders, scene, renderer,
   fill(ids) { ids.forEach((id) => cart.set(id, (cart.get(id) || 0) + 1)); rebuildCartUnits(); renderCart(); buildCartPose(); },
   pose(o) { Object.assign(CART, o); buildCartPose(); },
   info: () => ({ x: state.pos.x, z: state.pos.z, yaw: state.yaw, pitch: state.pitch, count: cartCount(), total: cartTotal(), orderTotal: orderTotal(), aimed: state.aimed && state.aimed.def.id, locked: state.locked, instances: kinds.reduce((a, k) => a + k.items.length, 0), types: kinds.length, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }),

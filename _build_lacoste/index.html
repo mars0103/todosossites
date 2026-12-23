@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacoste, a arara L.12.12 (conceito)</title>
+<link rel="icon" href="./croc.png">
+<style>
+  html{background:#06301f}body{margin:0}
+  #splash{position:fixed;inset:0;z-index:100;background:#f4f2ec;display:grid;place-items:center;animation:some .4s 2.6s forwards ease-in}
+  #splash .pulso{position:relative;width:min(46vw,520px)}
+  #splash .pulso i{position:absolute;inset:-14%;border-radius:50%;border:0;background:#0b6b45;opacity:0;animation:onda 1.5s .3s infinite ease-out}
+  #splash .pulso i:nth-child(2){animation-delay:.9s}
+  #splash img{position:relative;width:100%;display:block;animation:entra .7s both cubic-bezier(.2,1.4,.4,1)}
+  #splash p{position:absolute;bottom:34px;left:0;right:0;text-align:center;font:500 12px system-ui,sans-serif;color:#0b6b45;margin:0}
+  @keyframes entra{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+  @keyframes onda{0%{transform:scale(.7);opacity:.16}100%{transform:scale(1.35);opacity:0}}
+  @keyframes some{to{opacity:0;visibility:hidden}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div class="pulso"><i></i><i></i><img src="./logo.svg" alt=""></div><p>carregando a arara</p></div>
+<script>
+  // splash de 3 s
+  var t0 = performance.now();
+  setTimeout(function(){ var s = document.getElementById('splash'); if (s) s.remove(); window.__splashMs = Math.round(performance.now() - t0); }, 3000);
+</script>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

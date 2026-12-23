@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azul, um jeito imersivo de voar (conceito de design)</title>
+<meta name="description" content="Conceito de design: compre uma passagem em um mundo 3D contínuo, do globo ao assento, do bilhete à decolagem. Sem vínculo oficial com a Azul.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body class="loading">
+<canvas id="gl" aria-label="Cena 3D interativa"></canvas>
+<div id="labels"></div>
+<div id="tip" role="status"></div>
+
+<header id="top">
+  <img class="logo" src="assets/azul-logo-white.svg" alt="Azul Linhas Aéreas Brasileiras">
+  <span class="tagc">conceito de design</span>
+</header>
+<ol id="steps" aria-label="Etapas">
+  <li data-s="rota"><i>1</i>Rota</li><li data-s="preco"><i>2</i>Preço</li><li data-s="assento"><i>3</i>Assento</li>
+  <li data-s="pagamento"><i>4</i>Pagamento</li><li data-s="bilhete"><i>5</i>Bilhete</li><li data-s="voo"><i>6</i>Voo</li>
+</ol>
+
+<main id="ui">
+  <div id="bl" class="slot bl"></div>
+  <div id="br" class="slot br"></div>
+</main>
+<div id="toast" role="status"></div>
+<footer id="foot">Conceito de design, sem vínculo oficial com a Azul</footer>
+<div id="fade"></div>
+<div id="dcard" aria-live="polite"></div>
+<div id="endbg"><i></i><i></i></div>
+<section id="hero">
+  <i class="h1"></i><i class="h2"></i><div class="hv"></div>
+  <img class="hlogo" src="assets/azul-logo-white.svg" alt="">
+  <div class="hcopy"><b>Voe do seu jeito</b><span>Gire o mundo, escolha o destino, sente na janela e veja o avião decolar.</span></div>
+  <button class="btn" id="start" data-a="start">Começar a viagem</button>
+  <small class="hnote">Imagens geradas por IA, conceito de design</small>
+</section>
+
+<div id="splash" aria-hidden="true">
+  <div class="sp-bg"></div>
+  <div class="sp-center">
+    <img class="sp-logo" src="assets/azul-logo-white.svg" alt="">
+    <div class="sp-bar"><i></i></div>
+  </div>
+  <p class="sp-note">Preparando o mundo em 3D</p>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

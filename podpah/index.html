@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podpah, o canal mais zika da internet (conceito)</title>
+<link rel="icon" href="assets/img/mascote.png">
+<link rel="stylesheet" href="css/inst.css">
+<link rel="prefetch" href="estudio.html">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="ondas"><i></i><i></i><i></i><img src="assets/img/logo.svg" alt=""></div>
+  <span>O canal mais zika da internet</span>
+</div>
+<script>
+  // splash de 3 s; quem volta do estúdio não vê de novo
+  const splash = document.getElementById('splash');
+  if (location.search.includes('de=estudio')) { splash.remove(); history.replaceState(null, '', location.pathname); }
+  else {
+    const t0 = performance.now();
+    document.documentElement.classList.add('abrindo');
+    setTimeout(() => { splash.remove(); document.documentElement.classList.remove('abrindo'); window.__splashMs = Math.round(performance.now() - t0); }, 3000);
+  }
+</script>
+
+<header id="topo">
+  <a class="marca" href="#inicio"><img src="assets/img/mascote.png" alt=""><b>PODPAH</b></a>
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#quadros">Quadros</a>
+    <a href="#episodios">Episódios</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#unicef">UNICEF</a>
+    <a href="#canais">Canais</a>
+  </nav>
+  <a class="mini" href="estudio.html" data-entrar>Entrar no estúdio</a>
+</header>
+
+<main>
+  <section id="inicio" class="hero">
+    <img class="logo" src="assets/img/logo.svg" alt="Podpah">
+    <div class="fita f1" aria-hidden="true" data-fita="PODPAH"></div>
+    <div class="fita f2" aria-hidden="true" data-fita="IGÃO &amp; MÍTICO"></div>
+    <div class="ima">
+      <a class="gigante" href="estudio.html" data-entrar>
+        <span class="lamp"><i></i>No ar</span>
+        <strong>Entrar no estúdio</strong>
+      </a>
+    </div>
+    <p class="canto e"><b>O canal mais zika da internet.</b> Podcast de Igão e Mítico, com mesa aberta, convidado e resenha.</p>
+    <a class="canto d" href="#agenda" id="proximo"></a>
+  </section>
+
+  <section id="sobre" class="bloco escuro">
+    <h2 class="frase" data-letras>Uma mesa, dois microfones e conversa sem roteiro engessado.</h2>
+    <div class="dupla">
+      <article class="rev">
+        <h3>Igão</h3>
+        <p>Igor Cavalari. Já fazia conteúdo no YouTube antes de abrir o microfone do Podpah.</p>
+      </article>
+      <div class="selo rev" aria-hidden="true"><img src="assets/img/logo-podpah-mic.png" alt=""></div>
+      <article class="rev">
+        <h3>Mítico</h3>
+        <p>Thiago Marques. Também veio do YouTube e divide o comando da mesa desde o primeiro episódio.</p>
+      </article>
+    </div>
+    <ol class="marcos">
+      <li class="rev"><b>2020</b><span>O podcast estreia no YouTube, em plena pandemia.</span></li>
+      <li class="rev"><b>2022</b><span>A casa vira um hub de conteúdo, com estúdio novo e outros programas.</span></li>
+      <li class="rev"><b>2025</b><span>Igão e Mítico são nomeados apoiadores do UNICEF no Brasil.</span></li>
+    </ol>
+    <div class="numeros">
+      <div class="rev"><strong data-conta="9.1" data-casas="1" data-fim=" mi">9,1 mi</strong><span>seguidores no Instagram</span></div>
+      <div class="rev"><strong data-conta="10403">10.403</strong><span>posts no perfil, em dezembro de 2026</span></div>
+    </div>
+  </section>
+
+  <div class="faixa"><div class="fita" aria-hidden="true" data-fita="ATENÇÃO"></div></div>
+
+  <section id="quadros" class="trilho">
+    <div class="preso">
+      <header><h2>Os quadros da casa</h2><p>Role para passar por cada um.</p></header>
+      <div class="fila" id="fila"></div>
+    </div>
+  </section>
+
+  <section id="episodios" class="bloco escuro">
+    <div class="cab"><h2 data-letras>Últimos episódios</h2><a class="link" href="https://www.youtube.com/@Podpah" target="_blank" rel="noopener">Ver o canal no YouTube</a></div>
+    <div class="grade" id="grade"></div>
+  </section>
+
+  <section id="agenda" class="bloco amarelo">
+    <div class="cab"><h2 data-letras>Agenda da semana</h2><p id="periodo"></p></div>
+    <ul id="linhas"></ul>
+    <img id="flutua" alt="">
+  </section>
+
+  <div class="faixa inv"><div class="fita" aria-hidden="true" data-fita="IGÃO &amp; MÍTICO"></div></div>
+
+  <section id="unicef" class="bloco azul">
+    <h2 data-letras>UNICEF Fortalece</h2>
+    <p class="grande rev">Igão e Mítico são apoiadores do UNICEF no Brasil. Fortalece é a ação criada pelo Podpah para arrecadar em favor de crianças e adolescentes, no formato de maratona ao vivo.</p>
+    <a class="botao rev" id="link-unicef" target="_blank" rel="noopener">Ler o anúncio oficial</a>
+  </section>
+
+  <section id="canais" class="bloco escuro">
+    <div class="cab"><h2 data-letras>Parceiros e canais</h2><p>Oakley e Quebrada FC aparecem nos destaques do perfil oficial.</p></div>
+    <ul id="links"></ul>
+  </section>
+
+  <section class="fim amarelo">
+    <div class="fita f1" aria-hidden="true" data-fita="ATENÇÃO"></div>
+    <h2 data-letras>A cadeira livre é sua</h2>
+    <div class="ima">
+      <a class="gigante" href="estudio.html" data-entrar>
+        <span class="lamp"><i></i>No ar</span>
+        <strong>Entrar no estúdio</strong>
+      </a>
+    </div>
+    <footer>Conceito de design, sem vínculo oficial com o Podpah</footer>
+  </section>
+</main>
+
+<dialog id="player"><button aria-label="Fechar">Fechar</button><div></div></dialog>
+<div id="cortina" aria-hidden="true"><b>NO AR</b></div>
+
+<script type="module" src="js/inst.js"></script>
+</body>
+</html>

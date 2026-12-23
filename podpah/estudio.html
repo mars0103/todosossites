@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podpah, dentro do estúdio (conceito)</title>
+<link rel="icon" href="assets/img/mascote.png">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body data-view="estudio">
+<div id="entrada" aria-hidden="true"><b>NO AR</b><span>Entrando no estúdio</span></div>
+
+<canvas id="cena" aria-label="Estúdio do Podpah em 3D"></canvas>
+<div id="tvplayer" hidden></div>
+<div id="celular" hidden></div>
+<div id="corte"></div>
+<div id="pontos"></div>
+
+<header>
+  <div class="esq"><button class="marca" data-go="estudio"><img src="assets/img/mascote.png" alt=""><b>PODPAH</b></button><a class="voltar" href="index.html?de=estudio">Voltar ao site</a></div>
+  <nav>
+    <button data-go="estudio">Estúdio</button>
+    <button data-go="agenda">Agenda</button>
+    <button data-go="convidados">Convidados</button>
+    <button data-go="episodios">Episódios</button>
+    <button data-go="reels">Reels</button>
+    <button data-go="estante">Quadros</button>
+    <button data-go="fitas">Parceiros</button>
+  </nav>
+  <div class="direita"><small id="camera">Câmera 1</small><button id="noar" aria-pressed="false"><i></i><span>Ficar no ar</span></button></div>
+</header>
+
+<aside id="bl"></aside>
+<aside id="br"></aside>
+<div id="dica" hidden></div>
+<footer id="rodape">Conceito de design, sem vínculo oficial com o Podpah</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

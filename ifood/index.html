@@ -14,6 +14,20 @@
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <img class="sp-logo" src="img/logo-ifood-branco.svg" alt="">
+  <div class="sp-bar"><i></i></div>
+</div>
+<style>
+#splash{position:fixed;inset:0;z-index:99999;background:#d8121f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .45s ease,visibility .45s;will-change:opacity}
+#splash.off{opacity:0;visibility:hidden;pointer-events:none}
+#splash .sp-logo{width:min(34vw,420px);animation:spIn .9s cubic-bezier(.2,1.3,.4,1) both}
+#splash .sp-bar{width:min(22vw,260px);height:6px;border-radius:6px;background:rgba(255,255,255,.28);overflow:hidden}
+#splash .sp-bar i{display:block;height:100%;width:100%;background:#fff;border-radius:6px;transform-origin:left;animation:spBar 3s linear both}
+@keyframes spIn{from{opacity:0;transform:scale(.7) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes spBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<script>setTimeout(function(){var s=document.getElementById('splash');s.classList.add('off');setTimeout(function(){s.remove()},500)},3000);</script>
 
 <!-- ============ Cena 3D do mercado ============ -->
 <canvas id="gl" aria-label="Mercado 3D em primeira pessoa" tabindex="0"></canvas>

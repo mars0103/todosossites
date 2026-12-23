@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: #062a1c;
+  --foreground: #f4f2ec;
+  --card: #f4f2ec;
+  --card-foreground: #0b3d2a;
+  --muted-foreground: #a9c4b6;
+  --border: rgba(244, 242, 236, .22);
+  --ring: #f4f2ec;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-sans); color: var(--foreground); -webkit-font-smoothing: antialiased; }
+
+/* fundo rico: verde profundo com luz e o crocodilo gigante, bem suave */
+.fundo {
+  background:
+    radial-gradient(60% 55% at 50% 38%, rgba(32, 150, 96, .42), transparent 70%),
+    radial-gradient(45% 40% at 12% 8%, rgba(11, 107, 69, .55), transparent 70%),
+    radial-gradient(50% 45% at 92% 92%, rgba(2, 40, 26, .9), transparent 70%),
+    linear-gradient(180deg, #0a4a31 0%, #073823 55%, #04251a 100%);
+}
+.croc-marca { background: url("/croc.png") center / contain no-repeat; opacity: .07; }
+.grao { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); opacity: .06; mix-blend-mode: soft-light; }

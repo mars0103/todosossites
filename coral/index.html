@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coral, pinte sua casa (conceito)</title>
+<link rel="icon" href="./assets/coral-logo-oficial.png">
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body data-mode="hero">
+
+<div id="splash">
+  <div class="badge"><img src="./assets/coral-logo-600.png" alt="Tintas Coral"></div>
+  <svg viewBox="0 0 320 40" aria-hidden="true"><path d="M8 24 C 60 8, 110 34, 164 20 S 262 10, 312 22"/></svg>
+  <p>Preparando a tinta</p>
+</div>
+<script>
+  setTimeout(() => document.getElementById('splash').classList.add('out'), 2600 - performance.now());
+  setTimeout(() => document.getElementById('splash').remove(), 3000 - performance.now());
+</script>
+
+<canvas id="gl"></canvas>
+<canvas id="confetti"></canvas>
+
+<button id="home" class="brand" title="Voltar ao início"><img src="./assets/coral-logo-oficial.png" alt="Tintas Coral"></button>
+
+<section id="hero">
+  <div class="bl">
+    <h1>A cor começa<br>na sua mão</h1>
+    <p>Abra a lata, pegue o pincel e pinte a sua casa do seu jeito.</p>
+  </div>
+  <div class="br">
+    <p class="color"><b class="cname"></b><span class="cnote"></span></p>
+    <div class="swatches"></div>
+    <div class="row">
+      <span class="scroll">Role para derramar a tinta</span>
+      <button id="start" class="primary">Começar a pintar</button>
+    </div>
+  </div>
+</section>
+
+<section id="paintui">
+  <nav class="top">
+    <div id="rooms" class="seg"></div>
+    <button id="daynight" class="ghost">Ver à noite</button>
+  </nav>
+  <button id="finish" class="primary">Ver minha sala</button>
+  <div class="bl panel">
+    <p id="hint">Arraste para pintar. Botão direito gira, rolagem aproxima.</p>
+    <div id="walls"></div>
+    <div id="tools"></div>
+  </div>
+  <div class="br panel">
+    <p class="color"><b class="cname"></b><span class="cnote"></span></p>
+    <div class="swatches"></div>
+    <button id="recolor" class="ghost">Trocar tudo o que pintei por esta cor</button>
+  </div>
+</section>
+
+<section id="final">
+  <figure><img id="shot" alt="Ambiente pintado por você"></figure>
+  <div class="bl">
+    <h2 id="ftitle">Sua sala</h2>
+    <ul id="used"></ul>
+  </div>
+  <div class="br">
+    <div id="thumbs"></div>
+    <div class="row">
+      <button id="back" class="ghost">Voltar a pintar</button>
+      <button id="save" class="primary">Salvar imagem</button>
+    </div>
+  </div>
+  <footer>Conceito de design, sem vínculo oficial com a Coral</footer>
+</section>
+
+<div id="toast" role="status"></div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

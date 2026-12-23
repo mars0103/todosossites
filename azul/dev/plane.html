@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Figtree;src:url(../assets/figtree-600.ttf);font-weight:600}@font-face{font-family:Figtree;src:url(../assets/figtree-700.ttf);font-weight:700}@font-face{font-family:Figtree;src:url(../assets/figtree-500.ttf);font-weight:500}body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/addons/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { buildPlane, makeEnv } from '../js/plane.js';
+await document.fonts.load('600 20px Figtree'); await document.fonts.load('700 20px Figtree'); await document.fonts.load('500 20px Figtree');
+const r = new THREE.WebGLRenderer({antialias:true}); r.setPixelRatio(1); r.setSize(1440,900); document.body.appendChild(r.domElement);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#9fb7d6'); sc.environment = makeEnv(r);
+const sun = new THREE.DirectionalLight('#fff1dc', 2.2); sun.position.set(-20,30,25); sc.add(sun);
+const {group,parts} = await buildPlane({}); sc.add(group);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(400,400), new THREE.MeshStandardMaterial({color:'#4b5563',roughness:.9})); g.rotation.x=-Math.PI/2; g.position.y=-4.15; sc.add(g);
+const cam = new THREE.PerspectiveCamera(30,1440/900,.1,500);
+const V = {
+ side:[[0,0,62],[0,0,0],30], q:[[34,8,34],[2,-0.5,0],32], front:[[44,4,16],[14,0,0],30], tail:[[-34,10,24],[-13,5,0],30],
+ eng:[[14,-2,13],[3,-1.8,5.8],28], nose:[[27,3,9],[16,0.5,0],24], top:[[-4,38,8],[-2,0,0],34], port:[[0,0,-62],[0,0,0],30], gear:[[8,-3,18],[-1,-3,3.5],30], logo:[[11,2,17],[8,0.5,0],26]
+};
+const v = V[location.hash.slice(1)||'side']; cam.position.set(...v[0]); cam.lookAt(...v[1]); cam.fov=v[2]; cam.updateProjectionMatrix();
+r.render(sc,cam); window.done=true;
+</script></body></html>
